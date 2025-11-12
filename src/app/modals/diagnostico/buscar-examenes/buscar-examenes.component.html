@@ -1,0 +1,46 @@
+<div class="modal-header">
+  <h4 class="modal-title">Seleccionar Exámenes y Procedimientos</h4>
+  <button type="button" class="close" (click)="dismiss()"><span>&times;</span></button>
+</div>
+<div class="modal-body">
+  <p>Se encontraron los siguientes exámenes para el paciente. Seleccione los que desea vincular al informe.</p>
+
+  <div *ngIf="isLoading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Cargando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && examenes.length === 0" class="alert alert-info">
+    No se encontraron exámenes previos para este paciente.
+  </div>
+
+  <form [formGroup]="form" *ngIf="!isLoading && examenes.length > 0">
+    <div class="table-responsive" formArrayName="examenes">
+      <table class="table table-hover table-striped">
+        <thead>
+          <tr>
+            <th style="width: 50px;">Sel.</th>
+            <th>Código</th>
+            <th>Descripción</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let examen of examenesArray.controls; let i = index" [formGroupName]="i">
+            <td class="text-center">
+              <input type="checkbox" formControlName="seleccionado" class="form-check-input">
+            </td>
+            <td>{{ examen.value.sPrcCodigo }}</td>
+            <td>{{ examen.value.sPrcNombre }}</td>
+            <td>{{ examen.value.dFecha | date:'dd/MM/yyyy' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </form>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="dismiss()">Cancelar</button>
+  <button type="button" class="btn btn-primary" (click)="aceptar()">Aceptar Selección</button>
+</div>

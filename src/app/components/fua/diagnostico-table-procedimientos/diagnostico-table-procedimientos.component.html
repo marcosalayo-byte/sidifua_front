@@ -1,0 +1,49 @@
+<h5 id="go-laboratorio"><fa-icon icon="hospital" class="text-info mr-1"></fa-icon>PROCEDIMIENTOS/ DIAGNÓSTICO POR IMÁGENES/ LABORATORIO <span *showInDev>({{perProcedimientos()}})</span></h5>
+<div class="table-responsive form-group">
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>C&Oacute;DIGO</th>
+            <th>NOMBRE</th>
+            <th>INDICADO</th>
+            <th>EJECUTADO</th>
+            <th>DX</th>
+            <th>RESULTADOS</th>
+            <th>OPE</th>
+        </tr>
+        </thead>
+        <app-table-empty class="table-empty" [empty]="!existProcedimientos(getData())" [colspan]="8" message="No existen datos."></app-table-empty>
+        <ng-container *ngFor="let dx of getData().controls; let i = index;">
+            <ng-container *ngIf="hasProcedimientos(dx)">
+                <tbody [formGroup]="getProcedimientos(dx)" *ngFor="let d of getProcedimientos(dx).controls; let pi = index;">
+                <tr [formGroupName]="pi">
+                    <td>
+                        <span *showInDev>(*{{getDataV(d,'Diagnostico_Id')}})</span>
+                        <ngb-highlight [result]="getDataV(d,'sPrcCodigo')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sPrcNombre')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sDiaPrcIndicacion')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <textarea formControlName="sDiaPrcEje" class="form-control" [readonly]="!perProcedimientos()" (change)="changeProcedimiento(d)" (keyup)="onlyNumbers(d)"></textarea>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="(i+1)"></ngb-highlight>
+                    </td>
+                    <td>
+                        <textarea formControlName="sDiaPrcResultado" class="form-control" [readonly]="!perProcedimientos()" (change)="changeProcedimiento(d)"></textarea>
+                    </td>
+                    <td>
+                        <a role="button" ngbTooltip="Entregar" class="btn p-0 text-info mr-1" (click)="verEnvio(d)" [routerLink]="['/exam',1]">
+                            <fa-icon icon="hand-holding-medical" size="2x"></fa-icon>
+                          </a>
+                    </td>
+                </tr>
+                </tbody>
+            </ng-container>
+        </ng-container>
+    </table>
+</div>

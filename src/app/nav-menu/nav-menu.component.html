@@ -1,0 +1,73 @@
+<!-- 
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-3">
+
+      <a class="navbar-brand w-auto" >
+      <img src="./assets/" height="30" class="d-inline-block align-top mr-2" alt="">
+      
+
+      <span class="d-sm-inline-block font-weight-bold xmr-2 mx-2">SIDIFUA</span>
+    </a>
+  
+
+    <button class="navbar-toggler" type="button" (click)="isMenuCollapsed = !isMenuCollapsed">
+      &#9776;
+    </button>
+  
+    <div [ngbCollapse]="isMenuCollapsed" class="collapse navbar-collapse border-0">
+
+
+        <ul class="navbar-nav mr-auto" *ngIf="(isAutenticado$|async)">
+            <li class="nav-item" ngbDropdown>
+              <a class="nav-link" tabindex="0" ngbDropdownToggle role="button">
+                CATALOGO
+              </a>
+              <div ngbDropdownMenu class="dropdown-menu dropdown-menu">
+                <a ngbDropdownItem  routerLink="cie10consultar"  routerLinkActive="active" (click)="isMenuCollapsed = true"> <svg class="bi me-2" width="16" height="16"><use xlink:href="#home"></use></svg>CIE10</a>
+                <a ngbDropdownItem  routerLink="procedimientoconsultar"  routerLinkActive="active" (click)="isMenuCollapsed = true"> Procedimiento</a>
+                <a ngbDropdownItem  routerLink="medicamentoconsultar"  routerLinkActive="active" (click)="isMenuCollapsed = true"> Medicamento</a>
+                <a ngbDropdownItem  routerLink="subcomponenteconsultar"  routerLinkActive="active" (click)="isMenuCollapsed = true"> SubComponente</a>
+           
+              </div>
+            </li>
+        </ul>  
+       
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item" *ngIf="(isAutenticado$|async)">
+              <a class="nav-link" routerLink="fua" routerLinkActive="active" (click)="isMenuCollapsed = true">FUA</a>
+            </li> 
+        </ul>
+      
+
+
+      <form class="form-inline" *ngIf="(isAutenticado$|async)">
+        <select class="bg-dark browser-default custom-select" id="current_ipress" [formControl]="current_ipress">
+          <option [value]="0" disabled selected>SELECCIONE LA SEDE ACTUAL</option>
+          <option *ngFor="let ip of ipress$ | async" [value]="ip.value">
+            {{ip.viewValue}}
+          </option>
+        </select>
+      </form>
+
+      <ul class="navbar-nav" *ngIf="!(isAutenticado$|async)">
+        <li class="nav-item">
+            <a class="nav-link" routerLink="login" routerLinkActive="active" (click)="isMenuCollapsed = true">Ingresar</a>
+        </li>
+
+
+
+      </ul>
+      <ul class="navbar-nav" *ngIf="(isAutenticado$|async)">
+        <li class="nav-item" ngbDropdown>
+          <a class="nav-link" tabindex="0" ngbDropdownToggle role="button">
+            {{(user$|async).sPrsNombrePersonal}}
+          </a>
+          <div ngbDropdownMenu class="dropdown-menu dropdown-menu-right">
+            <a ngbDropdownItem role="button" (click)="$event.preventDefault()">Mi cuenta</a>
+            <div class="divider dropdown-divider"></div>
+            <a ngbDropdownItem role="button" (click)="doLogout()">Salir</a>
+          </div>
+        </li>
+      </ul>
+      
+    </div>
+  </nav>  -->

@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+.table-paciente-info th {
+  width: 15%;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.table-paciente-info td {
+  width: 35%;
+}
+
+/* Evita que los spinners de los input[type=number] aparezcan */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}

@@ -1,0 +1,172 @@
+<p></p>
+<div class="container">
+  <div class="col-12 text-right mb-2">
+    <button class="btn btn-danger" (click)="regresar()">
+      <i class="fa-solid fa-arrow-left"></i> Regresar a la Lista
+    </button>
+  </div>
+  <hr />
+
+  <div class="shadow p-3">
+    <!-- El formulario principal apunta al [formGroup]="form" -->
+    <form [formGroup]="form" (ngSubmit)="guardarDispensacion()">
+      <!-- Datos del Paciente -->
+      <div class="table-responsive mb-3">
+        <table class="table table-sm table-borderless table-paciente-info">
+          <tbody>
+            <tr>
+              <th scope="row">PACIENTE</th>
+              <td>
+                : {{ oPacienteFua1?.sPerApellidoPaterno }}
+                {{ oPacienteFua1?.sPerApellidoMaterno }},
+                {{ oPacienteFua1?.sPerPrimerNombre }}
+                {{ oPacienteFua1?.sPerOtrosNombres }}
+              </td>
+              <th>FECHA SISTEMA</th>
+              <td>: {{ fechaSistema | date : "dd/MM/yyyy" }}</td>
+            </tr>
+            <tr>
+              <th scope="row">DOC.</th>
+              <td>: {{ oPacienteFua1?.sPerDocumento }}</td>
+              <th>EDAD</th>
+              <td>: {{ sEdad ?? "N/A" }}</td>
+            </tr>
+            <tr>
+              <th scope="row">MÉDICO</th>
+              <td>: {{oFua3?.[0]?.sDiaUsuario ?? 'N/A'}}</td>
+              <th>ESPECIALIDAD</th>
+              <td>: {{oFua3?.[0]?.sDiaEspecialidad ?? 'N/A'}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <hr />
+
+      <!-- Mensaje de Carga / Vacío -->
+      <div *ngIf="loading" class="text-center my-4">
+        <div class="spinner-border text-primary" role="status">
+          <span class="sr-only">Cargando...</span>
+        </div>
+        <p class="mt-2">{{ sMensaje }}</p>
+      </div>
+      <div
+        *ngIf="!loading && medicamentosArray.controls.length === 0"
+        class="alert alert-info mt-3"
+      >
+        {{ sMensaje || "No hay medicamentos prescritos para dispensar." }}
+      </div>
+
+      <!-- Tabla de Medicamentos (con FormArray) -->
+      <div
+        class="table-responsive"
+        *ngIf="!loading && medicamentosArray.controls.length > 0"
+      >
+        <table class="table table-bordered table-hover">
+          <thead class="thead-dark text-center">
+            <tr>
+              <th>Medicamento</th>
+              <th>Presentación</th>
+              <th>Prescrito</th>
+              <th>Entregado (Prev)</th>
+              <th>Pendiente</th>
+              <th style="width: 150px">Entregar Ahora</th>
+            </tr>
+          </thead>
+          <!-- Contenedor del FormArray -->
+          <tbody formArrayName="medicamentos">
+            <!-- Iterar sobre los FormGroups dentro del FormArray -->
+            <tr
+              *ngFor="let medGroup of medicamentosArray.controls; let i = index"
+              [formGroupName]="i"
+            >
+              <!-- Datos Estáticos -->
+              <td>
+                <div>{{ medGroup.get("sMedNombre")?.value }}</div>
+                <small class="text-muted">{{
+                  medGroup.get("sMedConcentracion")?.value
+                }}</small>
+              </td>
+              <td class="text-center align-middle">
+                {{ medGroup.get("sMedPresentacion")?.value }}
+              </td>
+              <td class="text-center align-middle">
+                <strong>{{ medGroup.get("nPrescrito")?.value }}</strong>
+              </td>
+              <td class="text-center align-middle">
+                {{ medGroup.get("nEntregadoActual")?.value }}
+              </td>
+              <td class="text-center align-middle">
+                <strong
+                  [class.text-danger]="medGroup.get('nPendiente')?.value > 0"
+                  [class.text-success]="medGroup.get('nPendiente')?.value <= 0"
+                >
+                  {{ medGroup.get("nPendiente")?.value }}
+                </strong>
+              </td>
+
+              <!-- Input Editable -->
+              <td class="align-middle">
+                <input
+                  type="number"
+                  class="form-control form-control-sm text-center"
+                  formControlName="nEntregarAhora"
+                  [class.is-invalid]="
+                    medGroup.get('nEntregarAhora')?.invalid &&
+                    medGroup.get('nEntregarAhora')?.touched
+                  "
+                  [readOnly]="medGroup.get('estaCompleto')?.value || saving"
+                  [max]="medGroup.get('nPendiente')?.value"
+                  min="0"
+                  step="1"
+                  oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null"
+                />
+
+                <!-- Mensajes de Error -->
+                <div
+                  *ngIf="medGroup.get('nEntregarAhora')?.hasError('max')"
+                  class="invalid-feedback d-block small"
+                >
+                  Máx: {{ medGroup.get("nPendiente")?.value }}.
+                </div>
+                <div
+                  *ngIf="medGroup.get('nEntregarAhora')?.hasError('min')"
+                  class="invalid-feedback d-block small"
+                >
+                  No puede ser negativo.
+                </div>
+                <div
+                  *ngIf="medGroup.get('nEntregarAhora')?.hasError('pattern')"
+                  class="invalid-feedback d-block small"
+                >
+                  Solo enteros.
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Botón de Envío -->
+      <hr *ngIf="medicamentosArray.controls.length > 0" />
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="
+          form.invalid || medicamentosArray.length === 0 || saving || loading
+        "
+      >
+        <span *ngIf="!saving"
+          ><i class="fa-solid fa-save mr-1"></i> Guardar Dispensación</span
+        >
+        <span *ngIf="saving">
+          <span
+            class="spinner-border spinner-border-sm mr-1"
+            role="status"
+            aria-hidden="true"
+          ></span>
+          Guardando...
+        </span>
+      </button>
+    </form>
+  </div>
+</div>

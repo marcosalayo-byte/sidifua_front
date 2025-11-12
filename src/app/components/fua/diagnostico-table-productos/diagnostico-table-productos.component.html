@@ -1,0 +1,62 @@
+<h5 id="go-farmacia"><fa-icon icon="medkit" class="text-info mr-1"></fa-icon>PRODUCTOS FARMACEUTICOS / MEDICAMENTOS <span *showInDev>({{perProductos()}})</span></h5>
+<div class="table-responsive form-group">
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>C&Oacute;DIGO</th>
+            <th>NOMBRE</th>
+            <th>FF</th>
+            <th>CONCENTRACI&Oacute;N</th>
+            <th>PRESCRIPCI&Oacute;N</th>
+            <th>INDICACI&Oacute;N</th>
+            <th>ENTREGADO</th>
+            <th>DX</th>
+            <th>OPE</th>
+        </tr>
+        </thead>
+        <app-table-empty class="table-empty" [empty]="!existProductos(getData())" [colspan]="9" message="No existen datos."></app-table-empty>
+        <ng-container *ngFor="let dx of getData().controls; let i = index;">
+            <ng-container *ngIf="hasProductos(dx)">
+                <tbody *ngFor="let d of getProductos(dx).controls; let pi = index;">
+                <tr>
+                    <td>
+                        <span *showInDev>(*{{getDataV(d,'Diagnostico_Id')}})</span>
+                        <ngb-highlight [result]="getDataV(d,'sMedCodigoSISMED')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sMedNombre')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sMedPresentacion')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sMedConcentracion')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'nDiaMedPrescripcion')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sDiaMedIndicacion')"></ngb-highlight>
+
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'nDiaMedEntregado')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="(i+1)"></ngb-highlight>
+                    </td>
+                    <td>
+                        <a role="button" ngbTooltip="Entregar" class="btn p-0 text-info mr-1" (click)="entregar(d)" [ngClass]="{'disabled':!perProductos() || cantEdit(d)}">
+                            <fa-icon icon="hand-holding-medical" size="2x"></fa-icon>
+                        </a>
+                        <a role="button" ngbTooltip="Descargar Receta" class="btn p-0 text-warning" [routerLink]="['/receta',nIdFua$]">
+                            <i class="fa-solid fa-file-arrow-up" style="font-size: 27px"></i>
+                        </a>
+
+                    </td>
+                </tr>
+                </tbody>
+            </ng-container>
+        </ng-container>
+    </table>
+</div>

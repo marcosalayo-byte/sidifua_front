@@ -1,0 +1,197 @@
+<div class="container mt-5">
+  <div *ngFor="let row of moduloMenuRows; let rowIndex = index" class="row justify-content-center mb-3">
+    <div 
+      *ngFor="let oModuloMenu of row; let i = index"
+      class="col-md-3">
+      <div class="card text-center">
+        <div class="card-section card-body" 
+          [class.bloqueado]="!oModuloMenu.nUsuModMenEstado"
+          [ngStyle]="{
+            'pointer-events': (oModuloMenu.nUsuModMenEstado) ? 'auto' : 'none',
+            'opacity': oModuloMenu.nUsuModMenEstado ? 1 : 0.5
+          }">
+          <h6 class="card-title header-title"><strong>{{ oModuloMenu.sModMenNombre }}</strong></h6>
+          <a [routerLink]="[oModuloMenu.sModMenRuta]" [class.bloqueado]="!oModuloMenu.nUsuModMenEstado">
+            <img [class.bloqueado]="!oModuloMenu.nUsuModMenEstado"
+                 id="{{i + rowIndex * itemsPorFila}}"
+                 src="assets/Imagenes/general/{{ oModuloMenu.sModMenImagen }}"
+                 height="170"
+                 class="d-inline-block align-top mr-2 img-fluid"
+                 alt="Elaborar Fua"
+                 (click)="onImgClick(i + rowIndex * itemsPorFila)"
+                 (mouseenter)="onMouseEnter(i + rowIndex * itemsPorFila)"
+                 (mouseleave)="onMouseLeave(i + rowIndex * itemsPorFila)">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!--
+<div class="container mt-5">
+  <div *ngFor="let row of moduloMenuRows; let rowIndex = index" class="row justify-content-center mb-3">
+    <div 
+      *ngFor="let oModuloMenu of row; let i = index"
+      [ngClass]="{
+        'col-md-3': true,
+        'offset-md-4': row.length === 1 && i === 0
+      }">
+      <div class="card text-center">
+        <div class="card-section card-body" 
+          [class.bloqueado]="!oModuloMenu.nUsuModMenEstado"
+          [ngStyle]="{
+            'pointer-events': (oModuloMenu.nUsuModMenEstado) ? 'auto' : 'none',
+            'opacity': oModuloMenu.nUsuModMenEstado ? 1 : 0.5
+          }">
+          <h6 class="card-title header-title"><strong>{{ oModuloMenu.sModMenNombre }}</strong></h6>
+          <a [routerLink]="[oModuloMenu.sModMenRuta]" [class.bloqueado]="!oModuloMenu.nUsuModMenEstado">
+            <img [class.bloqueado]="!oModuloMenu.nUsuModMenEstado"
+                 id="{{i + rowIndex * itemsPorFila}}"
+                 src="assets/Imagenes/general/{{ oModuloMenu.sModMenImagen }}"
+                 height="170"
+                 class="d-inline-block align-top mr-2 img-fluid"
+                 alt="Elaborar Fua"
+                 (click)="onImgClick(i + rowIndex * itemsPorFila)"
+                 (mouseenter)="onMouseEnter(i + rowIndex * itemsPorFila)"
+                 (mouseleave)="onMouseLeave(i + rowIndex * itemsPorFila)">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+-->
+<!--
+<div class="container">
+    <div class="card-columns mt-5  align-items-center justify-content-center animate__animated animate__fadeIn">
+
+        <div class="card text-center" *ngFor="let oModuloMenu of lstModuloMenuUsuario, let i=index">
+
+            <div class="card-section card-body" [class.bloqueado]="!oModuloMenu.nUsuModMenEstado" [ngStyle]="{'pointer-events': (oModuloMenu.nUsuModMenEstado) ? 'auto' : 'none', 'opacity': oModuloMenu.nUsuModMenEstado ? 1 : 0.5}">
+                <h6 class="card-title header-title"><strong>{{ oModuloMenu.sModMenNombre }}</strong></h6>
+                    <a [routerLink]="[oModuloMenu.sModMenRuta]" [class.bloqueado]="!oModuloMenu.nUsuModMenEstado">
+                        <img    [class.bloqueado]="!oModuloMenu.nUsuModMenEstado"
+                                id="{{i}}" src="assets/Imagenes/general/{{ oModuloMenu.sModMenImagen }}" height="170" class="d-inline-block align-top mr-2" alt="Elaborar Fua" 
+                                (click)="onImgClick(i)"
+                                (mouseenter)="onMouseEnter(i)" 
+                                (mouseleave)="onMouseLeave(i)"
+                                class="img-fluid">   
+                    </a>
+                </div>
+            </div>
+    </div>
+</div>
+-->
+
+<!-- <div class="container  align-items-center justify-content-center" style=" height: 90vh;" >
+    <h1 class="text-center"><small></small></h1>
+    <div class="card-columns align-items-center justify-content-center">
+        
+
+        <div class="card-section border  card text-center" *ngFor="let oModuloMenu of lstModuloMenuUsuario, let i=index">
+
+            <div class="card-body" [class.bloqueado]="!oModuloMenu.nUsuModMenEstado" [ngStyle]="{'pointer-events': (oModuloMenu.nUsuModMenEstado) ? 'auto' : 'none', 'opacity': oModuloMenu.nUsuModMenEstado ? 1 : 0.5}">
+                <h6 class="card-title header-title"><strong>{{ oModuloMenu.sModMenNombre }}</strong></h6>
+                    
+                    <a [routerLink]="[oModuloMenu.sModMenRuta]" [class.bloqueado]="!oModuloMenu.nUsuModMenEstado">
+                        <img    [class.bloqueado]="!oModuloMenu.nUsuModMenEstado"
+                                id="{{i}}" src="assets/Imagenes/general/{{ oModuloMenu.sModMenImagen }}" height="175" class="d-inline-block align-top mr-2" alt="Elaborar Fua" 
+                                (click)="onImgClick(i)"
+                                (mouseenter)="onMouseEnter(i)" 
+                                (mouseleave)="onMouseLeave(i)"
+                                class="img-fluid">  
+                    </a>
+            </div>
+
+        </div>       
+
+    </div>
+</div> -->
+
+
+
+<!-- Dashboar Estarico -->
+<!-- 
+<div class="container">
+
+   <h1 class="text-center"><small></small></h1>
+
+    <div class="card-columns p-10">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title"><strong>Catálogo</strong></h5>  
+                <a  [routerLink]="['/home']">
+                    <img id="idCatalogo" src="assets/Imagenes/general/Catalogos.jpg" height="170" class="d-inline-block align-top mr-2" alt="Catálogo"
+                        (click)="onImgCatalogoClick()" 
+                        (mouseenter)="onMouseEnter('idCatalogo')" 
+                        (mouseleave)="onMouseLeave('idCatalogo')" 
+                        [disabled]="parametro">  
+                </a>     
+            </div>
+        </div>
+
+        <div class="card text-center">
+            <div class="card-body" [class.bloqueado]="bloqueado">
+                <h5 class="card-title"><strong>FUA</strong></h5>
+                    <a [routerLink]="['/fua']" [class.bloqueado]="bloqueado">
+                        <img    [class.bloqueado]="bloqueado"
+                                id="idFua" src="assets/Imagenes/general/Fua.jpg" height="170" class="d-inline-block align-top mr-2" alt="Elaborar Fua" 
+                                (click)="onImgFuaClick()"
+                                (mouseenter)="onMouseEnter('idFua')" 
+                                (mouseleave)="onMouseLeave('idFua')">  
+                    </a>
+            </div>
+        </div>
+        
+        <div class="card text-center">
+            <div class="card-body">
+            <h5 class="card-title"><strong>Auditoría</strong></h5>
+                <a [routerLink]="['/home']">
+                    <img    id="idAuditoria"  src="assets/Imagenes/general/auditoria.jpg" height="170" class="d-inline-block align-top mr-2" alt="Auditoria" 
+                            (click)="onImgAuditoriaClick()"
+                            (mouseenter)="onMouseEnter('idAuditoria')" 
+                            (mouseleave)="onMouseLeave('idAuditoria')">
+                </a>
+            </div>
+        </div>
+
+        <div class="card text-center">
+            <div class="card-body">
+            <h5 class="card-title"><strong>SISMed</strong></h5>
+                <a [routerLink]="['/home']">
+                    <img    id="idSisMed" src="assets/Imagenes/general/SISMed.jpg" height="170" class="d-inline-block align-top mr-2" alt="SisMed" 
+                            (click)="onImgSisMedClick()"
+                            (mouseenter)="onMouseEnter('idSisMed')" 
+                            (mouseleave)="onMouseLeave('idSisMed')">
+                </a>
+            </div>
+        </div>
+
+        <div class="card text-center">
+            <div class="card-body">
+            <h5 class="card-title"><strong>Laboratorio</strong></h5>
+                <a [routerLink]="['/home']">
+                    <img    id="idLaboratorio" src="assets/Imagenes/general/Laboratorio.jpg" height="170" class="d-inline-block align-top mr-2" alt="Laboratorio" 
+                            (click)="onImgLaboratorioClick()"
+                            (mouseenter)="onMouseEnter('idLaboratorio')" 
+                            (mouseleave)="onMouseLeave('idLaboratorio')">
+                </a>
+            </div>
+        </div>
+
+        <div class="card text-center">
+            <div class="card-body">
+            <h5 class="card-title"><strong>Control de Usuarios</strong></h5>
+                <a [routerLink]="['/home']">
+                    <img    id="idUsuario" src="assets/Imagenes/general/ControlUsuarios.jpg" height="170" class="d-inline-block align-top mr-2" alt="Control de usuario" 
+                            (click)="onImgUsuarioClick()"
+                            (mouseenter)="onMouseEnter('idUsuario')" 
+                            (mouseleave)="onMouseLeave('idUsuario')">
+                </a>
+            </div>
+        </div>
+        
+    </div>
+</div> -->

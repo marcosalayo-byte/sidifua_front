@@ -1,0 +1,263 @@
+<div class="container">
+    <div class="row pt-2">
+        <div class="col-12 my-3 pt-1 shadow">
+
+            <!-- Inicio Mantenimiento Usuario -->
+            <!-- ===========================  -->
+         
+            <div class="row pt-2"> 
+                <!-- <span class="border border-success rounded-circle bg-success" style="width: 5%; height: 10%;">1</span> -->
+                <div class="col-12 text-right mb-2" >
+                    
+                    <button  class="btn btn-danger" routerLink="/usuarioconsultar"> <i class="fa-solid fa-arrow-left"></i> Regresar  </button> 
+                    <hr class="mt-3">
+                </div>
+               
+                <div class="col-md-6 offset">
+                    <div class="card border-secondary  text-white mb-3" style="max-width:100rem;">
+                        <div class="card-header bg-dark"><strong>{{sAccion}}</strong></div>
+                        <div class="card-body text-dark">
+
+                            <!-- formulario -->
+                            <form [formGroup]="formUsuario" (ngSubmit)="guardarUsuario()" autocomplete="off" novalidate>
+                                
+                                <div class="form-row">
+                                    <div class="form-group col-md-12">
+                                        <label>Usuario</label>
+                                        <input type="text" class="form-control" id="" placeholder="Id usuario " formControlName="Usuario_Id" readonly>
+                                        <!-- <small *ngIf="usuarioNoValido" class="text-danger">Ingrese el usuario</small> -->
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label>Usuario</label>
+                                        <input type="text" class="form-control" id="sUsuLogin" placeholder="Usuario" formControlName="sUsuLogin" autocomplete="new-username" [class.is-invalid]="usuarioNoValido">
+                                        <small *ngIf="usuarioNoValido" class="text-danger">Ingrese el usuario</small>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label>Contraseña</label>
+                                        <input type="password" class="form-control" id="sUsuContrasena" placeholder="Contraseña" formControlName="sUsuContrasena" autocomplete="new-password" [class.is-invalid]="contrasenaNoValido">
+                                        <small *ngIf="contrasenaNoValido" class="text-danger">Ingrese el password</small>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label>Nombres</label>
+                                        <input type="text" class="form-control" id="sUsuNombres" placeholder="Nombres" formControlName="sUsuNombres" [class.is-invalid]="nombresNoValido">
+                                        <small *ngIf="nombresNoValido" class="text-danger">Ingrese los nombres</small>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label>Apellidos</label>
+                                        <input type="text" class="form-control" id="sUsuApellidos" placeholder="Apellidos" formControlName="sUsuApellidos" [class.is-invalid]="apellidosNoValido">
+                                        <small *ngIf="apellidosNoValido" class="text-danger">Ingrese los apellidos</small>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label>DNI</label>
+                                        <input type="text" (keydown)="soloNumeros($event)" class="form-control" id="sUsuDNI" placeholder="DNI" formControlName="sUsuDNI" [class.is-invalid]="dniNoValido">
+                                        <small *ngIf="dniNoValido" class="text-danger">Ingrese el DNI</small>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label>Tipo Usuario</label> 
+                                        <select id="" class="form-control" formControlName="nUsuTipoUsuario_Id">
+                                            <option  [value]="0" selected>Seleccione</option>
+                                            <option *ngFor="let oTipoUsuario of lstTipoUsuario" [value]="oTipoUsuario.TipoUsuario_Id">{{oTipoUsuario.sTipUsuDescripcion}}</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                                <hr>
+            
+                                <div class="form-row">
+
+                                    <div class="form-group col-md-6">
+                                    <!-- 
+                                        <label>Especialidad</label>
+                                        <input type="text" class="form-control" formControlName="sUsuEspecialidad">                                               
+                                    -->
+                                    <label>Especialidad</label>
+                                    <select id="" class="form-control" formControlName="Especialidad_Id">
+                                        <option [value]="" disabled selected>Seleccione</option>
+                                        <option *ngFor="let oEspecialidad of lstEspecialidad" [value]="oEspecialidad.value">{{oEspecialidad.viewValue2}}</option>
+                                        </select>
+
+                                    </div>
+
+                                   
+            
+                                    <div class="form-group col-md-3">
+                                        <label>Colegiatura</label>
+                                        <input type="text" class="form-control" formControlName="sUsuColegiatura">
+                                        <!-- <small *ngIf="colegiaturaNoValido" class="text-danger">Ingrese la Colegiatura</small> -->
+                                    </div> 
+                                    <div class="form-group col-md-3">
+                                        <label>RNE</label>
+                                        <input type="text" class="form-control" formControlName="sUsuRNE">
+                                        <!-- <small *ngIf="rneNoValido" class="text-danger">Ingrese RNE</small> -->
+                                    </div>                     
+                                    <div class="form-group col-md-12">
+                                        <label>Ipress</label>
+                                        <select id="" class="form-control" formControlName="nUsuIpressPreferida_Id">
+                                        <option [value]="0" disabled selected>Seleccione</option>
+                                        <option *ngFor="let oIpress of lstIpress" [value]="oIpress.value">{{oIpress.viewValue}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="nUsuEstado" formControlName="nUsuEstado" name="nUsuEstado">
+                                    <label class="custom-control-label" for="nUsuEstado">Activo</label>
+                                </div>
+                                <br>
+                                <div class="text-right mt-5">         
+                                    <button type="submit" class="btn btn-primary "> <i class="fa-solid fa-floppy-disk"></i> Guardar  </button>        
+                                </div>
+                            </form>
+                            <!-- formulario -->
+                        </div>
+                    </div>                    
+                </div> 
+
+                <div class="col-md-6 offset">
+                    <div class="card border-secondary  text-white mb-3" style="max-width:100rem;">
+                        <div class="card-header bg-dark"><strong>Permisos de Usuario</strong></div>
+                        <div class="card-body text-dark">
+                            <!-- Ini Modulo Menu -->
+                            <!-- <form class="form" [formGroup]="formModuloMenuUsuario" (ngSubmit)="guardarModuloMenu()"> -->
+                            <div class="form">
+                                <div class="col-12 border border-secondary p-2">                                
+                                    <div class="bg-dark text-white text-center">
+                                        <label for="">Modulos Menú</label>
+                                    </div>
+                                    
+                                    <!-- Modulo menu usuario -->
+                                    <div class=" d-md-flex">
+                                        <div class="overflow-auto bg-light" style="width: 100%; max-height: 300px;">
+                                            <div class="list-group list-group-flush text-left"> 
+                                                                        
+                                                <li *ngFor="let item of lstModuloMenuUsuario, let i=index" class="list-group-item list-group-item-action">                                           
+                                                    <input class="form-check-input pl-2"    type="checkbox" 
+                                                                                            
+                                                                                            [checked]="item.nUsuModMenEstado" 
+                                                                                            (change) ="item.nUsuModMenEstado =! item.nUsuModMenEstado ;updateSelectedModulo(item)"
+                                                                                            [disabled]="item.ModuloMenu_Id === 2 && bSeleccionarModuloFua && TotalModuloFua > 0">  
+                                                                                            <!-- [disabled]="bSeleccionarModMenUsuarioFua && TotalModuloFua > 0 && item.UsuarioModuloMenu_Id===2" -->
+
+                                                    <label class="form-check-label">  
+                                                        <i class="{{item.sModMenIcono}}" style="font-size: 18px;"></i>
+                                                        {{item.sModMenNombre}}                                                  
+                                                    </label>                                            
+                                                </li>             
+                                            </div>                                         
+                                        </div>                                   
+                                    </div>   
+                                    <!-- Modulo menu usuario -->
+                                </div>
+                            
+                                <!--
+                                <div class="text-right mt-2">         
+                                    <button  class="btn btn-primary "  (click)="guardarModuloMenu()"> <i class="fa-solid fa-floppy-disk"></i> Guardar  </button>        
+                                </div>  
+                                -->
+
+                            </div>
+                            <hr> 
+                            <!-- Fin Modulo Menu -->
+                            <!-- Ini Modulo Fua -->
+                            <!-- <div [ngStyle]="{'pointer-events': bSeleccionarFua ? 'auto' : 'none', 'opacity': bSeleccionarFua ? 1 : 0.5}"> -->
+                            <div class="form">
+                                <!-- <div [ngStyle]="{'pointer-events': (!bSeleccionarModuloFua) ? 'auto' : 'none', 'opacity': !bSeleccionarModuloFua ? 1 : 0.5}"> -->
+                                <div>
+                                    <div class="col-12 border border-secondary p-2 mt-3">                                
+                                        <div class="bg-dark text-white text-center">
+                                            <label for="">Modulos FUA</label>
+                                        </div>
+    
+                                        <!-- Modulo fua -->                               
+                                        
+                                        <div class="d-md-flex">
+                                            <div class="overflow-auto bg-light" style="width: 100%; max-height: 300px;">
+                                                <div class="list-group list-group-flush text-left"> 
+                                                                            
+                                                    <li *ngFor="let oModuloFua of lstModuloFua, let i=index" class="list-group-item list-group-item-action">                                           
+                                                        <input class="form-check-input pl-2" type="checkbox" 
+                                                                                            [(ngModel)]="oModuloFua.Acceso"
+                                                                                            [checked]="oModuloFua.Acceso"                                                                                             
+                                                                                            (change)="updateSelectedModuloFua(oModuloFua)"
+                                                                                            [disabled]="!bSeleccionarModMenUsuarioFua" 
+                                                                                            />                                            
+                                                        <label class="form-check-label">
+                                                            <i class="{{oModuloFua.sModIcono}}" style="font-size: 18px;"></i>
+                                                            {{oModuloFua.sModDescripcion}}
+                                                        </label>                                            
+                                                    </li> 
+                                                                    
+                                                </div>  
+                                            </div>
+                                        </div>                                                      
+                                        <!-- Modulo fua -->
+                                    </div>
+                                    <!-- 
+                                    <div class="text-right mt-2">         
+                                        <button  class="btn btn-primary "(click)="guardarModuloFua()"> <i class="fa-solid fa-floppy-disk"></i> Guardar  </button>        
+                                    </div> 
+                                    -->
+                                    <div class="row" style="padding-left: 1rem;">    
+                                        Total ModuloFua :{{TotalModuloFua}} 
+                                        <!-- 
+                                            <button  class="btn btn-primary "(click)="selectDeselectAllCheckbox()"> <i class="fa-solid fa-floppy-disk"></i> Guardar  </button>  
+
+                                            <div class="col-6">
+                                               <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" [(ngModel)]="chkSelectTodosModuloFua" (change)="selectDeselectCheckbox('select')">
+                                                    <label class="form-check-label">Seleccionar</label>
+                                               </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-check">
+                                                  <input type="checkbox" class="form-check-input" [(ngModel)]="chkDeselectTodosModuloFua" (change)="selectDeselectCheckbox('deselect')">
+                                                  <label class="form-check-label">Deseleccionar</label>
+                                                </div>
+                                            </div>
+                                         -->                                         
+                                    </div> 
+                                </div>
+
+                            </div>
+                            <!-- Fin Modulo fua -->
+                            
+
+                        </div>
+                    </div>
+                </div>
+
+            </div> 
+            <!-- ===========================  -->
+
+            <hr>
+
+        </div>
+    </div>
+
+</div>
+
+<!--
+{{bSeleccionarModMenUsuarioFua}} bSeleccionarModMenUsuarioFua
+{{chkDeselectTodosModuloFua}}
+-->
+
+<hr>
+<!-- <pre>
+    Estado del formulario:{{ formUsuario.status }}
+    <br>
+    status:{{ formUsuario.status }}
+</pre>
+<pre>
+
+   {{ formUsuario.value|json }}
+</pre> -->
+ 
+

@@ -1,0 +1,127 @@
+<p></p>
+<div class="container">
+  <div class="p-2 shadow">
+
+    <div class="form-group row">
+      <div class="col-12 pt-5 text-center">
+        <div class="card border-secondary text-white">
+          <div class="card-header bg-dark text-center"><strong>Auditoría y Aceptación de Fuas</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="filterForm" (keydown.enter)="triggerSearch()">
+      <div class="row mb-3 align-items-center">
+        <div class="col-md-3 mb-2 mb-md-0" ngbTooltip="Ipress">
+          <label for="Ipress_Id">IPRESS</label>
+          <select id="Ipress_Id" class="form-control" formControlName="Ipress_Id">
+            <option [value]="-1" selected>Seleccione IPRESS</option>
+            <option *ngFor="let oIpress of lstIpress" [value]="oIpress.value">{{oIpress.viewValue}}</option>
+          </select>
+        </div>
+        <div class="col-md-3 col-6 mb-2 mb-md-0" ngbTooltip="Fecha Inicial">
+          <label for="dFechaIni">Fecha Inicio</label>
+          <input type="date" id="dFechaIni" class="form-control" formControlName="dFechaIni"
+                 [class.is-invalid]="filterForm.get('dFechaIni')?.invalid && filterForm.get('dFechaIni')?.touched">
+        </div>
+        <div class="col-md-3 col-6 mb-2 mb-md-0" ngbTooltip="Fecha Final">
+          <label for="dFechaFin">Fecha Final</label>
+          <input type="date" id="dFechaFin" class="form-control" formControlName="dFechaFin"
+                 [class.is-invalid]="filterForm.get('dFechaFin')?.invalid && filterForm.get('dFechaFin')?.touched">
+        </div>
+        <div class="col-md-3 mb-2 mb-md-0" ngbTooltip="Estado de Aceptación">
+          <label for="sEstadoAceptacion">Estado</label>
+          <select id="sEstadoAceptacion" class="form-control" formControlName="sEstadoAceptacion">
+            <option [value]="-1" selected>Todos</option>
+            <option [value]="0">Por Revisar</option>
+            <option [value]="1">Aprobado</option>
+            <option [value]="2">Observado</option>
+          </select>
+        </div>
+      </div>
+      <div class="row mt-2 align-items-end">
+        <div class="col-md-10 mb-2 mb-md-0" ngbTooltip="Busqueda">
+          <label for="sBusqueda">Búsqueda</label>
+          <input type="text" id="sBusqueda" class="form-control" formControlName="sBusqueda"
+                 placeholder="Buscar por Nro Doc / Nombres / Cod Prestación">
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-info btn-block" type="button" (click)="triggerSearch()" [disabled]="loading">
+            <span *ngIf="!loading"><i class="fa-solid fa-magnifying-glass"></i> BUSCAR</span>
+            <span *ngIf="loading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            <span *ngIf="loading"> Buscando...</span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <br>
+
+    <div class="table-responsive form-group">
+      <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th rowspan="2" class="align-middle text-center">NRO FUA</th>
+            <th colspan="3" class="text-center">ATENCI&Oacute;N</th>
+            <th colspan="2" class="text-center">PACIENTE</th>
+            <th rowspan="2" class="align-middle text-center">ESTADO</th>
+            <th rowspan="2" class="align-middle text-center">OPERACIÓN</th>
+          </tr>
+          <tr>
+            <th scope="col" class="text-center">COD</th>
+            <th scope="col" class="text-center">Fecha</th>
+            <th scope="col" class="text-center">Hora</th>
+            <th scope="col" class="text-center">D.N.I./C.E.</th>
+            <th scope="col" class="text-center">Nombre</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="9" class="text-center py-5"> <div class="spinner-border text-info" role="status">
+                <span class="sr-only">Cargando...</span>
+              </div>
+              <p class="mt-2">{{ sMensaje }}</p>
+            </td>
+          </tr>
+          <tr *ngIf="!loading && initialLoadComplete && fuaList.length === 0">
+            <td colspan="9" class="text-center">{{ sMensaje }}</td> </tr>
+          <tr *ngFor="let fua of fuaList; let i = index;">
+            <th scope="row" class="align-middle">{{fua.sFuaNro}}</th>
+            <td class="align-middle">{{ fua.sPreCodigo }}</td>
+            <td class="text-center align-middle">{{fua.dFUAFechaAtencion}}</td>
+            <td class="text-center align-middle">{{quitarSegundos(fua.dFuaHoraAtencion)}}</td>
+            <td class="text-center align-middle">{{fua.sPerDocumento}}</td>
+            <td>{{fua.sPrsNombreCompleto}}</td>
+            <td class="text-center align-middle">
+              <span *ngIf="fua.nFuaAceptacion==0" class="badge badge-warning">POR REVISAR</span>
+              <span *ngIf="fua.nFuaAceptacion==1" class="badge badge-success">APROBADO</span>
+              <span *ngIf="fua.nFuaAceptacion==2" class="badge badge-danger">OBSERVADO</span>
+            </td>
+            <td class="text-center align-middle">
+              <a role="button" ngbTooltip="Auditar" class="btn p-0 text-info"
+                 [routerLink]="['/auditoria',fua.Fua_Id,'ver']" (click)="clic_EditarRutaLink()">
+                <i class="fa-solid fa-file-circle-check" style="font-size: 1.2em;"></i>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center p-2" *ngIf="!loading && collectionSize > 0">
+      <ngb-pagination [collectionSize]="collectionSize" [(page)]="page" [pageSize]="pageSize" [maxSize]="5"
+                      [rotate]="true" [ellipses]="false" [boundaryLinks]="true"
+                      (pageChange)="handlePageOrSizeChange()">
+      </ngb-pagination>
+
+      <select class="custom-select" style="width: auto"
+              [ngModel]="pageSize"
+              (ngModelChange)="pageSize = $event; handlePageOrSizeChange()"
+              [ngModelOptions]="{standalone: true}"> <option [ngValue]="10">10 por página</option>
+        <option [ngValue]="25">25 por página</option>
+        <option [ngValue]="50">50 por página</option>
+        <option [ngValue]="100">100 por página</option>
+      </select>
+    </div>
+  </div>
+</div>

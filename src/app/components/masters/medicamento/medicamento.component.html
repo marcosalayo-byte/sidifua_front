@@ -1,0 +1,119 @@
+<div class="container">
+    <div class="row pt-2">
+        <div class="col-12 my-3 pt-1 shadow">
+
+            <!--   Inicio Mantenimiento Medicamento   -->
+            <!--   ================================   -->
+         
+            <div class="row pt-2"> 
+                <div class="col-12 text-right mb-2" >                    
+                    <button  class="btn btn-danger" routerLink="/medicamentoconsultar" > <i class="fa-solid fa-arrow-left"></i> Regresar  </button> 
+                    <hr class="mt-3">
+                </div>
+                <!-- offset -->
+                <div class="col-md-12 ">
+                    <div class="card border-secondary  text-white mb-3" style="max-width:100rem;">
+                        <!-- <div class="card-header bg-dark"><strong></strong></div> -->
+                        <div class="card-header bg-dark"><strong>{{sAccion}}</strong></div>
+                        <div class="card-body text-dark">
+
+                            <!-- formulario -->
+                            
+                            <!-- <form autocomplete="off" [formGroup]="formUsuario" (ngSubmit)="guardarUsuario()"> -->
+                            <form autocomplete="off" [formGroup]="formMedicamento" (ngSubmit)="guardarMedicamento()">
+                                
+                                <div class="form-row">
+                                    <div class="form-group col-md-12">
+                                        <label>Id Medicamento</label>
+                                        <input type="text" class="form-control" id="" placeholder="Id Medicamento " formControlName="Medicamento_Id" readonly>
+                                        <!-- <small *ngIf="usuarioNoValido" class="text-danger">Ingrese el usuario</small> -->
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label>Código</label>
+                                        <!-- <input type="text" class="form-control" id="sUsuLogin" placeholder="Usuario" formControlName="sUsuLogin"[class.is-invalid]="usuarioNoValido"> -->
+                                        <input type="text" class="form-control" id="" placeholder="Código" formControlName="sMedCodigoSISMED" [class.is-invalid]="validarCodigo">
+                                        <small *ngIf="validarCodigo" class="text-danger">Ingrese el código</small>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label>Nombre</label>
+                                        <!-- <input type="password" class="form-control" id="sUsuContrasena" placeholder="Contraseña" formControlName="sUsuContrasena" [class.is-invalid]="contrasenaNoValido"> -->
+                                        <input type="text" class="form-control" id="" placeholder="Nombre" formControlName="sMedNombre" [class.is-invalid]="validarNombre">
+                                        <small *ngIf="validarNombre" class="text-danger">Ingrese el nombre</small>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="form-row">
+                                    <div class="form-group col-md-3">
+                                        <label>Presentación</label>
+                                        <!-- <input type="text" class="form-control" id="sUsuNombres" placeholder="Nombres" formControlName="sUsuNombres" [class.is-invalid]="nombresNoValido"> -->
+                                        <input type="text" class="form-control" id="" placeholder="Presentación" formControlName="sMedPresentacion" [class.is-invalid]="validarPresentacion">
+                                        <small *ngIf="validarPresentacion" class="text-danger">Ingrese los presentación</small>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Concentración</label>
+                                        <!-- <input type="text" class="form-control" id="sUsuApellidos" placeholder="Apellidos" formControlName="sUsuApellidos" [class.is-invalid]="validarConcentracion"> -->
+                                        <input type="text" class="form-control" id="" placeholder="Concentración" formControlName="sMedConcentracion" [class.is-invalid]="validarConcentracion">
+                                        <small *ngIf="validarConcentracion" class="text-danger">Ingrese los concentración</small>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Unidad de medida</label>
+                                        <!-- <input type="text" class="form-control" id="sUsuApellidos" placeholder="Apellidos" formControlName="sUsuApellidos" [class.is-invalid]="validarConcentracion"> -->
+                                        <input type="text" class="form-control" id="" placeholder="Unidad Medida" formControlName="sMedUnidadMedida" >
+                                        <small *ngIf="validarMedUnidadMedida" class="text-danger">Ingrese lo unidad de medida</small>
+                                    </div>
+
+
+                                    <div class="form-group col-md-3">
+                                        <label>Petitorio</label> 
+                                        <select id="" class="form-control" formControlName="sMedPetitorio">
+                                            <option  value="O" selected>Seleccione</option>
+                                            <option  value="S">S</option>
+                                            <option  value="N">N</option>
+                                        </select>
+                                    </div>
+
+
+                                </div>
+                               
+                                <div class="custom-control custom-checkbox">
+                                    <!-- <input type="checkbox" class="custom-control-input" id="nUsuEstado" formControlName="nUsuEstado" name="nUsuEstado"> -->
+                                    <input type="checkbox" class="custom-control-input" id="nMedEstado" formControlName="nMedEstado" name="nMedEstado">
+                                    <label class="custom-control-label" for="nMedEstado">Activo</label>
+                                </div>
+                                <div class="text-right mt-2">         
+                                    <button type="submit" class="btn btn-primary "> <i class="fa-solid fa-floppy-disk"></i> Guardar  </button>        
+                                </div>
+                            </form>
+                            <!-- formulario -->
+                        </div>
+                    </div>                    
+                </div> 
+
+
+
+            </div> 
+            <!-- ===========================  -->
+
+
+        </div>
+    </div>
+
+</div>
+
+<hr>
+<!-- -->
+    <!-- <pre>
+    Estado del formulario:{{ formMedicamento.status }}
+    <br>
+    status:{{ formMedicamento.status }}
+</pre>
+<pre>
+
+   {{ formMedicamentom.value|json }}
+</pre>  -->
+
+ 
+

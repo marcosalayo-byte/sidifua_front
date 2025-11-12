@@ -1,0 +1,227 @@
+
+<div class="container">
+    <div class="row pt-2">
+        <div class="col-12 my-3 pt-3 shadow">
+            <!-- <div class="card border-primary mb-3" style="max-width:100rem;"> -->
+            <div class="card border-light  text-white mb-3 text-center" style="max-width:100rem;">
+                <div class="card-header bg-dark"><strong>Listado de Usuario</strong></div>
+                <div class="card-body text-dark">
+
+                    <div class="row mt-5">
+                        <div class="col-md-1">
+                            <label> Busqueda</label>     
+                        </div>
+                        <div class="col-md-9 mb-3">
+                            <input type="text" class="form-control" [formControl]="sBuscar"  placeholder="Criterio de Busqueda" (keydown.enter)="filtrar()">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <button  class="btn btn-primary w-100" type="submit" (click)="filtrar()"><i class="fa-solid fa-magnifying-glass"></i>  Buscar </button>        
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row"> 
+                        <div class="col-md-10" ></div>
+                        <div class="col-md-2 text-right w-100">                            
+							<button routerLink="/usuario/0" class="btn btn-success w-100">
+							  <!--<button *ngIf="(isMostrarBtnNuevo$|async)" routerLink="/usuario/0"  class="btn btn-success w-100"> -->
+                              <!-- <button *ngIf="(nMostrarBtnNuevo)" routerLink="/usuario/0"  class="btn btn-success w-100"> -->
+                              <!-- <i class="fa-regular fa-file"></i>  -->
+                              <i class="fa-solid fa-file"></i> Nuevo                                 
+                            </button>
+                        </div>
+                    </div>
+                    <!-- table -->
+                    <div class="table-responsive"> 
+     
+                            <table class="table mt-3">
+                                <thead class="table-dark">
+                                <tr> 
+                                    <!-- <th scope="col">#</th> -->
+                                    <!-- <th scope="col">Id</th> -->
+                                    <th scope="col">Usuario</th>
+                                    <th scope="col">Nombre</th>
+                                    <th scope="col">Dni</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col">Opciones</th>
+                        
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                    <tr *ngFor="let usuario of lstUsuario, let i=index"> 
+                                        <!-- <th scope="row">{{i+1}}                </th> -->                        
+                                        <!-- <td>            {{usuario.Usuario_Id}} </td> -->
+                                        <td> {{usuario.sUsuLogin}}</td>
+                                        <td> {{usuario.sUsuNombres}} - {{usuario.sUsuApellidos}}</td>
+                                        <td> {{usuario.sUsuDNI}}</td>
+                                        <td> 
+                                            <span *ngIf="usuario.nUsuEstado==0" class="badge badge-warning">DESHABILITADO</span>
+                                            <span *ngIf="usuario.nUsuEstado==1" class="badge badge-success">ACTIVO </span>  
+                                           
+                                        </td>
+                                        <td>
+
+            
+                                            <a role="button" ngbTooltip="Editar" class="btn p-0 text-info mr-1" [routerLink]="['/usuario',usuario.Usuario_Id]" >
+                                                <i class="fa-solid fa-file-pen" style="font-size: 18px"></i>
+                                            </a>
+                                            <!-- <a  role="button" ngbTooltip="Eliminar" class="btn p-0 text-danger" >
+                                                <i class="fa-solid fa-trash" style="font-size: 18px"></i>
+                                            </a> -->
+                                        </td>
+                                    </tr>
+                            
+                                </tbody>
+                            </table>
+                        
+                            <div class="d-flex left-content-between p-2" style="font-size: 12px; font-weight: bold;">
+                              <ngb-pagination
+                                      [collectionSize]="collectionSize" 
+                                      [(page)]="page"
+                                      [maxSize]="10"
+                                      [rotate]="true"
+                                      [ellipses]="false"
+                                      [boundaryLinks]="true"
+                                      (pageChange)="filtrar()">
+                              </ngb-pagination>
+                          </div> 
+                    </div>
+                    <!-- table -->
+
+                    
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 
+    <ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <h4 class="modal-title" id="modal-basic-title">Hi there!</h4>
+      <button type="button " class="close button5" aria-label="Close" (click)="d('Cross click')">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>Hello, World!</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-dark" (click)="c('Save click')">Save</button>
+    </div>
+  </ng-template>
+  
+  <button class="btn btn-lg btn-outline-primary" (click)="open(content)">Launch demo modal</button> 
+-->
+
+
+
+<!-- modal -->
+
+<!-- <ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <h4 class="modal-title" id="modal-basic-title"><i class="fa-regular fa-user"></i>  Usuario</h4>
+      <button type="button " class="close button5" aria-label="Close" (click)="d('Cross click')">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+        <div class="row pt-2"> 
+            <div class="col-12">                
+              
+                <form>
+                    <div class="form-row">
+                      <div class="form-group col-md-6">
+                        <label for="inputEmail4">Usuario</label>
+                        <input type="text" class="form-control" id="sUsuLogin" placeholder="Usuario">
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="inputPassword4">Contraseña</label>
+                        <input type="password" class="form-control" id="sUsuContrasena" placeholder="Contraseña">
+                      </div>
+                    </div>
+                    <hr>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                          <label>Nombres</label>
+                          <input type="text" class="form-control" id="sUsuNombres" placeholder="Nombres">
+                        </div>
+                        <div class="form-group col-md-6">
+                          <label>Apellidos</label>
+                          <input type="text" class="form-control" id="sUsuApellidos" placeholder="Apellidos">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                          <label>DNI</label>
+                          <input type="text" class="form-control" id="sUsuDNI" placeholder="DNI">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="inputState">Tipo Usuario</label>
+                            <select id="inputState" class="form-control">
+                              <option selected>Seleccione</option>
+                              <option selected>Seleccione</option>
+                              <option>Administrador</option>
+                              <option>Médico</option>
+                              <option>Farmaceutico</option>
+                              <option>Cirujano Dentista</option>
+                              <option>Obstetriz</option>
+                              <option>Trabajadora Social</option>
+                              <option>Psicologa</option>
+                              <option>Tecnólogo Médico</option>
+                              <option>Nutrición</option>
+                              <option>Tecnólogo Médico</option>
+                              <option>Técnico Enfermería</option>
+                              <option>Auxiliar de Enfermería</option>
+                              <option>Otro</option>
+                            </select>
+                          </div>
+                    </div>
+                    <hr>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="inputState">Especialidad</label>
+                            <select id="inputState" class="form-control">
+                              <option selected>Seleccione</option>
+                              <option>..</option>
+
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label for="inputZip">RNE</label>
+                            <input type="text" class="form-control" id="inputZip">
+                        </div>
+
+                        <div class="form-group col-md-3">
+                            <label for="inputCity">Colegiatura</label>
+                            <input type="text" class="form-control" id="inputCity">
+                        </div>                      
+                        <div class="form-group col-md-12">
+                            <label for="inputState">Ipress</label>
+                            <select id="inputState" class="form-control">
+                              <option selected>Seleccione</option>
+                              <option>Administrador</option>
+                              <option>...</option>
+                   
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="custom-control custom-checkbox">
+                        <input type="checkbox" class="custom-control-input" id="customCheck1">
+                        <label class="custom-control-label" for="customCheck1">Activo</label>
+                      </div>
+                    <button type="submit" class="btn btn-primary">Sign in</button>
+                  </form>                
+                  
+            </div> 
+        </div> 
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary" (click)="c('Save click')"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </ng-template>
+  <button class="btn btn-lg btn-outline-primary" (click)="open(content)">Launch demo modal</button> -->

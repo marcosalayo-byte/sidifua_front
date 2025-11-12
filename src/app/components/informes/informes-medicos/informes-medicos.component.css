@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+.input-group .input-cie {
+  /* No crecer, no encogerse, y tener una base de ancho fijo */
+  flex: 0 0 120px; /* Puedes ajustar 120px al ancho que prefieras */
+}
+
+.input-group .input-descripcion {
+  /* Permitir que este input crezca y ocupe el espacio restante */
+  flex: 1 1 auto;
+}

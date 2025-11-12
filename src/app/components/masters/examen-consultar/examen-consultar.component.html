@@ -1,0 +1,113 @@
+<div class="container">
+    <div class="row pt-2">
+        <div class="col-12 my-3 pt-3 shadow">
+            <div class="card border-light  text-white mb-3 text-center" style="max-width:100rem;">
+                <div class="card-header bg-dark"><strong>Listado de Examenes</strong></div>
+                <div class="card-body text-dark">
+
+                    <div class="row mt-5">
+                        <div class="col-md-1">
+                            <label> Busqueda</label>     
+                        </div>
+                        <div class="col-md-9 mb-3">
+                            <input type="text" class="form-control" [formControl]="sBuscar" placeholder="Criterio de Busqueda" (keydown.enter)="filtrar()">
+   
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <button  class="btn btn-primary w-100" type="submit" (click)="filtrar()" (keydown.enter)="filtrar()"><i class="fa-solid fa-magnifying-glass"></i>  Buscar </button>
+                        </div>
+                    </div>
+
+                    
+                    <hr>
+                    <div class="row"> 
+                        <div class="col-md-10" ></div>
+                        <div class="col-md-2 text-right w-100"> 
+                            <button routerLink="/examen/0"  class="btn btn-success w-100">
+                              <i class="fa-solid fa-file"></i> Nuevo                                 
+                            </button>
+                        </div>
+                    </div>
+                    <!-- <div class="row"> 
+                        <div class="col-md-10" ></div>
+                        <div class="col-md-2 text-right w-100"> 
+                            <button routerLink="/examencampoconsultar"  class="btn btn-success w-100">
+                              <i class="fa-solid fa-file"></i> Asignar Campos                                 
+                            </button>
+                        </div>
+                    </div> -->
+                     <!-- table -->
+                     <div class="table-responsive"> 
+     
+                        <table class="table mt-3">
+                            <thead class="table-dark">
+                            <tr> 
+           
+                                <!-- <th scope="col">Examen_Id</th> -->
+                                 <th scope="col">ID</th>
+                                <th scope="col">Código</th>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Descripción</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Opciones</th>
+                    
+                            </tr>
+                            </thead>
+                            <tbody>
+            
+                                
+                                <tr *ngFor="let oExamen of lstExamenDto, let i=index"> 
+                                    <td> {{oExamen.Examen_Id}}</td>                             
+                                    <td > {{oExamen.sExaCodigo}}</td>
+                                    <td> {{oExamen.sExaNombre}}</td>
+                                    <td> {{oExamen.sExaDescripcion}}</td>
+                                    <td> 
+                                        <span *ngIf="oExamen.nExaEstado==0" class="badge badge-warning">DESHABILITADO</span>
+                                        <span *ngIf="oExamen.nExaEstado==1" class="badge badge-success">ACTIVO </span>  
+                                       
+                                    </td>
+                                    <td>
+                                        <a role="button" ngbTooltip="Editar"                class="btn p-0 text-info mr-1" [routerLink]="['/examen',oExamen.Examen_Id]" >
+                                            <i class="fa-solid fa-pen-to-square" style="font-size: 19px"></i>
+                                        </a>
+                                        <!-- <a  role="button" ngbTooltip="Configurar Numeración" class="btn p-0 text-info mr-1"  [routerLink]="['/ipressnumeracion',oExamen.Ipress_Id]" >
+                                            <i class="fa-solid fa-wrench" style="font-size: 19px"></i>
+                                        </a> -->
+                                        <a  role="button" ngbTooltip="Eliminar" class="btn p-0 text-danger"  (click)="confirmarEliminar(oExamen)">
+                                            <i class="fa-solid fa-trash-can" style="font-size: 19px"></i>
+                                        </a>
+                                    </td>
+                                </tr> 
+                               
+                        
+                            </tbody>
+                        </table>
+                    
+                        <div class="d-flex left-content-between p-2"  style="font-size: 12px; font-weight: bold;">
+                            <ngb-pagination
+                                    [collectionSize]="collectionSize" 
+                                    [(page)]="page"
+                                    [maxSize]="10"
+                                    [rotate]="true"
+                                    [ellipses]="false"
+                                    [boundaryLinks]="true"
+                                    (pageChange)="filtrar()">
+                            </ngb-pagination>
+                          </div> 
+                </div>
+                <!-- table -->
+
+                
+
+                   
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

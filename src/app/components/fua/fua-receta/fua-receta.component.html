@@ -1,0 +1,283 @@
+<br>
+<div class="container">
+  <div class="col-12 text-right mb-2 no-imprimir">
+    <button class="btn btn-danger" (click)="regresar()"> <i class="fa-solid fa-arrow-left"></i>
+      Regresar </button>
+  </div>
+  <br class="no-imprimir">
+  <div id="fua" class=" row shadow pb-2 bordered ">
+    <!-- Ini Receta Lado A      -->
+    <div class="col-md-6">
+      <div class="row">
+        <div class="col-2"><img src="/assets/Region.jpg" style="width: 100%;"> </div>
+        <div class="col-7 text-center recipe-size-09-bold" style="padding-top: 1rem; padding-left: 2rem;">RECETA ÚNICA ESTANDARIZADA</div>
+        <div class="col-3 text-right recipe-size-09-bold" style="padding-top: 1rem;">Nº {{ (oFua1?.Fua_Id || '').toString().padStart(5, '0') }}</div>
+      </div>
+      <hr style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+      <div class="row">
+        <div class="col-4 recipe-size-06"> Establecimiento de Salud </div>
+        <div class="col-6 line-botton recipe-size-06">{{oDatosIpress?.sIprCodigo}}-{{oDatosIpress?.sIprNombre}}</div>
+        <div class="col-1 recipe-size-06">Edad</div>
+        <div class="col-1 recipe-size-06 line-botton text-center">{{sEdadFormateada}}</div>
+      </div>
+      <div class="row">
+        <div class="col-4 recipe-size-06"> Nombres y Apellidos </div>
+        <div class="col-8 line-botton recipe-size-06">{{oFua1?.sPerPrimerNombre}} {{oFua1?.sPerOtrosNombres}},
+          {{oFua1?.sPerApellidoPaterno}} {{oFua1?.sPerApellidoMaterno}}</div>
+      </div>
+      <div class="row" style="padding-top: 0.2rem;">
+        <div class="col-4 recipe-size-06"> Código del Asegurado </div>
+        <div class="col-3 box recipe-size-06">{{oFua1?.sFuaNumAsegurado}}-{{oFua1?.sFuaNumeroAsegurado}}</div>
+        <div class="col-1 recipe-size-06"> DNI </div>
+        <div class="col-3 box recipe-size-06">{{oFua1?.sPerDocumento}}</div>
+      </div>
+      <div class="row">
+        <div class="col-4 recipe-size-06"> Nº de FUA</div>
+        <div class="col-4 recipe-size-06 line-botton text-center">{{oFua1?.sFuaNro1}}-{{oFua1?.sFuaNro2}}-{{oFua1?.sFuaNro3}}</div>
+        <div class="col-1 recipe-size-06"> </div>
+        <div class="col-3 "></div>
+      </div>
+      <div class="row" style="padding-top: 0.4rem;">
+        <div class="col-4 recipe-size-06-bold-color text-center"> USUARIO</div>
+        <div class="col-4 recipe-size-06-bold-color text-center"> ATENCIÓN </div>
+        <div class="col-4 recipe-size-06-bold-color text-center"> ESPECIALIDAD MÉDICA </div>
+      </div>
+
+      <div class="row">
+        <div class="col-3 recipe-size-06"> Demanda</div>
+        <div class="col-1 box"></div>
+        <div class="col-3 recipe-size-06"> Consulta Ext. </div>
+        <div class="col-1 box"><show-check [valid]="oFua1?.nFUAPrestacion_Id==31 && oDatosIpress?.nUsuTipoUsuario_Id==1"
+          [ngClass]="{'recipe-size-05-check': oFua1?.nFUAPrestacion_Id==31 && oDatosIpress?.nUsuTipoUsuario_Id==1}"></show-check></div>
+        <div class="col-3 recipe-size-06"> Medicina </div>
+        <div class="col-1 box"></div>
+      </div>
+
+      <div class="row">
+        <div class="col-3 recipe-size-06"> SIS</div>
+        <!-- <div class="col-1 box"></div> -->
+        <div class="col-1 box"><show-check [valid]="nCheck==4"
+            [ngClass]="{'recipe-size-05-check': nCheck==4}"></show-check></div>
+        <div class="col-3 recipe-size-06"> Emergencia </div>
+        <div class="col-1 box"><show-check [valid]="oFua1?.nFuaTipoAtencion==3"
+            [ngClass]="{'recipe-size-05-check': oFua1?.nFuaTipoAtencion==3}"></show-check></div>
+        <div class="col-3 recipe-size-06"> Cirugia </div>
+        <div class="col-1 box"></div>
+      </div>
+
+      <div class="row">
+        <div class="col-3 recipe-size-06"> Int. Sanitaria</div>
+        <div class="col-1 box"><show-check [valid]="nCheck==3"></show-check></div>
+        <div class="col-3 recipe-size-06"> Odontologia </div>
+        <div class="col-1 box"><show-check [valid]="oDatosIpress?.nUsuTipoUsuario_Id==3"
+          [ngClass]="{'recipe-size-05-check': oDatosIpress?.nUsuTipoUsuario_Id==3}"></show-check></div>
+        <div class="col-3 recipe-size-055"> Gineco-Obstetricia </div>
+        <div class="col-1 box"></div>
+      </div>
+
+      <div class="row">
+        <div class="col-3 recipe-size-06"> </div>
+        <div class="col-1 "></div>
+        <div class="col-3 recipe-size-06"> </div>
+        <div class="col-1 "></div>
+        <div class="col-3 recipe-size-06"> Pediatría</div>
+        <div class="col-1 box"></div>
+      </div>
+
+      <div class="row">
+        <div class="col-1 recipe-size-06"> Otros</div>
+        <div class="col-3 line-botton"></div>
+        <div class="col-1 recipe-size-06"> Otros </div>
+        <div class="col-3 line-botton"></div>
+        <div class="col-1 recipe-size-06"> Otros</div>
+        <div class="col-3 line-botton"></div>
+      </div>
+
+      <div class="row" style="padding-top: 0.4rem;">
+        <div class="col-2 recipe-size-06"> H. Clinica</div>
+        <div class="col-2 ">
+          <div class="row">
+            <div class="col-12 box recipe-size-06">{{oFua1?.sFuaHistoriaClinica}}</div>
+          </div>
+
+        </div>
+
+        <div class="col-2 recipe-size-06"> CIE-10 </div>
+
+        <div class="col-6 ">
+          <div class="row">
+            <div *ngFor="let elemento of elementos; let i = index" class="col-2 box recipe-size-06"
+              style="height: 1rem;">
+              {{ elemento }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="padding-top: 0.4rem;">
+        <div class="col-12 recipe-size-06-bold-color text-center"> DIAGNÓSTICO</div>
+      </div>
+
+      <div class="row" style="padding-top: 3px;">
+        <div class="col-12 ">
+          <div *ngFor="let item of FUA3">
+            <div class="col-12 line-botton recipe-size-06 "> {{ acortarDiagnostico(item.sDiaDescripcionIngreso, 70) }} -
+              <strong>{{item?.sDiaTipoIngreso}}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="padding-top: 0.4rem;">
+        <div class="table-responsive">
+          <!-- Encabezado -->
+          <div class="grid-header recipe-size-06-bold-color">
+            <div>Nº</div>
+            <div>Producto Farmacéutico o Insumo</div>
+            <div>Concentración</div>
+            <div>F.F.</div>
+            <div>Cant.</div>
+          </div>
+          <!-- Cuerpo -->
+          <div *ngFor="let item of listaCombinada; let i = index" class="grid-row recipe-size-06 border-bottom">
+            <div>{{ i + 1 }}</div>
+            <div>{{ item.nombre }}</div>
+            <div>{{ item.concentracion }}</div>
+            <div>{{ item.presentacion }}</div>
+            <div>{{ item.cantidad }}</div>
+          </div>
+        </div>
+      </div>
+      <br>
+      <br>
+      <div class="row">
+        <div class="col-3 line-botton"></div>
+        <div class="col-1"></div>
+
+        <div class="col-4">
+          <div class="text-center recipe-size-06">{{ sFechaAtencion }}</div>
+          <div class="line-botton"></div>
+        </div>
+
+        <div class="col-1"></div>
+
+        <div class="col-3">
+          <div class="text-center recipe-size-06">{{ sFechaVencimiento }}</div>
+          <div class="line-botton"></div>
+        </div>
+      </div>
+      <div class="row text-center">
+        <div class="col-3 recipe-size-06">
+          <div>Sello / Firma/</div>
+          <div>Col.Profesional</div>
+        </div>
+
+        <div class="col-1"></div>
+
+        <!-- Fecha de atención -->
+        <div class="col-4 recipe-size-06">
+          <div>Fecha de atención</div>
+        </div>
+
+        <div class="col-1"></div>
+
+        <div class="col-3 recipe-size-06">
+          <div>Válido hasta</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 recipe-size-06-bold text-center"> ¡El Medicamento Cura si se Usa Racionalmente!</div>
+      </div>
+    </div>
+
+    <!-- Ini Receta Lado B      -->
+    <div class="col-md-6">
+
+      <div class="row">
+        <div class="col-2"><img src="/assets/Region.jpg" style="width: 100%;"> </div>
+        <div class="col-7 text-center recipe-size-09-bold" style="padding-top: 0.7rem; padding-left: 2.5rem;">RECETA ÚNICA ESTANDARIZADA <p style="margin-bottom: 0rem;">INDICACIONES</p>
+        </div>
+        <div class="col-3 text-right recipe-size-09-bold" style="padding-top: 0.7rem;">Nº {{ (oFua1?.Fua_Id || '').toString().padStart(5, '0') }}</div>
+      </div>
+      <hr style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
+      <div class="row">
+        <div class="col-4 recipe-size-06"> Establecimiento de Salud </div>
+        <div class="col-8 line-botton recipe-size-06">{{oDatosIpress?.sIprCodigo}}-{{oDatosIpress?.sIprNombre}}</div>
+      </div>
+      <div class="row">
+        <div class="col-4 recipe-size-06"> Nombres y Apellidos </div>
+        <div class="col-8 line-botton recipe-size-06">{{oFua1?.sPerPrimerNombre}} {{oFua1?.sPerOtrosNombres}},
+          {{oFua1?.sPerApellidoPaterno}} {{oFua1?.sPerApellidoMaterno}}</div>
+      </div>
+      <!-- <br> -->
+
+      <div class="row" style="padding-top: 0.4rem;">
+        <!-- table -->
+        <div class="table-responsive">
+          <!-- Encabezado -->
+          <div class="grid-header-ind recipe-size-06-bold-color">
+            <div>Nº</div>
+            <div>Producto Farmacéutico</div>
+            <div>Dosis</div>
+            <div>Vía</div>
+            <div>Frecuencia</div>
+            <div>Duración</div>
+          </div>
+          <!-- Cuerpo -->
+          <div *ngFor="let oMed of oMedicamentos; let i=index" class="grid-row-ind recipe-size-06 border-bottom">
+            <div>{{i+1}}</div>
+            <div>{{oMed.sMedNombre}}</div>
+            <div>{{oMed.sDiaMedIndicacion}}</div>
+          </div>
+
+        </div>
+        <!-- table -->
+      </div>
+      <br>
+      <br>
+      <br>
+      <div class="row">
+        <div class="col-3 line-botton"></div>
+        <div class="col-1"></div>
+        <div class="col-4">
+          <div class="text-center recipe-size-06">{{ sFechaAtencion }}</div>
+          <div class="line-botton"></div>
+        </div>
+
+        <div class="col-1"></div>
+
+        <div class="col-3">
+          <div class="text-center recipe-size-06">{{ sFechaVencimiento }}</div>
+          <div class="line-botton"></div>
+        </div>
+      </div>
+
+      <div class="row text-center">
+        <div class="col-3 recipe-size-06"> Sello / Firma/ Col.Profesional</div>
+        <div class="col-1"></div>
+        <div class="col-4 recipe-size-06"> Fecha de atención </div>
+        <div class="col-1"></div>
+        <div class="col-3 recipe-size-06"> Válido hasta</div>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-12 recipe-size-06-bold text-center"> ¡El Medicamento Cura si se Usa Racionalmente!</div>
+      </div>
+    </div>
+
+  </div>
+  <br>
+  <div class="row no-imprimir">
+
+    <div class="col-6">
+      <button class="btn btn-block btn-primary mb-3" (click)="saveRecetaPDF()">
+        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 22px"></i> Descargar Receta
+      </button>
+    </div>
+    <div class="col-6">
+      <button class="btn btn-block btn-primary mb-3" (click)="imprimir()"> <i class="fa-solid fa-print"
+          style="font-size: 22px"></i> Imprimir</button>
+    </div>
+  </div>
+
+</div>

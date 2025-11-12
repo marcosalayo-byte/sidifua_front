@@ -1,0 +1,10 @@
+hr {
+    border-color: #1471d6;
+    border-width: 2.8px;
+    border-style: double; 
+}
+
+.bloqueado {
+    pointer-events: none;
+    opacity: 1; /* Opcional: Puedes ajustar la opacidad para hacer que los elementos se vean desactivados. */
+}

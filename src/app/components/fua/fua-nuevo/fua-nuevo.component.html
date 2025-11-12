@@ -1,0 +1,60 @@
+<div class="container">
+  <div class="row pt-2">
+    <div class="col-12 my-3 pt-1 shadow">
+
+      <div class="col-12 text-right mb-2">
+        <button class="btn btn-danger" routerLink="/fua"> <i class="fa-solid fa-arrow-left"></i> Regresar </button>
+      </div>
+      <hr>
+      <div class="card border-secondary  text-white mb-3" style="max-width:100rem;">
+        <div id="go-top" class="card-header bg-dark text-center"><strong>Agregar Formato &Uacute;nico de
+            Atenci&oacute;n</strong></div>
+      </div>
+      <app-datos-generales id="go-general" [parentForm]="parentForm" (edadCalculated)="ObtenerEdad_FuaNuevo($event)"
+        (listen_sexo)="recibeSexo($event)" (listen_saludMaterna)="obtenerNroSaludMaterna($event)"></app-datos-generales>
+      <app-actividades-preventivas id="go-triaje" [edad]="edad" [sexo]="sexo"
+        [nroSaludMaterna]="nSaludMaterna"></app-actividades-preventivas>
+      <app-vacunas></app-vacunas>
+      <app-diagnostico id="go-dx" [idIPress]="goFUA1?.dataForm.get('nFuaIpress_Id').value"
+        (listen_logs)="addUpd($event)"></app-diagnostico>
+      <app-observaciones></app-observaciones>
+
+      <div class="row">
+        <div class="col-md-8">
+          <button id="go-save" class="btn btn-primary btn-block mb-3" (click)="confirmSave()">
+            <app-loader key="fua_full" #fua_full></app-loader>
+            GUARDADO GENERAL
+          </button>
+        </div>
+        <div class="col-md-4">
+          <button class="btn btn-secondary btn-block mb-3" (click)="confirmCancel()">CANCELAR</button>
+        </div>
+      </div>
+      <div class="fly-block" style="margin-bottom: 60px;">
+        <a role="button" (click)="scroll('go-top')" class="bg-secondary d-md-none d-block" ngbTooltip="Ir Arriba">
+          <fa-icon icon="arrow-circle-up" class="text-white"></fa-icon>
+        </a>
+        <a role="button" (click)="scroll('go-top')" class="bg-secondary d-md-block d-none" ngbTooltip="Ir General">
+          <fa-icon icon="hospital" class="text-white"></fa-icon>
+        </a>
+        <a role="button" (click)="scroll('go-triaje')" class="bg-secondary d-md-block d-none" ngbTooltip="Ir Triaje">
+          <fa-icon icon="syringe" class="text-white"></fa-icon>
+        </a>
+        <a role="button" (click)="scroll('go-dx')" class="bg-secondary d-md-block d-none" ngbTooltip="Ir Dx">
+          <fa-icon icon="user-md" class="text-white"></fa-icon>
+        </a>
+        <a role="button" (click)="scroll('go-farmacia')" class="bg-secondary d-md-block d-none"
+          ngbTooltip="Ir Farmacia">
+          <fa-icon icon="notes-medical" class="text-white"></fa-icon>
+        </a>
+        <a role="button" (click)="scroll('go-laboratorio')" class="bg-secondary d-md-block d-none"
+          ngbTooltip="Ir Laboratorio">
+          <fa-icon icon="prescription-bottle" class="text-white"></fa-icon>
+        </a>
+        <a role="button" (click)="scroll('go-save')" class="bg-secondary" ngbTooltip="Ir Abajo">
+          <fa-icon icon="arrow-circle-down" class="text-white"></fa-icon>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

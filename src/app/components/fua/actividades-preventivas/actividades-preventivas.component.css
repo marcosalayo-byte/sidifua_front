@@ -1,0 +1,47 @@
+.form-check-input:not(:checked), .form-check-input:checked {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.check-refuerzo{
+    margin-right: -.5rem;
+}
+
+.sombreado{
+    /* background-color:transparent; */
+    background-color: rgb(37, 202, 122);
+    
+}
+
+/* Actividad Precventiva */
+/* .tamano{
+    font-size: 14px;
+}
+
+@media screen and (max-width : 500px) {
+    .tamano{
+        font-size: 12px;
+    }
+   
+} */
+
+.custom-control.custom-checkbox-horizontal {
+    display: inline-block; /* Muestra los controles en línea en lugar de en bloque */
+    margin-right: 20px; /* Ajusta el espacio entre los controles (puedes personalizarlo) */
+  }
+
+/* 
+=============================================================
+    Estipo par poner en Horizontal un label con su control 
+=============================================================*/
+  .form-inline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .form-inline label {
+    /* Espacio entre el label y el select */
+    margin-right: 10px; 
+  }

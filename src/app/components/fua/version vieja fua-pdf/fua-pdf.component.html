@@ -1,0 +1,970 @@
+<div class="col-12 text-right mb-2 no-imprimir" style="padding-top: 1rem;" >                    
+    <button  class="btn btn-danger" routerLink="/fua"> <i class="fa-solid fa-arrow-left"></i> Regresar  </button>
+</div>
+<hr class="no-imprimir">
+<!-- <h6 class="mb-4 text-center">FUA N&deg;: <span class="text-danger">{{gG('sFuaNro1')}}-{{gG('sFuaNro2')}}-{{gG('sFuaNro3')}}</span></h6> -->
+<div id="fua" class="p-0 m-0">
+    <table class="table table-borderless">
+        <tr>
+            <td>
+                <img src="/assets/MINSA.png" style="margin-top: 0px;margin-bottom: 2px;">
+                
+                <a style="background-color: gray; padding: 0.65rem; color: #fff"> <strong>Seguro Integral de Salud</strong></a>
+                <a style=" font-size: 1rem;font-weight: bold; padding-left: 0.5rem;"> ANEXO 1</a>
+            </td>
+                     
+            
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h fua-title-superior">
+            <td colspan="10">
+                FORMATO ÚNICO DE ATENCIÓN - FUA
+            </td>
+        </tr>
+        <tr>
+            <td class="border-0 w-20"></td>
+            <td class="va-m p-2 border-0 2-40">
+                <table class="table table-bordered m-0">
+                    <tr class="fua-title-h fua-numbers-title">
+                        <td colspan="3">NÚMERO DE FORMATO</td>
+                    </tr>
+                    <tr class="fua-numbers-detail">
+                        <td class="text-center w-20">{{gG('sFuaNro1')}}</td>
+                        <td class="text-center w-25">{{gG('sFuaNro2')}}</td>
+                        <td class="text-center w-55">N&deg; <span class="text-danger" style="font-size: 1rem;">{{gG('sFuaNro3')}}</span></td>
+                    </tr>
+                </table>
+            </td>
+            <td class="va-m border-0 w-40">
+            <!-- 
+                    <table class="table table-bordered m-0">
+                    <tr class="fua-title-h">
+                        <td colspan="6">INSTITUCIÓN EDUCATIVA</td>
+                        <td colspan="2">CÓDIGO</td>
+                    </tr>
+                    <tr>
+                        <td colspan="6">{{getIE()}}&nbsp;</td>
+                        <td colspan="2">{{gG('sFuaIECodigo')}}</td>
+                    </tr>
+                    <tr>
+                        <td class="fua-subtitle-h" [ngClass]="{'opt-check':isGrado('I')}">INIC.</td>
+                        <td class="fua-subtitle-h" [ngClass]="{'opt-check':isGrado('P')}">PRIM.</td>
+                        <td class="fua-subtitle-h" [ngClass]="{'opt-check':isGrado('S')}">SEC.</td>
+                        <td class="w-10">{{getGrado()}}</td>
+                        <td class="fua-subtitle-h">SECCIÓN</td>
+                        <td class="w-10">{{getSeccion()}}</td>
+                        <td class="fua-subtitle-h">TURNO</td>
+                        <td class="w-10">{{getTurno()}}</td>
+                    </tr>
+                </table> 
+            -->
+            </td>
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td colspan="10">
+                DE LA INSTITUCIÓN PRESTADORA DE SERVICIO DE SALUD
+            </td>
+        </tr>
+        <tr class="fua-subtitle">
+            <td colspan="3">
+                CÓDIGO RENAES DE LA IPRESS
+            </td>
+            <td colspan="7">
+                NOMBRE DE LA IPRESS QUE REALIZA LA ATENCIÓN
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                {{gDI('sIprCodigo')}}&nbsp;
+            </td>
+            <td colspan="7">
+                {{gDI('sIprNombre')}}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="10" class="separator"></td>
+        </tr>
+        <tr class="fua-title-h">
+            <td colspan="3">PERSONAL QUE ATIENDE</td>
+            <td colspan="2">LUGAR DE ATENCIÓN</td>
+            <td colspan="2">ATENCIÓN</td>
+            <td colspan="3">REFERENCIA REALIZADA POR</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle left">DE LA IPRESS</td>
+            <td class="box"><show-check [valid]="fGeneral.nFuaPersonaldeAtencion==1"></show-check></td>
+            <td class="fua-subtitle">CODIGO DE LA OFERTA FLEXIBLE</td>
+            <td class="fua-subtitle left">INTRAMURAL</td>
+            <td class="box"><show-check [valid]="fGeneral.nFuaLugarAtencion==1"></show-check></td>
+            <td class="fua-subtitle left">AMBULATORIA</td>
+            <td class="box"><show-check [valid]="fGeneral.nFuaTipoAtencion==1"></show-check></td>
+            <td class="fua-subtitle">COD. RENAES</td>
+            <td class="fua-subtitle">NOMBRE DE LA IPRESS U OFERTA FLEXIBLE</td>
+            <td class="fua-subtitle">N° HOJA DE LA REFERENCIA</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle left">ITINERANTE</td>
+            <td class="box"><show-check [valid]="fGeneral.nFuaPersonaldeAtencion==2"></show-check></td>
+            <td rowspan="2">&nbsp;</td>
+            <td class="fua-subtitle left">EXTRAMURAL</td>
+            <td class="box"><show-check [valid]="fGeneral.nFuaLugarAtencion==2"></show-check></td>
+            <td class="fua-subtitle left">REFERENCIA</td>
+            <td class="box"><show-check [valid]="fGeneral.nFuaTipoAtencion==2"></show-check></td>
+            <td rowspan="2">{{gDI('sIprCodigoReferencia')}}</td>
+            <td rowspan="2">{{gDI('sIprNombreReferencia')}}</td>
+            <td rowspan="2">{{gG('sFuaNroHojaReferencia')}}</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle left">OFERTA FLEXIBLE</td>
+            <td class="box"><show-check [valid]="fGeneral.nFuaPersonaldeAtencion==3"></show-check></td>
+            <td colspan="2"></td>
+            <td class="fua-subtitle left">EMERGENCIA</td>
+            <td class="box"><show-check [valid]="fGeneral.nFuaTipoAtencion==3"></show-check></td>
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td colspan="7">
+                DEL ASEGURADO / USUARIO
+            </td>
+        </tr>
+        <tr class="fua-title">
+            <td colspan="2" class="w-25">IDENTIFICACION</td>
+            <td colspan="3" class="w-25">CODIGO DEL ASEGURADO SIS</td>
+            <td colspan="2" class="w-50">ASEGURADO OTRAS IAFAS</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle">TDI</td>
+            <td class="fua-subtitle">N&deg; DE DOCUMENTO DE IDENTIDAD</td>
+            <td class="fua-subtitle w-5">DIRESA/OTROS</td>
+            <td colspan="2" class="fua-subtitle">NUMERO</td>
+            <td class="fua-subtitle left">INSTITUCIÓN</td>
+            <td style="width: 250px;">{{gG('sFuaOtraIAFAS')}}</td>
+        </tr>
+        <tr>
+            <td>{{gG('nPerTDI')}}</td>
+            <td>{{gG('sPerDocumento')}}</td>
+            <td>{{gG('sFuaCodAseguradora')}}</td>
+            <td class="w-5">{{gG('sFuaNumAsegurado')}}</td>
+            <td>{{gG('sFuaNumeroAsegurado')}}</td>
+            <td class="fua-subtitle left">COD. SEGURO</td>
+            <td>{{gG('sFuaCodOtraIAFAS')}}</td>
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td>APELLIDO PATERNO</td>
+            <td>APELLIDO MATERNO</td>
+        </tr>
+        <tr>
+            <td>{{gG('sPerApellidoPaterno')}}</td>
+            <td>{{gG('sPerApellidoMaterno')}}</td>
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td>PRIMER NOMBRE</td>
+            <td>OTROS NOMBRES</td>
+        </tr>
+        <tr>
+            <td>{{gG('sPerPrimerNombre')}}</td>
+            <td>{{gG('sPerOtrosNombres')}}</td>
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td colspan="2">SEXO</td>
+            <td class="w-25">FECHA</td>
+            <td colspan="2">DIA</td>
+            <td colspan="2">MES</td>
+            <td colspan="4">A&Ntilde;O</td>
+            <td>N&deg; DE HISTORIA CL&Iacute;NICA</td>
+            <td>ETNIA</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle left">MASCULINO</td>
+            <td class="box"><show-check [valid]="fGeneral.nPerSexo==1"></show-check></td>
+            <td class="fua-subtitle">FECHA PROBABLE DE PARTO / FECHA DE PARTO</td>
+            <td class="box">{{gDatePart(gG('dFuaFechaProbableParto'),'D',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaFechaProbableParto'),'D',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaFechaProbableParto'),'M',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaFechaProbableParto'),'M',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaFechaProbableParto'),'Y',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaFechaProbableParto'),'Y',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaFechaProbableParto'),'Y',3)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaFechaProbableParto'),'Y',4)}}</td>
+            <td>{{gG('sFuaHistoriaClinica')}}</td>
+            <td>{{gG('sFuaEtnia')}}</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle left">FEMENINO</td>
+            <td class="box"><show-check [valid]="fGeneral.nPerSexo==2"></show-check></td>
+            <td class="fua-subtitle">FECHA DE NACIMIENTO</td>
+            
+            <td class="box">{{gDatePart(gG('dPerFechaNacimiento'),'D',1)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaNacimiento'),'D',2)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaNacimiento'),'M',1)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaNacimiento'),'M',2)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaNacimiento'),'Y',1)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaNacimiento'),'Y',2)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaNacimiento'),'Y',3)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaNacimiento'),'Y',4)}}</td>
+            <td class="fua-subtitle">DNI / CNV / AFILIACION DEL RN 1</td>
+            <td>{{gG('sFuaDNIRN1')}}</td>
+        </tr>
+        <tr>
+            <td colspan="2" class="fua-title left">SALUD MATERNA</td>
+            <td class="fua-subtitle">FECHA DE FALLECIMIENTO</td>
+            <td class="box">{{gDatePart(gG('dPerFechaFallecimiento'),'D',1)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaFallecimiento'),'D',2)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaFallecimiento'),'M',1)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaFallecimiento'),'M',2)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaFallecimiento'),'Y',1)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaFallecimiento'),'Y',2)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaFallecimiento'),'Y',3)}}</td>
+            <td class="box">{{gDatePart(gG('dPerFechaFallecimiento'),'Y',4)}}</td>
+            <td class="fua-subtitle">DNI / CNV / AFILIACION DEL RN 2</td>
+            <td>{{gG('sFuaDNIRN2')}}</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle left">GESTANTE</td>
+            <td class="box"><show-check [valid]="gG('nFuaSaludMaterna')==1"></show-check></td>
+            <td rowspan="2" colspan="9" class="border-0"></td>
+            <td class="fua-subtitle">DNI / CNV / AFILIACION DEL RN 3</td>
+            <td>{{gG('sFuaDNIRN3')}}</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle left">PUERPERA</td>
+            <td class="box"><show-check [valid]="gG('nFuaSaludMaterna')==2"></show-check></td>
+        </tr>
+    </table>
+
+    <table class="table table-bordered">
+        <tr>
+            <td colspan="24" class="fua-title-h">FECHA DE LA ATENCION</td>
+        </tr>
+        <tr>
+            <td colspan="8" class="fua-subtitle-h va-m">FECHA DE LA ATENCIÓN</td>
+            <td colspan="3" class="fua-subtitle-h va-m">HORA</td>
+            <td class="fua-subtitle-h w-5 va-m">UPS</td>
+            <td class="fua-subtitle-h w-5">COD. PRESTA.</td>
+            <td class="fua-subtitle-h w-15">COD. PRESTACION(ES) ADICIONAL(ES)</td>
+            <td rowspan="5" class="fua-subtitle-h td-rotate"><span class="rotate">HOSPITALIZACION</span></td>
+            <td class="fua-subtitle-h va-m">FECHA</td>
+            <td colspan="2" class="fua-subtitle-h va-m">DIA</td>
+            <td colspan="2" class="fua-subtitle-h va-m">MES</td>
+            <td colspan="4" class="fua-subtitle-h va-m">A&Ntilde;O</td>
+        </tr>
+        <tr>
+            <td rowspan="x4" colspan="2" class="fua-subtitle">DIA</td>
+            <td rowspan="x4x" colspan="2" class="fua-subtitle">MES</td>
+            <td rowspan="x4" colspan="4" class="fua-subtitle">A&Ntilde;O</td>
+            <td rowspan="2" class="box va-m">{{getTimePart(gG('dFuaHoraAtencion'),'H')}}</td>
+            <td rowspan="2" class="box va-m">:</td>
+            <td rowspan="2" class="box va-m">{{getTimePart(gG('dFuaHoraAtencion'),'M')}}</td>
+            <td rowspan="2" class="va-m">{{gG('sFUAUPS')}}</td>
+            <td rowspan="2" class="va-m">{{gDI('sPreCodigo')}}</td>
+            <td rowspan="2" class="va-m">{{gG('sFuaCodPrestacionalAdicionales')}}</td>
+
+            <td rowspan="xx5" class="fua-subtitle">DE INGRESO</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaIngreso'),'D',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaIngreso'),'D',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaIngreso'),'M',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaIngreso'),'M',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaIngreso'),'Y',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaIngreso'),'Y',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaIngreso'),'Y',3)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaIngreso'),'Y',4)}}</td>
+        </tr>
+        <tr>
+            <td class="box">{{gDatePart(gG('dFUAFechaAtencion'),'D',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFUAFechaAtencion'),'D',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFUAFechaAtencion'),'M',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFUAFechaAtencion'),'M',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFUAFechaAtencion'),'Y',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFUAFechaAtencion'),'Y',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFUAFechaAtencion'),'Y',3)}}</td>
+            <td class="box">{{gDatePart(gG('dFUAFechaAtencion'),'Y',4)}}</td>
+            
+            <td class="fua-subtitle">DE ALTA</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaAlta'),'D',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaAlta'),'D',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaAlta'),'M',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaAlta'),'M',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaAlta'),'Y',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaAlta'),'Y',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaAlta'),'Y',3)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaAlta'),'Y',4)}}</td>
+        </tr>
+        <tr>
+            <td rowspan="2" colspan="5" class="fua-subtitle-h va-m">REPORTE VINCULADO</td>
+            <td rowspan="x4" colspan="6" class="fua-subtitle">COD. AUTORIZACI&Oacute;N</td>
+            <td rowspan="x4" colspan="3" class="fua-subtitle">N&deg; DE FUA A VINCULAR</td>
+            <td rowspan="x5" class="fua-subtitle">DE CORTE ADMINISTRATIVO</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaCorteAdm'),'D',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaCorteAdm'),'D',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaCorteAdm'),'M',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaCorteAdm'),'M',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaCorteAdm'),'Y',1)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaCorteAdm'),'Y',2)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaCorteAdm'),'Y',3)}}</td>
+            <td class="box">{{gDatePart(gG('dFuaHosFechaCorteAdm'),'Y',4)}}</td>
+        </tr>
+<!-- <hr> -->
+        <tr>
+            <td colspan="6">{{gG('sFuaRepVinculadoCodigo')}}</td>
+            <td colspan="3">{{gG('sFuaRepVinculadoFUAVincular')}}</td>
+        </tr>
+    </table>
+    <!-- JLRU -->
+    <p></p>
+<!-- <hr> -->
+    <table class="table table-bordered">
+        <tr>
+            <td colspan="14" class="fua-title-h">CONCETO PRESTACIONAL</td>
+        </tr>
+        <tr>
+            <td rowspan="3" class="fua-subtitle-h va-m">ATENCIÓN DIRECTA</td>
+            <td rowspan="3" class="box va-m"><show-check [valid]="gG('nFUAConceptoPrestacional')==1"></show-check></td>
+            <td colspan="2" class="fua-subtitle-h">COB EXTRAORDINARIA</td>
+            <!-- <td colspan="2" class="fua-subtitle-h">CARTA DE GARANTIA ELI</td> -->
+            <td rowspan="3" class="fua-subtitle-h va-m">TRASLADO</td>
+            <td rowspan="3" class="box va-m"><show-check [valid]="gG('nFUAConceptoPrestacional')==4"></show-check></td>
+            <td colspan="6" class="fua-subtitle-h">SEPELIO</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle">N&deg; AUTORIZACION </td>
+            <td class="w-10">{{gG('sFUACENoAutorizacion')}}</td>
+            <!-- <td class="fua-subtitle">N&deg; AUTORIZACION ELI</td>
+            <td class="w-10">{{gG('sFUACGNoAutorizacion')}} - ELI</td> -->
+            <td rowspan="2" class="fua-subtitle va-m">NATIMUERTO</td>
+            <td rowspan="2" class="box"><show-check [valid]="gG('nFUAConceptoPrestacional')==5"></show-check></td>
+            <td rowspan="2" class="fua-subtitle va-m">OBITO</td>
+            <td rowspan="2" class="box"><show-check [valid]="gG('nFUAConceptoPrestacional')==6"></show-check></td>
+            <td rowspan="2" class="fua-subtitle va-m">OTRO</td>
+            <td rowspan="2" class="box"><show-check [valid]="gG('nFUAConceptoPrestacional')==7"></show-check></td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle">MONTO S/</td>
+            <td>{{gG('nFUACEMonto')}}</td>
+
+            <!-- <td class="fua-subtitle">MONTO S/ - ELI</td>
+            <td>{{gG('nFUACGMonto')}} - ELI</td> -->
+
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr>
+            <td colspan="18" class="fua-title-h">DEL DESTINO DEL ASEGURADO/USUARIO</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="fua-subtitle va-m">ALTA</td>
+            <td rowspan="2" class="box"><show-check [valid]="gG('nFuaDelDestino')==1"></show-check></td>
+            <td rowspan="2" class="fua-subtitle va-m">CITA</td>
+            <td rowspan="2" class="box"><show-check [valid]="gG('nFuaDelDestino')==2"></show-check></td>
+            <td rowspan="2" class="fua-subtitle va-m">HOSPITALIZACION</td>
+            <td rowspan="2" class="box"><show-check [valid]="gG('nFuaDelDestino')==3"></show-check></td>
+            <td colspan="6" class="fua-subtitle-h">REFERIDO</td>
+            <td rowspan="2" class="fua-subtitle va-m">CONTRAREFERIDO</td>
+            <td rowspan="2" class="box"><show-check [valid]="gG('nFuaDelDestino')==7"></show-check></td>
+            <td rowspan="2" class="fua-subtitle va-m">FALLECIDO</td>
+            <td rowspan="2" class="box"><show-check [valid]="gG('nFuaDelDestino')==8"></show-check></td>
+            <td rowspan="2" class="fua-subtitle va-m">CORTE ADMINIS.</td>
+            <td rowspan="2" class="box"><show-check [valid]="gG('nFuaDelDestino')==9"></show-check></td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle va-m">EMERGENCIA</td>
+            <td class="box"><show-check [valid]="gG('nFuaDelDestino')==4"></show-check></td>
+            <td class="fua-subtitle va-m">CONSULTA EXTERNA</td>
+            <td class="box"><show-check [valid]="gG('nFuaDelDestino')==5"></show-check></td>
+            <td class="fua-subtitle va-m">APOYO AL DIAGNÓSTICO</td>
+            <td class="box"><show-check [valid]="gG('nFuaDelDestino')==6"></show-check></td>
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr>
+            <td colspan="3" class="fua-title-h">SE REFIERE / CONTRARREFIERE A:</td>
+        </tr>
+        <tr class="fua-subtitle-h">
+            <td>CODIGO RENAES DE LA IPRESS</td>
+            <td>NOMBRE DE LA IPRESS A LA QUE SE REFIERE / CONTRARREFIERE</td>
+            <td>N&deg; HOJA DE REFER / CONTRARR.</td>
+        </tr>
+        <tr>
+            <td>{{gDI('sIprCodigoContraReferencia')}}&nbsp;</td>
+            <td>{{gDI('sIprNombreContraReferencia')}}</td>
+            <td>{{gG('sFuaCotrarefiereHoja')}}</td>
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr>
+            <td colspan="13" class="fua-title-h">ACTIVIDADES PREVENTIVAS Y OTROS</td>
+            <td class="w-1 border-0"></td>
+            <td colspan="6" class="fua-title-h">VACUNAS N&deg; DE DOSIS</td>
+        </tr>
+        <tr>
+            <td colspan="2" class="fua-subtitle-h va-m">PESO (Kg)</td>
+            <td colspan="2" class="w-5 va-m">{{gT('nFuaPeso')}}</td>
+            <td colspan="2" class="fua-subtitle-h va-m">TALLA (cm)</td>
+            <td colspan="2" class="w-5 va-m">{{gT('nFuaTalla')}}</td>
+            <td colspan="2" class="fua-subtitle-h va-m">P.A. (mmHg)</td>
+            <td colspan="3" class="w-5 va-m">{{gT('sFuaPA')}}</td>
+            <td class="border-0"></td>
+            <td class="fua-subtitle va-m w-10">BCG</td>
+            <td class="w-5 va-m">{{gV('sFuaBcg')}}</td>
+            <td class="fua-subtitle va-m w-10">INFLUENZA</td>
+            <td class="w-5 va-m">{{gV('sFuaInfluenza')}}</td>
+            <td class="fua-subtitle va-m w-10">ANTIMARILICA</td>
+            <td class="w-5 va-m">{{gV('sFuaAntiamarilica')}}</td>
+        </tr>
+        <tr>
+            <td colspan="2" class="fua-subtitle-h va-m">DE LA GESTANTE</td>
+            <td colspan="5" class="fua-subtitle-h va-m">DEL RECIEN NACIDO</td>
+            <td colspan="4" class="fua-subtitle-h va-m w-20">GESTANTE / RN / NI&Ntilde;O / ADOLESCENTE / JOVEN Y ADULTO / ADULTO MAYOR</td>
+            <td colspan="2" class="fua-subtitle-h va-m">JOVEN Y ADULTO</td>
+            <td class="border-0"></td>
+            <td class="fua-subtitle va-m">DTP</td>
+            <td class="w-5 va-m">{{getFullVac('sFuaDPT')}}</td>
+            <td class="fua-subtitle va-m">PAROTID</td>
+            <td class="w-5 va-m">{{gV('sFuaParotid')}}</td>
+            <td class="fua-subtitle va-m">ANTINEUMOC</td>
+            <td class="w-5 va-m">{{gV('sFuaAntineumoc')}}</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle va-m">CPN (N&deg;)</td>
+            <td class="w-5 va-m">{{gT('sFuaCPN')}}</td>
+            <td colspan="4" class="fua-subtitle va-m">EDAD GEST RN (SEM)</td>
+            <td class="w-5 va-m">{{gT('sFuaEdadGestRN')}}</td>
+            <td class="fua-subtitle va-m w-12">CRED N&deg;</td>
+            <td class="w-5 va-m">{{gT('sFuaCRED')}}</td>
+            <td class="fua-subtitle va-m">PAB (cm)</td>
+            <td class="w-5 va-m">{{gT('nFuaPAB')}}</td>
+            <td class="fua-subtitle va-m">EVALUACION INTEGRAL</td>
+            <td class="w-5 va-m">{{gT('nFuaEvaluacionIntegral')}}</td>
+            <td class="border-0"></td>
+            <td class="fua-subtitle va-m">APO</td>
+            <td class="w-5 va-m">{{getFullVac('sFuaApo')}}</td>
+            <td class="fua-subtitle va-m">RUBEOLA</td>
+            <td class="w-5 va-m">{{gV('sFuaRubeola')}}</td>
+            <td class="fua-subtitle va-m">ANTITETANICA</td>
+            <td class="w-5 va-m">{{getFullVac('sFuaAntitetanica')}}</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle va-m">EDAD GEST</td>
+            <td class="w-5">{{gT('sFuaEdadGestante')}}</td>
+            <td class="va-m">APGAR</td>
+            <td class="fua-subtitle va-m w-3">1&deg;</td>
+            <td class="w-5 va-m">{{gT('sFuaAPGAR1')}}</td>
+            <td class="fua-subtitle va-m w-3">5&deg;</td>
+            <td class="w-5 va-m">{{gT('sFuaAPGAR')}}</td>
+
+            <!-- Edito 17-10-2023 -->
+            <td class="fua-subtitle va-m">R.N. PREMATURO</td>           
+            <td class="w-5 va-m">{{getBlSiNo(gTnro('nFuaRNPrematuro'),true)}}</td>
+
+            <!-- Edito 17-10-2023 -->
+            <td class="fua-subtitle va-m">TAP/EDDP o TEPSI</td>
+            <td class="w-5 va-m">{{getBlSiNo(gTnro('nFuaTAP_EEDP_TEPSI'),true)}}</td>  
+
+            <td colspan="2" class="fua-subtitle-h va-m">ADULTO MAYOR</td>
+            <td class="border-0"></td>
+            <td class="fua-subtitle va-m">ASA</td>
+            <td class="w-5 va-m">{{gV('sFuaAsa')}}</td>
+            <td class="fua-subtitle va-m">ROTAVIRUS</td>
+            <td class="w-5 va-m">{{gV('sFuaRotavirus')}}</td>
+
+            <!-- Edito 17-10-2023 -->
+            <td class="fua-subtitle va-m">COMPLETADOS PARA LA EDAD</td>
+            <td class="w-5 va-m">{{getBlSiNo(gV('nFuaCompletas'),true)}}</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle va-m">ALTURA UTERINA</td>
+            <td class="w-5 va-m">{{gT('sFuaAlturaUterina')}}</td>
+
+            <!-- Edito 17-10-2023 -->
+            <td colspan="4" class="fua-subtitle va-m">CORTE TARDIO DE CORDON (2 A 3 MIN)</td>
+            <td class="w-5 va-m">{{getBlSiNo(gTnro('nFuaCorteTardioCordon'),true)}}</td>
+
+            <!-- Edito 17-10-2023 -->
+            <td class="fua-subtitle va-m">BAJO PESO AL NACER</td>
+            <td class="w-5 va-m">{{getBlSiNo(gTnro('nFuaBajoPesoalNacer'),true)}}</td>
+
+            <!-- Edito 17-10-2023 -->
+            <td class="fua-subtitle va-m">CONSEJERIA NUTRICIONAL</td>
+            <td class="w-5 va-m">{{getX(gT('nFuaConsejeriaNutricional'))}}</td>
+
+            <td class="fua-subtitle va-m">VACAM</td>
+            <td class="w-5 va-m">{{gT('nFuaVacam')}}</td>
+            <td class="border-0"></td>
+            <td class="fua-subtitle va-m">SPR</td>
+            <td class="w-5 va-m">{{getFullVac('sFuaSPR')}}</td>
+            <td class="fua-subtitle">DT-ADULTO (N&deg; DOSIS)</td>
+            <td class="w-5 va-m">{{getFullVac('sFuaDTAdulto')}}</td>
+            <td class="fua-subtitle va-m">VPH</td>
+            <td class="w-5 va-m">{{gV('sFuaVPH')}}</td>
+        </tr>
+        <tr>
+            <!-- Edito 17-10-2023 -->
+            <td rowspan="2" class="fua-subtitle va-m">PARTO VERTICAL</td>
+            <td rowspan="2" class="w-5 va-m">{{getBlSiNo(gTnro('nFuaPartoVertical'),true)}}</td>
+            <td rowspan="2" colspan="5"></td>
+
+            <!-- Edito 17-10-2023 -->
+            <td rowspan="2" class="fua-subtitle">ENFER. CONGENITA SECUELA AL NACER</td>
+            <td rowspan="2" class="w-5 va-m">{{getBlSiNo(gTnro('nFuaEnfCongenitaalNacer'),true)}}</td>
+
+            <!-- Edito 17-10-2023 -->
+            <td rowspan="2" class="fua-subtitle va-m">CONSEJERIA INTEGRAL</td>
+            <td rowspan="2" class="w-5 va-m">{{getX(gT('nFuaConsejeriaIntegral'))}}</td>
+
+            <td rowspan="2" class="fua-subtitle va-m">TAMIZAJE DE SALUD MENTAL</td>
+            <td rowspan="2" class="w-5 va-m">{{getTamizaje(gT('nFuaTamizajeSaludMental'))}}</td>
+            <td rowspan="2" class="border-0"></td>
+            <td class="fua-subtitle va-m">SR</td>
+            <td class="w-5 va-m">{{gV('sFuaSr')}}</td>
+            <td class="fua-subtitle va-m">IPV</td>
+            <td class="w-5 va-m">{{gV('sFuaIpv')}}</td>
+            <!-- <td class="fua-subtitle va-m">OTRA VACUNA</td> -->
+            <td class="fua-subtitle va-m">OTRA VACUNA</td>
+            <td class="w-5 va-m">{{gV('sFuaOtrasVacunas')}}</td>
+        </tr> 
+        <tr>
+
+            <!-- 
+            <td class="fua-subtitle">&nbsp;</td> 
+            <td colspan="6"></td>
+            <td class="fua-subtitle">&nbsp;</td>
+            <td class="w-5 va-m">&nbsp;</td>            
+            <td class="fua-subtitle">&nbsp;</td>
+            <td class="w-5 va-m">&nbsp;</td>  
+            <td class="fua-subtitle">&nbsp;</td>
+            <td class="w-5 va-m">&nbsp;</td>  
+            <td class="w-5 va-m">&nbsp;</td>  
+             -->
+
+            <td class="fua-subtitle">HVB</td>
+            <td class="w-5 va-m">&nbsp;</td>  
+            <td class="fua-subtitle">PENTAVAL</td>
+            <td class="w-5 va-m">&nbsp;</td>  
+            <td class="fua-subtitle"></td>
+            <td class="w-5 va-m">&nbsp;</td>  
+        </tr>
+        <tr>
+            <td class="fua-subtitle">CONTROL PUERP (N&deg;)</td>
+            <td class="w-5 va-m">{{gT('sFuaControlPuerp')}}</td>
+            <td colspan="5"></td>
+            <td class="fua-subtitle va-m">N&deg; DE FAMILIARES DE GEST / PUERP CASA MAT.</td>
+            <td class="w-5 va-m">{{gT('nFuaNoFamiliaresenCasa')}}</td>
+            <td class="fua-subtitle va-m">IMC (Kg/M)</td>
+            <td class="w-5 va-m">{{gT('nFuaIMC')}}</td>
+            <td colspan="2"></td>
+            <td class="border-0"></td>
+            <td class="fua-subtitle va-m">GRUPO DE RIESGO</td>
+            <td class="w-5 va-m">{{gV('nFuaGrupoRiesgo')}}</td>
+            <td colspan="4" class="va-m" style="font-size: 0.5rem !important;">
+                <small>
+                    <b class="mr-1">GRUPO DE RIESGO HVB:</b>
+                    <div class="d-inline-block mr-1" [ngClass]="{'xtext-info font-weight-bold':gT('nFuaGrupoRiesgo')==1}">1. TRABAJADOR DE SALUD</div>
+                    <div class="d-inline-block mr-1" [ngClass]="{'xtext-info font-weight-bold':gT('nFuaGrupoRiesgo')==2}">2. TRABAJAD. SEXUALES</div>
+                    <div class="d-inline-block mr-1" [ngClass]="{'xtext-info font-weight-bold':gT('nFuaGrupoRiesgo')==3}">3. HSH</div>
+                    <div class="d-inline-block mr-1" [ngClass]="{'xtext-info font-weight-bold':gT('nFuaGrupoRiesgo')==4}">4. PRIVADO LIBERTAD</div>
+                    <div class="d-inline-block mr-1" [ngClass]="{'xtext-info font-weight-bold':gT('nFuaGrupoRiesgo')==5}">5. FF. AA.</div>
+                    <div class="d-inline-block mr-1" [ngClass]="{'xtext-info font-weight-bold':gT('nFuaGrupoRiesgo')==6}">6. POLICIA NACIONAL</div>
+                    <div class="d-inline-block mr-1" [ngClass]="{'xtext-info font-weight-bold':gT('nFuaGrupoRiesgo')==7}">7. ESTUDIANTES DE SALUD</div>
+                    <div class="d-inline-block mr-1" [ngClass]="{'xtext-info font-weight-bold':gT('nFuaGrupoRiesgo')==8}">8. POLITRANFUNDIDOS</div>
+                    <div class="d-inline-block" [ngClass]="{'xtext-info font-weight-bold':gT('nFuaGrupoRiesgo')==9}">9. DROGO DEPENDIENTES</div>
+                </small>
+            </td>
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td colspan="10">DIAGNÓSTICO</td>
+        </tr>
+        <tr class="fua-subtitle-h">
+            <td rowspan="2" class="va-m">N&deg;</td>
+            <td colspan="5" class="va-m">INGRESO</td>
+            <td colspan="4" class="va-m">EGRESO</td>
+        </tr>
+        <tr class="fua-subtitle-h">
+            <td>DESCRIPCION</td>
+            <td colspan="3" class="w-15">TIPO DE DX</td>
+            <td>CIE - 10</td>
+            <td>DESCRIPCION</td>
+            <td colspan="2" class="w-10">TIPO DE DX</td>
+            <td>CIE - 10</td>
+        </tr>
+        <tr *ngFor="let dx of gD(); let i=index;">
+            <td class="fua-subtitle">{{i+1}}</td>
+            <td>{{gDxData(i,'sDiaDescripcionIngreso')}}</td>
+            <td class="text-center" [ngClass]="{'opt-check':gDxData(i,'sDiaTipoIngreso')=='P'}">P</td>
+            <td class="text-center" [ngClass]="{'opt-check':gDxData(i,'sDiaTipoIngreso')=='D'}">D</td>
+            <td class="text-center" [ngClass]="{'opt-check':gDxData(i,'sDiaTipoIngreso')=='R'}">R</td>
+            <td class="w-10">{{gDxData(i,'sDiaCIE10Ingreso')}}</td>
+            <td>{{gDxData(i,'sDiaDescripcionSalida')}}</td>
+            <td class="text-center" [ngClass]="{'opt-check':gDxData(i,'sDiaTipoSalida')=='D'}">D</td>
+            <td class="text-center" [ngClass]="{'opt-check':gDxData(i,'sDiaTipoSalida')=='R'}">R</td>
+            <td class="w-10">{{gDxData(i,'sDiaCIE10Salida')}}</td>
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td>N&deg; DE DNI</td>
+            <td colspan="5">NOMBRE DEL RESPONSABLE DE LA ATENCIÓN</td>
+            <td colspan="2">N&deg; DE COLEGIATURA</td>
+        </tr>
+        <tr>
+            <td>{{gDI('sUsuDNI')}}&nbsp;</td>
+            <td colspan="5">{{gDI('sUsuResponsable')}}</td>
+            <td colspan="2">{{gDI('sUsuColegiatura')}}</td>
+        </tr>
+        <tr>
+            <td class="fua-subtitle">RESPONSABLE DE LA ATENCIÓN</td>
+            <td class="w-5">{{gDI('nUsuTipoUsuario_Id')}}</td>
+            <td class="fua-subtitle">ESPECIALIDAD</td>
+            <td class="w-20">{{gDI('sUsuEspecialidad')}}</td>
+            <td class="fua-subtitle">N&deg; RNE</td>
+            <td class="w-10">{{gDI('sUsuRNE')}}</td>
+            <td class="fua-subtitle">EGRESADO</td>
+            <td class="w-5">&nbsp;</td>
+        </tr>
+    </table>
+    <table class="table table-bordered table-no-border pt-2">
+        <tr>
+            <td colspan="6">
+                <small>
+                <span class="mr-1">1. ADMINISTRADOR</span>
+                <span class="mr-1">2. MÉDICO</span>
+                <span class="mr-1">3. FARMACÉUTICO</span>
+                <span class="mr-1">4. ODONTÓLOGO</span>
+                <span class="mr-1">5. BIÓLOGO</span>
+                <span class="mr-1">6. OBSTETRIZ</span>
+                <span class="mr-1">7. ENFERMERA</span>
+                <span class="mr-1">8. TRABAJADORA SOCIAL</span>
+                <span class="mr-1">9. PSICÓLOGO</span>
+                <span class="mr-1">10. TECNÓLOGO MÉDICO</span>
+                <span class="mr-1">11. NUTRICIONISTA</span>
+                <span class="mr-1">12. TÉCNICO ENFERMERÍA</span>
+                <span class="mr-1">13. AUXILIAR DE ENFERMERÍA</span>
+                <!-- <span class="mr-1">14. OTRO</span> -->
+                </small>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6">&nbsp;</td>
+        </tr>
+        <tr>
+            <td rowspan="9"></td>
+            <td rowspan="7 border-bottom" class="w-40">&nbsp;</td>
+            <td colspan="3" class="w-45"></td>
+            <td rowspan="7" class="w-15">
+                <div class="border m-auto" style="width: 100px; height: 100px;"></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="letter-size w-12"><b>FIRMA</b></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="letter-size w-5">ASEGURADO</td>
+            <td>
+                <div class="border w-75">&nbsp;</div>
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="letter-size">APODERADO</td>
+            <td>
+                <div class="border w-75">&nbsp;</div>
+            </td>
+            <td class="td-line">
+                <div class="line"></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3">&nbsp;</td>
+        </tr>
+        <tr>
+            <td class="letter-size" colspan="3">APODERADO:</td>
+        </tr>
+        <tr>
+            <td class="letter-size" colspan="2">NOMBRES Y APELLIDOS</td>
+            <td class="td-line">
+                <div class="line"></div>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-left: 1.5rem !important;padding-right: 1.5rem !important;">
+                <div class="w-100 border-bottom"></div>
+            </td>
+            <td colspan="3">&nbsp;</td>
+            <td rowspan="2" class="letter-size text-center">Huella Digital del Asegurado o del Apoderado</td>
+        </tr>
+        <tr>
+            <td class="letter-size text-center"><b>FIRMA Y SELLO DEL RESPONSABLE DE LA ATENCION</b></td>
+            <td class="letter-size" colspan="2">DNI o CE DEL APODERADO</td>
+            <td class="td-line">
+                <div class="line"></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6">&nbsp;</td>
+        </tr>
+    </table>
+    <div class="page-break"></div>
+    <br>
+    <br>
+    <table class="table table-bordered mt-4">
+        <tr>
+            <td class="border-0">&nbsp;</td>
+            <td class="va-m border-0">
+                <table class="table table-borderless m-0">
+                    <tr>
+                        <td class="fua-title-h border-0 rounded va-m">
+                            <span style="font-size: .9rem;">TERAPEUTICA, INSUMOS, PROCEDIMIENTOS Y APOYO AL DIAGNOSTICO</span>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <td class="va-m p-2 border-0 w-30">
+                <table class="table table-bordered m-0 my-1">
+                    <tr class="fua-title-h">
+                        <td colspan="3">FOMATO DE ATENCION N&deg;</td>
+                    </tr>
+                    <tr>
+                        <td class="text-center w-20">{{gG('sFuaNro1')}}</td>
+                        <td class="text-center w-25">{{gG('sFuaNro2')}}</td>
+                        <td class="text-center w-55">N&deg; <span class="text-danger">{{gG('sFuaNro3')}}</span></td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td colspan="7">PRODUCTOS FARMACEUTICOS / MEDICAMENTOS</td>
+        </tr>
+        <tr class="fua-subtitle-h">
+            <td class="w-5">CÓDIGO SISMED</td>
+            <td class="w-30">NOMBRE</td>
+            <td class="w-5">FF</td>
+            <td>CONCENTRACIÓN</td>
+            <td class="box">PRES</td>
+            <td class="box">ENTR</td>
+            <td class="box">DX</td>
+        </tr>
+        <tr *ngIf="isEmpty('LstDiagnostico_Medicamento')"><td colspan="7">&nbsp;</td></tr>
+        <ng-container *ngFor="let dx of gDx(); let i = index;">
+            <ng-container *ngIf="hasItems(dx,'LstDiagnostico_Medicamento')">
+                <tbody *ngFor="let d of dx.LstDiagnostico_Medicamento; let pi = index;">
+                    <tr>
+                        <td>{{d.sMedCodigoSISMED}}&nbsp;</td>
+                        <td>{{d.sMedNombre}}</td>
+                        <td>{{d.sMedPresentacion}}</td>
+                        <td>{{d.sMedConcentracion}}</td>
+                        <td>{{d.nDiaMedPrescripcion}}</td>
+                        <td>{{d.nDiaMedEntregado}}</td>
+                        <td>{{i+1}}</td>
+                    </tr>
+                </tbody>
+            </ng-container>
+        </ng-container>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td colspan="7">DISPOSITIVOS MÉDICOS / PRODUCTOS SANIARIOS</td>
+        </tr>
+        <tr class="fua-subtitle-h">
+            <td class="w-5">CÓDIGO SISMED</td>
+            <td class="w-30">NOMBRE</td>
+            <td class="w-5">PR</td>
+            <td>CARACTERISTICAS</td>
+            <td class="box">PRES</td>
+            <td class="box">ENTR</td>
+            <td class="box">DX</td>
+        </tr>
+        <tr *ngIf="isEmpty('LstDiagnostico_ProductoSanitario')"><td colspan="7">&nbsp;</td></tr>
+        <ng-container *ngFor="let dx of gDx(); let i = index;">
+            <ng-container *ngIf="hasItems(dx,'LstDiagnostico_ProductoSanitario')">
+                <tbody *ngFor="let d of dx.LstDiagnostico_ProductoSanitario; let pi = index;">
+                    <tr>
+                        <td>{{d.sProCodigo}}&nbsp;</td>
+                        <td>{{d.sProNombre}}</td>
+                        <td>{{d.sProPresentacion}}</td>
+                        <td>{{d.sProCaracteristicas}}</td>
+                        <td>{{d.nDiaProPrescripcion}}</td>
+                        <td>{{d.nDiaProEntregado}}</td>
+                        <td>{{i+1}}</td>
+                    </tr>
+                </tbody>
+            </ng-container>
+        </ng-container>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td colspan="6">PROCEDIMIENTOS / DIAGNÓSTICOS POR IMÁGENES / LABORATORIO</td>
+        </tr>
+        <tr class="fua-subtitle-h">
+            <td class="w-5">CÓDIGO</td>
+            <td class="w-30">NOMBRE</td>
+            <td>IND</td>
+            <td class="w-10">EJE</td>
+            <td class="box">DX</td>
+            <td class="w-10">RES</td>
+        </tr>
+        <tr *ngIf="isEmpty('LstDiagnostico_Procedimiento')"><td colspan="6">&nbsp;</td></tr>
+        <ng-container *ngFor="let dx of gDx(); let i = index;">
+            <ng-container *ngIf="hasItems(dx,'LstDiagnostico_Procedimiento')">
+                <tbody *ngFor="let d of dx.LstDiagnostico_Procedimiento; let pi = index;">
+                    <tr>
+                        <td>{{d.sPrcCodigo}}&nbsp;</td>
+                        <td>{{d.sPrcNombre}}</td>
+                        <td>{{d.sDiaPrcIndicacion}}</td>
+                        <td>{{d.sDiaPrcEje}}</td>
+                        <td>{{i+1}}</td>
+                        <td>{{d.sDiaPrcResultado}}</td>
+                    </tr>
+                </tbody>
+            </ng-container>
+        </ng-container>
+    </table>
+    <table class="table table-bordered">
+        <tr class="fua-title-h">
+            <td colspan="12">SUB COMPONENTE PRESTACIONAL (PROCEDIMIENTOS)</td>
+        </tr>
+        <tr class="fua-subtitle-h">
+            <td class="w-5">CÓDIGO</td>
+            <td class="w-30">NOMBRE</td>
+            <td colspan="4">CATACTERISTICAS</td>
+            <td class="w-10">IND / PRES</td>
+            <td class="w-10">EJE / ENTR</td>
+            <td class="box">DX</td>
+            <td>RES</td>
+            <td class="box">N&deg; TICKET</td>
+            <td class="w-10">PO</td>
+        </tr>
+        <tr *ngIf="isEmpty('LstDiagnostico_SubComponente')"><td colspan="12">&nbsp;</td></tr>
+        <ng-container *ngFor="let dx of gDx(); let i = index;">
+            <ng-container *ngIf="hasItems(dx,'LstDiagnostico_SubComponente')">
+                <tbody *ngFor="let d of dx.LstDiagnostico_SubComponente; let pi = index;">
+                    <tr>
+                        <td>{{d.sSubCodigo}}&nbsp;</td>
+                        <td>{{d.sSubNombre}}</td>
+                        <td class="box"></td>
+                        <td class="box"></td>
+                        <td class="box"></td>
+                        <td class="box"></td>
+                        <td>{{d.sDiaSubPrescripcion}}</td>
+                        <td>{{d.sDiaSubEje}}</td>
+                        <td>{{i+1}}</td>
+                        <td>{{d.sDiaSubResultado}}</td>
+                        <td>{{d.sDiaSubNoTicket}}</td>
+                        <td>{{d.sDiaSubPo}}</td>
+                    </tr>
+                </tbody>
+            </ng-container>
+        </ng-container>
+    </table>
+    <table class="table table-bordered">
+        <tr>
+            <td class="fua-subtitle-h">OBSERVACIONES</td>
+        </tr>
+        <tr *ngIf="gO().length==0"><td>&nbsp;</td></tr>
+        <tr *ngFor="let o of gO()">
+            <td>{{o.Usuario}}: {{o.Observacion}}</td>
+        </tr>
+    </table>
+    <table class="table table-bordered table-no-border pt-2">
+        <tr>
+            <td colspan="6">&nbsp;</td>
+        </tr>
+        <tr>
+            <td rowspan="9"></td>
+            <td rowspan="7 border-bottom" class="w-40">&nbsp;</td>
+            <td colspan="3" class="w-45"></td>
+            <td rowspan="7" class="w-15">
+                <div class="border m-auto" style="width: 100px; height: 100px;"></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="letter-size w-12"><b>FIRMA</b></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td  class="letter-size w-5">ASEGURADO</td>
+            <td>
+                <div class="border w-75">&nbsp;</div>
+            </td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="letter-size">APODERADO</td>
+            <td>
+                <div class="border w-75">&nbsp;</div>
+            </td>
+            <td class="td-line">
+                <div class="line"></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3">&nbsp;</td>
+        </tr>
+        <tr>
+            <td class="letter-size" colspan="3">APODERADO:</td>
+        </tr>
+        <tr>
+            <td class="letter-size" colspan="2">NOMBRES Y APELLIDOS</td>
+            <td class="td-line">
+                <div class="line"></div>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-left: 1.5rem !important;padding-right: 1.5rem !important;">
+                <div class="w-100 border-bottom"></div>
+            </td>
+            <td colspan="3">&nbsp;</td>
+            <td rowspan="2" class="letter-size text-center">Huella Digital del Asegurado o del Apoderado</td>
+        </tr>
+        <tr>
+            <td class="letter-size text-center"><b>FIRMA Y SELLO DEL RESPONSABLE DE PROCEDIMIENTO <br>Y/O FARMACIA Y/O LABORATORIO</b></td>
+            <td class="letter-size" colspan="2">DNI o CE DEL APODERADO</td>
+            <td class="td-line">
+                <div class="line"></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6">&nbsp;</td>
+        </tr>
+    </table>
+</div>
+
+<!-- 
+    <button class="btn btn-block btn-primary my-3" (click)="savePDF()" [disabled]="pdf.loading">
+    DESCARGAR FUA <app-loader key="pdf" #pdf></app-loader>
+    </button> 
+-->
+
+    <br>
+    <div class="row no-imprimir" style="padding-right: 0.5rem;">
+
+        <div class="col-6">
+            <button class="btn btn-block btn-primary my-3" (click)="savePDF()" [disabled]="pdf.loading">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 22px"></i> Descargar FUA <app-loader key="pdf" #pdf></app-loader>
+            </button> 
+        </div>
+        <div class="col-6">
+            <button class="btn btn-block btn-primary my-3" (click)="imprimir()"> <i class="fa-solid fa-print" style="font-size: 22px"></i> Imprimir</button>
+        </div>
+        <!-- <div class="col-6">
+            <a href="#" target="_blank" (click)="imprimir()">
+              <button class="btn btn-block btn-primary my-3">
+                <i class="fa-solid fa-print" style="font-size: 22px"></i> Imprimir
+              </button>
+            </a>
+          </div> -->
+    </div>
+
+

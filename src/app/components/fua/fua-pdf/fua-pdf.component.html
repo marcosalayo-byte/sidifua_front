@@ -1,0 +1,44 @@
+<div class="col-12 text-right mb-2 no-imprimir" style="padding-top: 1rem;">
+  <button class="btn btn-danger" (click)="regresar()">
+    <i class="fa-solid fa-arrow-left"></i> Regresar
+  </button>
+</div>
+<hr class="no-imprimir">
+
+<app-fua-display
+  [fGeneral]="fGeneral"
+  [fTriaje]="fTriaje"
+  [fVacunas]="fVacunas"
+  [fDx]="fDx"
+  [fObs]="fObs"
+  [fDI]="fDI"
+  [showTop]="showTop"
+  [showBottom]="showBottom">
+</app-fua-display>
+
+<br>
+<div class="row no-imprimir" style="padding-right: 0.5rem;">
+  <ng-container *ngIf="!FirmarFua">
+    <div class="col-6">
+      <button class="btn btn-block btn-primary my-3" (click)="savePDF()" [disabled]="pdf.loading">
+        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 22px"></i> Descargar FUA
+        <app-loader key="pdf" #pdf></app-loader>
+      </button>
+    </div>
+    <div class="col-6">
+      <button class="btn btn-block btn-primary my-3" (click)="imprimir()">
+        <i class="fa-solid fa-print" style="font-size: 22px"></i> Imprimir
+      </button>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="FirmarFua">
+    <div class="col-4">
+      <button class="btn btn-block btn-success my-3" (click)="firmarPDF()">
+        <i class="fa-solid fa-signature" style="font-size: 22px"></i> Firmar
+      </button>
+    </div>
+  </ng-container>
+
+  <div id="addComponent" style="display:none;"></div>
+</div>

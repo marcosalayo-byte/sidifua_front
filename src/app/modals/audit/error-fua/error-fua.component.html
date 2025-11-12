@@ -1,0 +1,101 @@
+<div class="modal-header">
+  <h5 class="modal-title">Errores de FUAs - Paquete {{ IdTramaEnvio }}</h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="cerrar()"></button>
+</div>
+
+<div class="modal-body">
+  <div class="row">
+    <!-- Lista de FUAs (columna izquierda) -->
+    <div class="col-md-4 mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="mb-0">FUAs</h6>
+        <small class="text-muted">{{ mostrarList.length }} encontrados</small>
+      </div>
+
+      <div class="list-group overflow-auto" style="max-height: 56vh;">
+        <button
+          type="button"
+          class="list-group-item list-group-item-action"
+          *ngFor="let g of mostrarList"
+          [class.active]="selected?.nroFUA === g.nroFUA"
+          (click)="selectItem(g)">
+          <div class="d-flex w-100 justify-content-between">
+            <strong class="me-2 text-truncate" style="max-width: 180px;">{{ g.nroFUA }}</strong>
+            <small class="text-muted">{{ g.errorCount }} error(s)</small>
+          </div>
+          <div class="text-muted small">
+            <span *ngIf="g.errors && g.errors.length">Campo: {{ g.errors[0].FieldName }}</span>
+          </div>
+        </button>
+
+        <div *ngIf="mostrarList.length === 0" class="list-group-item text-muted">
+          No se encontraron errores.
+        </div>
+      </div>
+    </div>
+
+    <!-- Detalle (columna derecha) -->
+    <div class="col-md-8">
+      <form [formGroup]="form">
+        <div class="mb-3">
+          <label class="form-label">FUA seleccionado</label>
+          <input formControlName="NombrePaquete" class="form-control" readonly />
+        </div>
+
+        <div *ngIf="selected; else noSelection">
+          <div class="mb-2 d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="mb-0">Detalles de errores ({{ selected.errorCount }})</h6>
+              <small class="text-muted">Selecciona un error para ver más</small>
+            </div>
+            <!--
+			<div>
+              <button type="button" class="btn btn-sm btn-outline-secondary me-1" (click)="selectItem(selected)">
+                Actualizar texto
+              </button>
+            </div>
+			-->
+          </div>
+
+          <div class="list-group mb-3">
+            <button
+              *ngFor="let e of selected.errors; let i = index"
+              type="button"
+              class="list-group-item list-group-item-action d-flex flex-column align-items-start"
+              (click)="form.patchValue({ DescripcionError: (e.RawMessage || e.Expected || e.FieldName) + '\\n' + (form.value.DescripcionError || '') })">
+              <div class="w-100 d-flex justify-content-between">
+                <div>
+                  <strong>{{ e.FieldName || '(general)' }}</strong>
+                  <div class="small text-muted">{{ e.Expected || '' }}</div>
+                </div>
+                <small class="text-muted">#{{ i + 1 }}</small>
+              </div>
+              <div class="mt-2 w-100 text-muted small" style="white-space: pre-wrap;">
+                {{ e.RawMessage }}
+              </div>
+            </button>
+          </div>
+
+          <!--
+		  <div class="mb-3">
+            <label class="form-label">Descripción de errores</label>
+            <textarea formControlName="DescripcionError"
+                      class="form-control"
+                      rows="8"
+                      readonly
+                      style="white-space: pre-wrap;"></textarea>
+          </div>
+		  -->
+        </div>
+
+        <ng-template #noSelection>
+          <div class="alert alert-info">Seleccione una FUA a la izquierda para ver sus errores.</div>
+        </ng-template>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" (click)="cerrar()">Cerrar</button>
+</div>

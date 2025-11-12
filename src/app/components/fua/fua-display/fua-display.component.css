@@ -1,0 +1,242 @@
+table{
+    margin: 0;
+    max-width: 100%;
+}
+table.fixed{
+	margin: 0;
+    max-width: 100%;
+	table-layout: fixed;
+}
+table td{
+    padding: 0;
+}
+table.table-no-border tr td{
+    border: 0;
+}
+table td.td-line{
+    padding-left: 15px !important;
+}
+.separator{
+    padding-bottom: .05rem !important;
+}
+
+#fuax{
+    font-size: .85rem !important;
+}
+#fuax .row>div[class^="col"]{
+    border: 1px solid #282828;
+}
+td{
+    font-size: .65rem !important;
+    padding: 0 .25rem !important;
+    vertical-align: middle;
+}
+td.letter-size{
+    font-size: .5rem !important;
+}
+td.pad-0 {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+tr.fua-title-h.fua-title-superior td{
+    font-size: .8rem !important;
+}
+td.fua-title,
+tr.fua-title td{
+    font-size: .6rem !important;/*.85rem*/
+    text-align: center;
+    background-color: rgba(176, 176, 176, 0.85);
+    color: #212529 !important;
+}
+td.fua-title-h,
+tr.fua-title-h td{
+    font-size: .6rem !important;
+    text-align: center;
+    background-color: rgba(176, 176, 176, 0.85);
+    color: #212529 !important;
+    font-weight: bold;
+}
+td.fua-subtitle,
+tr.fua-subtitle td{
+    font-size: .5rem !important;
+    text-align: center;
+    background-color: rgba(176, 176, 176, 0.25);
+    color: #212529 !important;
+}
+td.fua-subtitle-h,
+tr.fua-subtitle-h td{
+    font-size: .5rem !important;
+    text-align: center;
+    background-color: rgba(176, 176, 176, 0.5);
+    color: #212529 !important;
+    font-weight: bold;
+}
+td.fua-subtitle.left{
+    text-align: left;
+    padding:0 .1rem;
+}
+tr.fua-numbers-title td{
+    font-size: .7rem !important;
+    font-weight: bold;
+}
+tr.fua-numbers-detail td{
+    font-size: 1rem !important;
+    font-weight: bold;
+}
+.box,
+td.box{
+    width: 30px;
+    text-align: center;
+}
+.td-rotate{
+    width: 50px;
+    position: relative;
+}
+.rotate{
+    transform: rotate(-90deg);
+    display: inline-block;
+    position: static;
+    top: 35px;
+    left: -10px;
+    font-size: .4rem !important;
+}
+.va-m{
+    vertical-align: middle;
+}
+
+.h-auto{
+	height: auto;
+}
+.w-auto{
+	width: auto;
+}
+.w-100{
+    width: 100%;
+}
+.w-60{
+    width: 60%;
+}
+.w-35{
+    width: 35%;
+}
+.w-12{
+    width: 12%;
+}
+.w-10{
+    width: 10%;
+}
+.w-5{
+    width: 5%;
+}
+.w-3{
+    width: 3%;
+}
+.w-1{
+    width: 1%;
+}
+.opt-check{
+    display: block;
+    background-image: url(/assets/times.png);
+    background-size: 10px;
+    background-repeat: no-repeat;
+    background-position-x: center;
+    background-position-y: center;
+    border:0;
+}
+.line{
+    height: 10px;
+    width: 100%;
+    border-bottom: 1px solid rgba(176, 176, 176, 0.85) !important;
+    padding-bottom: 10px;
+}
+.border{
+    border: 1px solid rgba(176, 176, 176, 0.85) !important;
+}
+@media print {
+
+  /* 1. Oculta los elementos que no se imprimen (tu código es correcto) */
+  .no-imprimir, nav, .btn, .mb-3, .mb-2, .text-right {
+    display: none !important;
+  }
+
+  /* 2. Fuerza los colores de fondo (tu código es correcto) */
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ... (todas tus reglas de color para fua-title, fua-subtitle, etc. van aquí) ... */
+  td.fua-title,
+  tr.fua-title td,
+  td.fua-title-h,
+  tr.fua-title-h td {
+      background-color: rgba(176, 176, 176, 0.85) !important;
+      color: #212529 !important;
+      border: 1px solid #cfcfcf !important;
+  }
+  tr.fua-subtitle td,
+  td.fua-subtitle {
+      background-color: rgba(176, 176, 176, 0.25) !important;
+  }
+  tr.fua-subtitle-h td,
+  td.fua-subtitle-h {
+      background-color: rgba(176, 176, 176, 0.5) !important;
+  }
+  th, td {
+      padding: 1px !important;
+      border: 1px solid #cfcfcf !important;
+  }
+  .shadow, .bordered, .table-bordered {
+      box-shadow: none !important;
+      border: none !important; /* Quita el borde del contenedor principal */
+  }
+
+  /* 3. Oculta todo por defecto */
+  body * {
+    visibility: hidden;
+  }
+
+  /* 4. Muestra SOLO el FUA y su contenido */
+  #fua, #fua * {
+    visibility: visible;
+  }
+
+  :host, html {
+    font-size: 12px !important;
+  }
+  /* 5. Define el tamaño de la página A4 */
+  @page {
+    margin: 0.5cm; /* Márgenes de la página (puedes usar 5mm si necesitas más espacio) */
+    size: A4 portrait;
+  }
+
+  /* 6. Posiciona el FUA para que ocupe el área de impresión */
+  #fua {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%; /* El navegador ajustará este 100% al área de A4 - márgenes */
+  }
+
+  :host {
+    /* display: block; */
+    transform: scale(0.74);
+    transform-origin: top center;
+  }
+
+  /* 8. Reglas de salto de página (tu código es correcto) */
+  #fua-anexo1 {
+    page-break-after: always !important; /* Fuerza el salto DESPUÉS del anexo 1 */
+  }
+
+  #fua-anexo2 {
+    page-break-before: never !important; /* Evita un doble salto */
+  }
+
+  /* 9. Evita que las tablas o filas se corten a la mitad */
+  table, tr, td, th {
+    page-break-inside: avoid !important;
+  }
+}

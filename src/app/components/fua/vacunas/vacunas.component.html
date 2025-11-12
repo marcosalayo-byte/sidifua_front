@@ -1,0 +1,217 @@
+<form [formGroup]="dataForm">
+    <!-- <h4 class="mt-3">VACUNAS N&deg; DE DOSIS <span *showInDev>(FUA 22: {{perVacunas()}})</span></h4> -->
+    <hr>
+    <h4 class="mt-3">VACUNAS N&deg; DE DOSIS </h4>
+	<div class="form-group">
+        <div class="custom-control custom-checkbox">
+            <input [formControl]="view_Vac" id="view_Vac" type="checkbox" class="custom-control-input">
+            <label class="custom-control-label" for="view_Vac">VISUALIZAR</label>
+        </div>
+    </div>
+    <div class="row" *ngIf="verVac()">
+        <div class="col-md-2">
+            <div class="row">
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaAntiamarilica">ANTIAMARILICA</label>
+                    <input formControlName="sFuaAntiamarilica" id="sFuaAntiamarilica" type="text" class="form-control">
+                </div>
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaAntineumoc">ANTINEUMOC</label>
+                    <input formControlName="sFuaAntineumoc" id="sFuaAntineumoc" type="text" class="form-control">
+                </div>
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaAsa">ASA</label>
+                    <input formControlName="sFuaAsa" id="sFuaAsa" type="text" class="form-control">
+                </div>
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaBcg">BCG</label>
+                    <input formControlName="sFuaBcg" id="sFuaBcg" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="row">
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaHvb">HVB</label>
+                    <input formControlName="sFuaHvb" id="sFuaHvb" type="text" class="form-control">
+                </div>
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaInfluenza">INFLUENZA</label>
+                    <input formControlName="sFuaInfluenza" id="sFuaInfluenza" type="text" class="form-control">
+                </div>
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaIpv">IPV</label>                    
+					<div class="input-group mb-3">
+						<input formControlName="sFuaIpv" id="sFuaIpv" type="text" class="form-control">
+						<div class="input-group-append">
+							<span class="input-group-text">
+								<div class="custom-control custom-checkbox">
+									<input formControlName="nFuaIpvR" id="nFuaIpvR" type="checkbox" class="custom-control-input">
+									<label class="custom-control-label" for="nFuaIpvR">
+										<span class="d-md-inline-block d-none">REF.</span>
+										<span class="d-md-none d-inline-block">REFUERZO</span>
+									</label>
+								</div>
+							</span>
+						</div>
+					</div>
+                </div>
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaParotid">PAROTID</label>
+                    <input formControlName="sFuaParotid" id="sFuaParotid" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="row">
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaPentaval">PENTAVAL</label>
+                    <input formControlName="sFuaPentaval" id="sFuaPentaval" type="text" class="form-control">
+                </div>
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaRotavirus">ROTAVIRUS</label>
+                    <input formControlName="sFuaRotavirus" id="sFuaRotavirus" type="text" class="form-control">
+                </div>
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaRubeola">RUBEOLA</label>
+                    <input formControlName="sFuaRubeola" id="sFuaRubeola" type="text" class="form-control">
+                </div>
+                <div class="form-group col-md-12 col-6">
+                    <label for="sFuaSr">SR</label>
+                    <input formControlName="sFuaSr" id="sFuaSr" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="sFuaAntitetanica">ANTITETANICA</label>
+                <div class="input-group mb-3">
+                    <input formControlName="sFuaAntitetanica" id="sFuaAntitetanica" type="text" class="form-control">
+                    <div class="input-group-append">
+                        <span class="input-group-text">
+                            <div class="custom-control custom-checkbox">
+                                <input formControlName="nFuaAntitetanicaR" id="nFuaAntitetanicaR" type="checkbox" class="custom-control-input">
+                                <label class="custom-control-label" for="nFuaAntitetanicaR">
+                                    <span class="d-md-inline-block d-none">REF.</span>
+                                    <span class="d-md-none d-inline-block">REFUERZO</span>
+                                </label>
+                            </div>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="sFuaApo">APO</label>
+                <div class="input-group mb-3">
+                    <input formControlName="sFuaApo" id="sFuaApo" type="text" class="form-control">
+                    <div class="input-group-append">
+                        <span class="input-group-text">
+                            <div class="custom-control custom-checkbox">
+                                <input formControlName="nFuaApoR" id="nFuaApoR" type="checkbox" class="custom-control-input">
+                                <label class="custom-control-label" for="nFuaApoR">
+                                    <span class="d-md-inline-block d-none">REF.</span>
+                                    <span class="d-md-none d-inline-block">REFUERZO</span>
+                                </label>
+                            </div>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="sFuaDPT">DTP</label>
+                <div class="input-group mb-3">
+                    <input formControlName="sFuaDPT" id="sFuaDPT" type="text" class="form-control">
+                    <div class="input-group-append">
+                        <span class="input-group-text">
+                            <div class="custom-control custom-checkbox">
+                                <input formControlName="nFuaDPTR" id="nFuaDPTR" type="checkbox" class="custom-control-input">
+                                <label class="custom-control-label" for="nFuaDPTR">
+                                    <span class="d-md-inline-block d-none">REF.</span>
+                                    <span class="d-md-none d-inline-block">REFUERZO</span>
+                                </label>
+                            </div>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="sFuaDTAdulto">DT ADULTO (N&deg; DOSIS)</label>
+                <div class="input-group mb-3">
+                    <input formControlName="sFuaDTAdulto" id="sFuaDTAdulto" type="text" class="form-control">
+                    <div class="input-group-append">
+                        <span class="input-group-text">
+                            <div class="custom-control custom-checkbox">
+                                <input formControlName="nFuaDTAdultoR" id="nFuaDTAdultoR" type="checkbox" class="custom-control-input">
+                                <label class="custom-control-label" for="nFuaDTAdultoR">
+                                    <span class="d-md-inline-block d-none">REF.</span>
+                                    <span class="d-md-none d-inline-block">REFUERZO</span>
+                                </label>
+                            </div>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="sFuaSPR">SPR</label>
+                <div class="input-group mb-3">
+                    <input formControlName="sFuaSPR" id="sFuaSPR" type="text" class="form-control">
+                    <div class="input-group-append">
+                        <span class="input-group-text">
+                            <div class="custom-control custom-checkbox">
+                                <input formControlName="nFuaSPRR" id="nFuaSPRR" type="checkbox" class="custom-control-input">
+                                <label class="custom-control-label" for="nFuaSPRR">
+                                    <span class="d-md-inline-block d-none">REF.</span>
+                                    <span class="d-md-none d-inline-block">REFUERZO</span>
+                                </label>
+                            </div>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="nFuaCompletas">COMPLETAS PARA LA EDAD</label>
+                <div class="my-1">
+                    <div class="custom-control custom-radio d-flex d-md-inline-flex mr-3">
+                        <input formControlName="nFuaCompletas" name="nFuaCompletas" id="vac_completadas_edad_0" type="radio" [value]="0" class="custom-control-input" />
+                        <label class="custom-control-label" for="vac_completadas_edad_0">NA</label>
+                    </div>
+                    <div class="custom-control custom-radio d-flex d-md-inline-flex mr-3">
+                        <input formControlName="nFuaCompletas" name="nFuaCompletas" id="vac_completadas_edad_1" type="radio" [value]="1" class="custom-control-input" />
+                        <label class="custom-control-label" for="vac_completadas_edad_1">SI</label>
+                    </div>
+                    <div class="custom-control custom-radio d-flex d-md-inline-flex mr-3">
+                        <input formControlName="nFuaCompletas" name="nFuaCompletas" id="vac_completadas_edad_2" type="radio" [value]="2" class="custom-control-input" />
+                        <label class="custom-control-label" for="vac_completadas_edad_2">NO</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="sFuaVPH">VPH</label>
+                <input formControlName="sFuaVPH" id="sFuaVPH" type="text" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="sFuaOtrasVacunas">OTRA VAC.</label>
+                <input formControlName="sFuaOtrasVacunas" id="sFuaOtrasVacunas" type="text" class="form-control">
+            </div>
+        </div>
+    </div>
+    <div class="form-group row" *ngIf="verVac()">
+        <div class="col-md-4">
+            <label for="nFuaGrupoRiesgo">GRUPO DE RIESGO HVB</label>
+            <select formControlName="nFuaGrupoRiesgo" id="nFuaGrupoRiesgo" class="browser-default custom-select">
+                <option value="" disabled selected>SELECCIONE GRUPO DE RIESGO</option>
+                <option value="1">1 - TRABAJADOR DE SALUD</option>
+                <option value="2">2 - TRABAJAD. SEXUALES</option>
+                <option value="3">3 - HSH</option>
+                <option value="4">4 - PRIVADO LIBERTAD</option>
+                <option value="5">5 - FF. AA.</option>
+                <option value="6">6 - POLICIA NACIONAL</option>
+                <option value="7">7 - ESTUDIANTES DE SALUD</option>
+                <option value="8">8 - POLITRANFUNDIDOS</option>
+                <option value="9">9 - DROGO DEPENDIENTES</option>
+        </select> 
+        </div>
+    </div>
+</form>

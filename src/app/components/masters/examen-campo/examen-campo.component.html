@@ -1,0 +1,140 @@
+
+<div class="container">
+    <div class="row pt-2">
+        <div class="col-12 my-3 pt-1 shadow">
+
+            <!--      Inicio Mantenimiento Examen     -->
+            <!--   ================================   -->
+         
+            <div class="row pt-2"> 
+                <div class="col-12 text-right mb-2" >                    
+                    <button  class="btn btn-danger" routerLink="/examenconsultar" > <i class="fa-solid fa-arrow-left"></i> Regresar  </button> 
+                    <hr class="mt-3">
+                </div>
+
+ 
+                <div class="col-md-12 ">
+                    <div class="card border-secondary  text-white mb-3" style="max-width:100rem;">
+
+                        <div class="card-header bg-dark"><strong>{{sAccion}}</strong></div>
+                        <div class="card-body text-dark">
+                            
+                            <!-- Ini formulario -->
+                                <form autocomplete="off" [formGroup]="formExamenCampo" (ngSubmit)="guardarExamenCampo()">
+                                
+                                    <div class="form-row">
+                                        <div class="form-group col-md-6">
+                                            <label>Id ExamenCampo</label>
+                                            <input type="text" class="form-control" id="" placeholder="Id ExamenCampo " formControlName="ExamenCampo_Id" readonly>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label>Examen</label> 
+                                            <select id="" class="form-control" formControlName="Examen_Id" readonly>
+                                                <option  value="O" selected>Seleccione</option>
+                                                <option  value="S">S</option>
+                                                <option  value="N">N</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="form-row">
+    
+                                        <div class="form-group col-md-12">
+                                            <label>Nombre</label>
+                                            <input type="text" class="form-control" id="sExaCamNombre" placeholder="Nombre" formControlName="sExaCamNombre">                                            
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="form-row">
+                                        <div class="form-group col-md-4" style=" padding-top: 2.2rem !important;">
+                                            <div class="custom-control custom-checkbox">                  
+                                                <input type="checkbox" class="custom-control-input" id="nExaCamEsNumerico" formControlName="nExaCamEsNumerico" (change)="onChkEsNumericoChange()">
+                                                <label class="custom-control-label" for="nExaCamEsNumerico">Es numero</label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label>Valor Campo</label> 
+                                            <select id="" class="form-control" formControlName="sExaCamValor" (change)="onValorCampoChange()">
+                                                <option  value="init" selected>Seleccione</option>
+                                               
+                                                <option  value="title"  [disabled]="formExamenCampo.get('nExaCamEsNumerico').value">Title</option>
+                                                <option  value="text"   [disabled]="formExamenCampo.get('nExaCamEsNumerico').value">Text</option>
+                                                <option  value="number" [disabled]="!formExamenCampo.get('nExaCamEsNumerico').value">Number</option>
+                                                <option  value="option" [disabled]="formExamenCampo.get('nExaCamEsNumerico').value">Option</option> 
+                                           
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label>Tipo Campo</label> 
+                                            <select id="" class="form-control" formControlName="nExaCamTipo">
+                                                <option  [value]="5" selected>Seleccione</option>
+                                                <option  [value]="0" [disabled]="nTitulo">Titulo</option>
+                                                <option  [value]="1" [disabled]="nTexto">Texto</option>
+                                                <option  [value]="2" [disabled]="nNumerico">Numerico</option>
+                                                <option  [value]="3" [disabled]="nDecimal">Decimal</option>
+                                                <option  [value]="4" [disabled]="nOpcion">Opciones</option>                                                
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        
+                                        <div class="form-group col-md-2">
+                                            <label>Orden</label>
+
+                                            <input type="number" class="form-control" id="nExaCamOrden" placeholder="Orden" formControlName="nExaCamOrden" min="1" max="200">
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label>Unidad</label>
+                                            <input type="text" class="form-control" id="sExaCamUnidad" placeholder="Unidad" formControlName="sExaCamUnidad">
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label>Rango</label>
+                                            <input type="text" class="form-control" id="sExaCamRango" placeholder="Rango" formControlName="sExaCamRango">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        
+                                        <div class="form-group col-md-6">
+                                            <label>Descricion</label>
+                                            <input type="text" class="form-control" id="sExaCamDescricion" placeholder="Descricion" formControlName="sExaCamDescricion">
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label>MetodoEnsayo</label>
+                                            <input type="text" class="form-control" id="sExaCamMetodoEnsayo" placeholder="Ensayo" formControlName="sExaCamMetodoEnsayo">
+                                        </div>
+                                    </div>
+                                   
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="nExaCamEstado" formControlName="nExaCamEstado">
+                                        <label class="custom-control-label" for="nExaCamEstado">Activo</label>
+                                    </div>
+                                    <div class="text-right mt-2">         
+                                        <button type="submit" class="btn btn-primary "> <i class="fa-regular fa-floppy-disk"></i> Guardar  </button>        
+                                    </div>
+                                </form>
+                            <!-- Fin formulario -->
+                        </div>
+                                      
+                    </div> 
+
+                </div> 
+            </div> 
+            <hr>
+            <!-- INI Mantenimiento Examen Campo -->
+
+            <!-- FIN Mantenimiento Examen Campo -->
+
+        </div>
+    </div>
+
+</div>
+
+
+
+
+ 
+
+
+
+

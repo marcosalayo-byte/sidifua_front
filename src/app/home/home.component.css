@@ -1,0 +1,26 @@
+
+.home-title{
+    /* font-size: 12px; */
+    font-family: 'Quicksand', sans-serif;
+    /* color: #aeaeae;
+    padding: 10px; */
+}
+.img-size {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #e6dfdf;
+    border-radius: 10px;
+    width: 80%;
+    height: 80%;
+    padding: 10px;
+  }
+
+.img-size img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+.home-descripcion{
+    font-size: 12px;
+  }

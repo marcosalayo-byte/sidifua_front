@@ -1,0 +1,29 @@
+.bg-examen-pendiente {
+  background-color: #fde0dd; /* Rojo claro */
+  color: #a71d10;
+  border: 1px solid #f5c6cb;
+}
+
+.bg-examen-atendido {
+  background-color: #d4edda; /* Verde claro */
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* Opcional: Para que los badges ocupen el ancho de la celda */
+.badge.d-block {
+    display: block !important;
+    width: 100%;
+}
+
+.bg-estado-pendiente {
+  background-color: #ff0018; /* Rojo claro */
+  color: #ffffff;
+  border: 1px solid #ff0018;
+}
+
+.bg-estado-procesando {
+  background-color: #834bff; /* Verde claro */
+  color: #ffffff;
+  border: 1px solid #834bff;
+}

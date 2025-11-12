@@ -1,0 +1,211 @@
+
+/* codigo */
+table{
+    margin: 0;
+    max-width: 99%;
+}
+table td{
+    padding: 0;
+}
+.box,
+div.box{
+    border: 1px solid rgb(213, 215, 213);
+    font-size: .8rem !important;
+    width: 20px;
+    text-align: center;
+    padding: 0;
+}
+div.line-botton {
+    border-bottom: 1px solid rgb(165, 165, 165);
+    font-size: .8rem !important;
+    padding: 0;
+}
+div.receta-size-08-bold{
+    font-size: .8rem !important;
+    font-weight: bold;
+    padding: 0;
+}
+
+div.recipe-size-055{
+    font-size: 0.55rem !important;
+}
+
+
+div.recipe-size-06{
+    font-size: .6rem !important;
+}
+
+
+div.recipe-size-06-bold{
+    font-size: .6rem !important;
+    font-weight: bold;
+}
+div.recipe-size-06-bold-color{
+    font-size: .6rem !important;
+    font-weight: bold;
+    background-color: rgb(213, 215, 213);
+}
+div.recipe-size-07{
+    font-size: .7rem !important;
+}
+
+div.recipe-size-09-bold{
+    font-size: .9rem !important;
+    font-weight: bold;
+}
+
+
+tr.recipe-size-065{
+    font-size: .65rem !important;
+    text-transform: uppercase;
+}
+
+tr.recipe-size-065-bold{
+    font-size: .65rem !important;
+    font-weight: bold;
+}
+
+.recipe-size-05-check {
+    font-size: .5rem;
+  }
+
+.mi-tabla th {
+    background-color: rgb(175, 170, 170); /* Cambia este color según tus preferencias */
+}
+
+.campo-fecha .fecha {
+    position: absolute;
+    top: -0.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    background: white;
+    padding: 0 12px; /* Aumentado para cubrir bien la línea */
+    font-size: .6rem;
+    white-space: nowrap;
+    border-radius: 3px;
+    box-shadow: 0 0 2px 0 #fff;
+    outline: 1px solid white;
+}
+
+.campo-fecha .linea {
+    position: relative;
+    margin: 0 auto;
+    width: 100%;
+    height: 1.2rem;
+}
+
+.campo-fecha .linea::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background-color: rgb(85, 82, 82);
+    z-index: 1;
+}
+
+.campo-fecha .etiqueta {
+    font-size: .6rem;
+    margin-top: 0.2rem;
+}
+
+.table-responsive th,
+.table thead th {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    vertical-align: middle !important;
+    font-size: 0.55rem; /* Ajusta si quieres más pequeño aún */
+}
+
+.grid-header, .grid-row {
+    display: grid;
+    grid-template-columns: 1fr 6fr 3fr 1fr 1fr;
+    text-align: center;
+    padding: 1.5px 0;
+  }
+
+.grid-header-ind {
+    display: grid;
+    grid-template-columns: 1fr 5fr 1fr 1fr 2fr 2fr;
+    text-align: center;
+    padding: 1.5px 0;
+  }
+.grid-row-ind {
+    display: grid;
+    grid-template-columns: 1fr 5fr 6fr;
+    text-align: center;
+    padding: 1.5px 0;
+  }
+
+  .grid-header {
+    background-color: #f0f0f0; /* similar a table-secondary */
+    font-weight: bold;
+  }
+
+  .grid-row {
+    border-bottom: 1px solid #ddd;
+  }
+
+@media print {
+    /* Oculta los elementos que no son parte del documento de impresión, como los botones y la navegación. */
+    .no-imprimir,
+    nav,
+    .btn,
+    .mb-3,
+    .mb-2 {
+        display: none !important;
+    }
+
+    /* Define la página de impresión en formato A4 vertical sin márgenes. */
+    @page {
+        size: A4 portrait;
+        margin: 0 !important;
+    }
+
+    /* Elimina el margen por defecto del body y html para pegar el contenido arriba. */
+    body, html {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Ajusta el contenedor principal para que actúe como un contenedor flexbox en una sola fila. */
+    #fua {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 2px !important;
+        margin-top: 1mm !important;
+        width: 100% !important;
+        /* height: auto !important; */
+        /* display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important; */
+        justify-content: space-between !important;
+    }
+
+    /* Asegura que las dos columnas ocupen exactamente la mitad del espacio. */
+    #fua .col-md-6 {
+        width: 50% !important;
+        max-width: 50% !important;
+        flex: 0 0 50% !important;
+        /* padding: 0 1px !important; */
+    }
+
+    /* Ajusta el tamaño de fuente de todos los elementos para que encajen mejor. */
+    .receta-size-08-bold,
+    .recipe-size-07,
+    .recipe-size-06,
+    .recipe-size-065,
+    .recipe-size-055,
+    .recipe-size-09-bold {
+        font-size: 0.6rem !important;
+    }
+
+    /* Mantiene los colores de los elementos de impresión */
+    *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+}

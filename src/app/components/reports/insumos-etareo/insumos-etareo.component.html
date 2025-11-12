@@ -1,0 +1,90 @@
+<div class="container">
+	<div class="form-group row">
+        <div class="col-12 pt-5 text-center">
+            <div class="card border-secondary text-white">
+                <div class="card-header bg-dark text-center">
+                    <strong>Reporte de insumos entregados por grupo etareo</strong>
+                </div>                    
+            </div>
+        </div>
+	</div>
+	<div class="row align-items-center">
+		<div class="col-md-3 col-6 input-group" ngbTooltip="FECHA INICIO">
+			<input type="date" class="form-control" [formControl]="dFechaIni">
+		</div>
+
+		<div class="col-md-3 col-6 input-group" ngbTooltip="FECHA FINAL">
+			<input type="date" class="form-control"  [formControl]="dFechaFin">            
+		</div>
+
+		<div class="col-md-3 col-6 input-group" ngbTooltip="IPRESS">
+			<select id="Ipress_Id" class="form-control" [formControl]="frmReporte.get('Ipress')">
+				<option [value]="-1">Seleccione</option>
+				<option *ngFor="let oIpress of lstIpress" [value]="oIpress.value">{{ oIpress.viewValue }}</option>
+			</select>
+		</div>
+        
+		<div class="col-md-2 col-6 input-group" >       
+			<button  class="btn btn-primary w-100" type="submit" (click)="generarReporte()"><i class="fa-solid fa-magnifying-glass"></i>Generar reporte</button>           
+		</div>					
+    </div>
+	
+	<hr>
+		
+	<div *ngIf="reporteList.length > 0" class="reporte-container">
+
+	<!--div class="text-center mt-8">
+			<label>Insumos - Cantidad Entegrada x Grupo Etareo</label>
+	</div-->  
+
+		<!--Botones para exportar-->
+		<div class="d-flex justify-content-start w-100 mt-4 p-3">
+
+			<!-- Botón PDF -->
+			<button (click)="exportarPDF()" class="btn btn-warning d-flex align-items-center px-3 shadow-sm mr-3 " >
+				<i class="fa-solid fa-file-pdf mr-2"></i>
+				Exportar PDF
+			</button>
+
+			<!-- Botón XML -->
+			<button (click)="exportarExcel()" class="btn btn-success d-flex align-items-center px-3 shadow-sm">
+				<i class="fa-solid fa-file-code mr-2"></i>
+				Exportar XML
+			</button>
+
+		</div>
+
+	
+
+		<table class="table align-middle mb-3">
+  <thead class="table-dark text-center">
+    <tr>
+      <th rowspan="2" class="align-middle">Insumos</th>
+      <th colspan="5" class="align-middle">Grupos Etéreos</th>
+      <th rowspan="2" class="align-middle">Gestantes</th>
+      <th rowspan="2" class="align-middle">Total</th>
+    </tr>
+    <tr>
+      <th>0 a 11</th>
+      <th>12 a 17</th>
+      <th>18 a 29</th>
+      <th>30 a 59</th>
+      <th>60 a 120</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of reporteList">
+      <td class="text-left">{{ row.Insumos }}</td>
+      <td class="text-center">{{ row.De0a11 }}</td>
+      <td class="text-center">{{ row.De12a17 }}</td>
+      <td class="text-center">{{ row.De18a29 }}</td>
+      <td class="text-center">{{ row.De30a59 }}</td>
+      <td class="text-center">{{ row.De60a120 }}</td>
+      <td class="text-center">{{ row.Gestantes }}</td>
+      <td class="text-right">{{ row.Total }}</td>
+    </tr>
+  </tbody>
+		</table>
+
+	</div>
+</div>

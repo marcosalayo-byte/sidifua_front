@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+.bg-examen-pendiente {
+  background-color: #fff3cd; /* Amarillo claro */
+  color: #856404;
+}
+.bg-examen-atendido {
+  background-color: #d4edda; /* Verde claro */
+  color: #155724;
+}

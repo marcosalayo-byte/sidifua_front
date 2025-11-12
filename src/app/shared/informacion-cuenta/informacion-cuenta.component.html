@@ -1,0 +1,58 @@
+
+<div class="container">
+    <div class="row pt-2">      
+    
+        <div class="col-12 my-3 pt-3 shadow">
+            <div class="card border-dark mb-3" style="max-width:100rem;">
+                <div class="card-header bg-dark text-white"><strong>Informacion de Usuario</strong></div>
+                <div class="card-body">
+                    <img src="./assets/Imagenes/informacion/usuario.png" width="15%" height="30%" alt="" class="img-thumbnail"  class="bd-placeholder-img rounded-circle mb-3">
+                  <h5 class="card-title">Datos</h5>
+                  <p class="card-text">Esta información es estrictamente reservada para este usuario.</p>
+             
+                    <table class="table  table-responsive table-sm table-borderless">
+       
+                    <tbody>
+                      <tr>
+                        <th>  Usuario</th>
+                        <td>:</td>
+                        <td>
+                          {{usuario?.sUsuLogin}}
+                        </td>
+                        <th>  RNE</th>
+                        <td>:</td>
+                        <td>
+                          {{usuario?.sUsuRNE}}
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <th> Nombres</th>
+                        <td>:</td>
+                        <td>{{usuario?.sUsuNombres}} {{usuario?.sUsuApellidos}}</td>
+                        <th> DNI</th>
+                        <td>:</td>
+                        <td>{{usuario?.sUsuDNI}} </td>
+                      </tr>
+                      <tr>
+                        <th>  Especialidad</th>
+                        <td>:</td>
+                        <!-- <td>{{usuario.sUsuEspecialidad }}</td> -->
+                        <td></td>
+                        <th>  Colegiatura</th>
+                        <td>:</td>
+                        <td>{{usuario?.sUsuColegiatura}}</td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                  <p>
+                    <a class="btn btn-primary" routerLink="/general"  role="button">Ir al menu »</a>
+                  </p>
+
+                </div>
+              </div> 
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,151 @@
+<div class="container">
+  <div class="form-group row">
+    <div class="col-12 pt-5 text-center">
+      <div class="card border-secondary text-white">
+        <div class="card-header bg-dark text-center">
+          <strong>Listado de Examenes</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+  <form [formGroup]="filterForm" (keydown.enter)="triggerSearch()">
+    <div class="row mt-4 mb-4 align-items-center">
+      <div class="col-md-3 col-6 mb-2 mb-md-0" ngbTooltip="Fecha Inicio">
+        <input type="date" class="form-control" formControlName="dFechaIni" />
+        <div
+          *ngIf="
+            filterForm.get('dFechaIni')?.invalid &&
+            filterForm.get('dFechaIni')?.touched
+          "
+          class="text-danger small mt-1"
+        >
+          Fecha inválida
+        </div>
+      </div>
+
+      <div class="col-md-3 col-6 mb-2 mb-md-0" ngbTooltip="Fecha Final">
+        <input type="date" class="form-control" formControlName="dFechaFin" />
+        <div
+          *ngIf="
+            filterForm.get('dFechaFin')?.invalid &&
+            filterForm.get('dFechaFin')?.touched
+          "
+          class="text-danger small mt-1"
+        >
+          Fecha inválida
+        </div>
+      </div>
+      <div class="col-md-4 col-12 mb-2 mb-md-0" ngbTooltip="Búsqueda">
+        <input
+          type="text"
+          id="sBusqueda"
+          class="form-control"
+          formControlName="sBusqueda"
+          placeholder="Buscar por Nro Doc / Nombres"
+        />
+      </div>
+
+      <div class="col-md-2 col-12 text-right">
+        <button
+          class="btn btn-primary form-control"
+          type="button"
+          (click)="triggerSearch()"
+          [disabled]="loading"
+        >
+          <span *ngIf="!loading"
+            ><i class="fa-solid fa-magnifying-glass"></i> Buscar</span
+          >
+          <span
+            *ngIf="loading"
+            class="spinner-border spinner-border-sm"
+            role="status"
+            aria-hidden="true"
+          ></span>
+          <span *ngIf="loading"> Buscando...</span>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Tabla de Resultados -->
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th class="text-center">NRO FUA</th>
+          <th class="text-center">CÓDIGO</th>
+          <th class="text-center">EXAMEN</th>
+          <th class="text-center">N° DOC</th>
+          <th class="text-center">ASEGURADO</th>
+          <th class="text-center">FECHA</th>
+          <th class="text-center">OPCIÓN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="loading">
+          <td colspan="7" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="sr-only">Cargando...</span>
+            </div>
+            <p class="mt-2">{{ sMensaje }}</p>
+          </td>
+        </tr>
+        <tr
+          *ngIf="
+            !loading && initialLoadComplete && lstExamenPersona.length === 0
+          "
+        >
+          <td colspan="7" class="text-center">{{ sMensaje }}</td>
+        </tr>
+        <tr *ngFor="let item of lstExamenPersona; let i = index">
+          <td class="align-middle">{{ item.sFuaNro }}</td>
+          <td class="align-middle">{{ item.sExaCodigo }}</td>
+          <td class="text-left">{{ item.sExaNombre }}</td>
+          <td class="align-middle">{{ item.sPerDocumento }}</td>
+          <td class="text-left">{{ item.sPerNombres }}</td>
+          <td class="align-middle">
+            {{ item.dExaFechaExamen | date : "dd/MM/yyyy" }}
+          </td>
+          <td class="align-middle text-center">
+            <button
+              type="button"
+              class="btn btn-sm btn-info"
+              (click)="verExamen(item)"
+              ngbTooltip="Ver Detalle del Examen"
+            >
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div
+      class="d-flex justify-content-between align-items-center p-2"
+      *ngIf="!loading && collectionSize > 0"
+    >
+      <ngb-pagination
+        [collectionSize]="collectionSize"
+        [(page)]="page"
+        [pageSize]="pageSize"
+        [maxSize]="5"
+        [rotate]="true"
+        [ellipses]="false"
+        [boundaryLinks]="true"
+        (pageChange)="handlePageOrSizeChange()"
+      >
+      </ngb-pagination>
+      <select
+        class="custom-select"
+        style="width: auto"
+        [ngModel]="pageSize"
+        (ngModelChange)="pageSize = $event; handlePageOrSizeChange()"
+        [ngModelOptions]="{ standalone: true }"
+      >
+        <option [ngValue]="10">10 por página</option>
+        <option [ngValue]="25">25 por página</option>
+        <option [ngValue]="50">50 por página</option>
+        <option [ngValue]="100">100 por página</option>
+      </select>
+    </div>
+  </div>
+</div>

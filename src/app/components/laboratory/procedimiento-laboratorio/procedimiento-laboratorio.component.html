@@ -1,0 +1,135 @@
+<p></p>
+
+<div class="container">
+	<div class="col-12 text-right mb-2" >
+		<button  class="btn btn-danger" [routerLink]="['/labnoprocedimientos']"> <i class="fa-solid fa-arrow-left"></i> Regresar  </button>
+	</div>
+
+	<hr>
+
+	<div class="shadow p-2">
+		<div class="row bloqueado">
+			<div class="form-group col-md-3">
+				<label>Examen </label>
+			</div>
+			<div class="col-md">
+				<label>{{ (oProcedimiento.sPrcCodigo + ' - ' + oProcedimiento.sPrcNombre) | uppercase }}</label>
+			</div>
+		</div>
+
+		<hr>
+
+		<div class="table-responsive">
+			<table class="table table-borderless">
+				<tbody>
+					<tr>
+						<th scope="row">PACIENTE</th>
+						<th>:</th>
+							<td> {{oProcedimientoLaboratorio.Paciente}} </td>
+						<th>FECHA</th>
+						<th>:</th>
+						<td>{{FechaSistema | date:'dd/MM/yyyy'}}</td>
+					</tr>
+					<tr>
+						<th scope="row">DOC.</th>
+						<th>:</th>
+						<td>{{oProcedimientoLaboratorio.sPerDocumento}}</td>
+						<th>EDAD</th>
+						<th>:</th>
+						<td>{{nEdad}}</td>
+						</tr>
+					<tr>
+						<th scope="row">MEDICO</th>
+						<th>:</th>
+						<td>{{ oPersonalAtencion.sUsuApellidos + ', ' + oPersonalAtencion.sUsuNombres}}</td>
+						<th>ESPECIALIDAD</th>
+						<th>:</th>
+						<td>{{ oPersonalAtencion.sEspNombre }}</td>
+					</tr>
+				</tbody>
+			</table>
+			<hr>
+		</div>
+
+		<form (ngSubmit)="grabarResultados()">
+			<div *ngIf="lstExamenResultado?.length > 1" [formGroup]="myForm">
+				<label>Resultado del examen </label>
+				<input type="text" formControlName="ResultadoExamen" />
+			</div>
+			<table class="table-responsive">
+				<thead class="table-dark text-center">
+					<tr>
+						<th class="encabezado" scope="col" *ngIf="ocultarTd">ExamenCampo Id</th>
+						<th class="encabezado" scope="col" *ngIf="ocultarTd">Examen Id</th>
+						<th class="encabezado" scope="col" *ngIf="ocultarTd">Fua Id</th>
+						<th class="encabezado" scope="col" style="min-width: 200px;">Análisis</th>
+						<!-- <th scope="col" *ngIf="ocultarTd">Es Numerico</th> -->
+						<th class="encabezado" scope="col" style="min-width: 200px;">Resultado</th>
+						<th class="encabezado" scope="col" style="min-width: 100px;">Dato</th>
+						<th class="encabezado" scope="col" style="min-width: 100px;">Unidad</th>
+						<th class="encabezado" scope="col" style="min-width: 450px;">Rango Preferencial</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr *ngFor="let oExam of lstExamenResultado , let i = index">
+						<td  *ngIf="ocultarTd">{{ oExam?.ExamenCampo_Id }}</td>
+						<td  *ngIf="ocultarTd">{{ oExam?.Examen_Id }}</td>
+						<td  *ngIf="ocultarTd">{{ oExam?.Examen_Id }}</td>
+						<td class="{{oExam.sExaCamTipo}}">{{ oExam?.sResExamenNombre }}</td>
+						<td>
+							<input *ngIf="oExam?.nExaCamTipo !== 0 && oExam.nExaCamTipo !== 4"
+									[type]="oExam.sExaCamValor"
+									class="form-control"
+									[(ngModel)]="oExam.sResResultado"
+									name="resultado_{{i}}"
+									[attr.pattern]="oExam.sExaCamTipo === 'Decimal' ? '^\\d+\\.\\d{2}$' : null"
+								required
+							/>
+							<select *ngIf="oExam.nExaCamTipo === 4" class="form-control" [(ngModel)]="oExam.sResResultado" name="resultado_{{i}}">
+								<option  value="-1" selected>SELECCIONE</option>
+								<option *ngFor="let option of oExam.sExaCamDescricion.split(',')" [value]="option">{{ option }}</option>
+							</select>
+						</td>
+						<td>{{ oExam?.sExaCamTipo }}</td>
+						<td>{{ oExam?.sExaCamUnidad }}</td>
+						<td>{{ oExam?.sExaCamRango }}</td>
+					</tr>
+				</tbody>
+			</table>
+			<hr>
+			<button type="submit" class="btn btn-primary" [disabled]="bEnviarExamen"> Guardar</button>
+		</form>
+
+		<!--div class="table-responsive">
+			<table class="table table-borderless">
+				<tbody>
+					<tr>
+						<th scope="row">PACIENTE</th>
+						<th>:</th>
+							<td> {{oPacienteFua1?.sPerPrimerNombre}} {{oPacienteFua1?.sPerOtrosNombres}}, {{oPacienteFua1?.sPerApellidoPaterno}} {{oPacienteFua1?.sPerApellidoMaterno}}</td>
+						<th>FECHA</th>
+						<th>:</th>
+						<td>{{FechaSistema | date:'dd/MM/yyyy'}}</td>
+					</tr>
+					<tr>
+						<th scope="row">DOC.</th>
+						<th>:</th>
+						<td>{{oPacienteFua1?.sPerDocumento}}</td>
+						<th>EDAD</th>
+						<th>:</th>
+						<td>{{nEdad}}</td>
+						</tr>
+					<tr>
+						<th scope="row">MEDICO</th>
+						<th>:</th>
+						<td>{{oFua3 && oFua3.length > 0 ? oFua3[0]?.sDiaUsuario : ''}}</td>
+						<th>ESPECIALIDAD</th>
+						<th>:</th>
+						<td>{{oFua3 && oFua3.length > 0 ? oFua3[0]?.sDiaEspecialidad : ''}}</td>
+					</tr>
+				</tbody>
+			</table>
+			<hr>
+		</div-->
+	</div>
+</div>

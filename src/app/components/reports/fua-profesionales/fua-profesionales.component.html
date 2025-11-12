@@ -1,0 +1,140 @@
+<div class="container">
+	<div class="form-group row">
+        <div class="col-12 pt-5 text-center">
+            <div class="card border-secondary text-white">
+                <div class="card-header bg-dark text-center">
+                    <strong>Reporte de FUAs por profesionales</strong>
+                </div>                    
+            </div>
+        </div>
+	</div>
+	<div class="row align-items-center">
+		<div class="form-group col-md-3" ngbTooltip="Resumen por">
+			<label for="resumenPor" class="principal">Resumen por</label>
+			<select id="resumenPor" class="form-control" [formControl]="resumenPor">
+				<option [ngValue]="1">Año</option>
+				<option [ngValue]="2">Mes</option>
+			</select>
+		</div>
+		
+		<div class="form-group col-md-3" ngbTooltip="Año">
+			<label for="anio" class="principal">Año</label>
+			<select id="anio" class="form-control" [formControl]="anio">
+				<option value="">Seleccionar año</option>
+				<option *ngFor="let y of anios" [ngValue]="y.value">{{y.viewValue}}</option>
+			</select>
+		</div>
+		
+		<div class="form-group col-md-3" ngbTooltip="Mes" *ngIf="resumenPor.value === 2">
+			<label for="mes" class="principal">Mes</label>
+			<select id="mes" class="form-control" [formControl]="mes">
+				<option value="">Seleccionar mes</option>
+				<option *ngFor="let m of meses" [value]="m.value">{{m.label}}</option>
+			</select>
+		</div>
+		
+		<div class="col-auto d-flex justify-content-end">
+			<button class="btn btn-primary btn-sm" type="submit" (click)="generarReporte()">
+				<i class="fa-solid fa-magnifying-glass"></i> Generar reporte
+			</button>
+		</div>			
+    </div>
+	
+	<hr>
+	
+	<div *ngIf="fuaDiaList?.length > 0">
+		
+
+	<!--div class="text-center mt-8">
+			<label>Reporte de Digitación</label>
+	</div-->  
+
+	<!--Botones para exportar-->
+		<div class="d-flex justify-content-start w-100 p-3">
+
+			<!-- Botón PDF -->
+			<button (click)="exportarPDF()" class="btn bg-warning d-flex align-items-center px-3 shadow-sm mr-3 " >
+				<i class="fa-solid fa-file-pdf mr-2"></i>
+				Exportar PDF
+			</button>
+
+			<!-- Botón XML -->
+			<button (click)="exportarExcel()" class="btn btn-success d-flex align-items-center px-3 shadow-sm">
+				<i class="fa-solid fa-file-code mr-2"></i>
+				Exportar XML
+			</button>
+
+			
+
+		</div>
+	     						
+<div class="table-responsive">
+  <table class="table table-sm  text-center align-middle">
+    <thead class="table-dark">
+      <tr >
+        <th class="align-middle">DNI</th>
+        <th class="align-middle">Profesional</th>
+        <th class="align-middle">Especialidad</th>
+        <th class="align-middle">Establecimiento</th>
+        <th class="align-middle">Total Revisadas</th>
+        <th class="align-middle">Total Observadas</th>
+        <th class="align-middle">Total No Revisadas</th>
+        <th class="align-middle">Total General</th>
+        <th *ngFor="let dia of getDiaColumnas()" class="align-middle">Día {{ dia }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of fuaDiaList">
+        <td class="text-left">{{ item.NroDNI }}</td>
+        <td class="text-center">{{ item.Profesional }}</td>
+        <td class="text-center">{{ item.Especialidad }}</td>
+        <td class="text-center">{{ item.EstablecimientoSalud }}</td>
+        <td class="text-center">{{ item.TotalFUASRevisadasPorMedicoAuditor }}</td>
+        <td class="text-center">{{ item.TotalFUASObservadas }}</td>
+        <td class="text-center">{{ item.TotalFUASNoRevisadas }}</td>
+        <td class="text-right">{{ item.TotalGeneralFUAS }}</td>
+        <td  class="text-right" *ngFor="let valorDia of item.Dias">{{ valorDia }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+  <!-- Mensaje -->
+  <div *ngIf="fuaListMessage">{{fuaListMessage}}</div>
+	</div>
+
+	
+	<div *ngIf="fuaMesList?.length > 0" >
+		<table class="table table-bordered table-sm">
+			<thead >
+				<tr>
+					<th>DNI</th>
+					<th>Profesional</th>
+					<th>Especialidad</th>
+					<th>Establecimiento</th>					
+					<th *ngFor="let mes of getMesColumnas()">{{ mes }}</th>
+					<th>Total Revisadas</th>
+					<th>Total Observadas</th>
+					<th>Total No Revisadas</th>
+					<th>Total General</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr *ngFor="let item of fuaDiaList">
+					<td>{{item.NroDNI}}</td>
+					<td>{{item.Profesional}}</td>
+					<td>{{item.Especialidad}}</td>
+					<td>{{item.EstablecimientoSalud}}</td>
+					<td *ngFor="let valorMes of item.Meses">{{ valorMes }}</td>
+					<td>{{item.TotalFUASRevisadasPorMedicoAuditor}}</td>
+					<td>{{item.TotalFUASObservadas}}</td>
+					<td>{{item.TotalFUASNoRevisadas}}</td>
+					<td>{{item.TotalGeneralFUAS}}</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<div *ngIf="fuaListMessage">{{fuaListMessage}}</div>
+	</div>
+</div>

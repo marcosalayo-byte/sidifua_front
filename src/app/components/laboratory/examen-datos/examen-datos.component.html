@@ -1,0 +1,326 @@
+<p></p>
+<div class="container">
+  <div class="col-12 text-right mb-2">
+    <button class="btn btn-danger" (click)="regresar()">
+      <i class="fa-solid fa-arrow-left"></i> Regresar
+    </button>
+  </div>
+  <hr />
+
+  <div class="shadow p-3">
+    <form [formGroup]="form" (ngSubmit)="enviar()">
+      <div class="row align-items-center">
+        <div class="form-group col-md-12 mb-md-0">
+
+
+          <div class="d-flex align-items-center">
+            <div class="flex-grow-1 col-md-4">
+              <select
+                id="examenSelect"
+                class="form-control"
+                formControlName="Examen_Id"
+                [class.is-invalid]="
+                  form.get('Examen_Id')?.invalid &&
+                  form.get('Examen_Id')?.touched
+                "
+                [disabled]="
+                  loadingExamenList ||
+                  loadingResultFields ||
+                  saving ||
+                  lstExamen.length === 0
+                "
+              >
+                <option [ngValue]="null" disabled>
+                  {{
+                    loadingExamenList
+                      ? "Cargando..."
+                      : lstExamen.length > 0
+                      ? "Seleccione un examen"
+                      : "No hay exámenes asociados"
+                  }}
+                </option>
+                <option
+                  *ngFor="let oExamen of lstExamen"
+                  [value]="oExamen.value"
+                >
+                  {{ oExamen.TieneResultado ? "[✓]" : "[ ]" }}
+                  {{ oExamen.viewValueCode }} - {{ oExamen.viewValueName }}
+                </option>
+              </select>
+            </div>
+
+            <div class="flex-shrink-0 pl-3 col-md-8" style="width: 130px">
+              <div *ngIf="!loadingExamenList && examenesTotales > 0">
+                <span class="small text-muted">
+                  Progreso:
+                  <strong
+                    >{{ examenesCompletados }} / {{ examenesTotales }}</strong
+                  >
+                </span>
+                <div class="progress" style="height: 6px">
+                  <div
+                    class="progress-bar bg-success"
+                    role="progressbar"
+                    [style.width.%]="
+                      (examenesCompletados / examenesTotales) * 100
+                    "
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            *ngIf="
+              form.get('Examen_Id')?.invalid && form.get('Examen_Id')?.touched
+            "
+            class="invalid-feedback d-block"
+          >
+            Debe seleccionar un examen.
+          </div>
+        </div>
+
+        <div class="col-md-12 mt-3" *ngIf="form.get('Examen_Id')?.value">
+          <div
+            *ngIf="mensajeAlerta && !loadingResultFields"
+            [class]="claseAlerta"
+            role="alert"
+            class="d-flex align-items-center"
+            style="margin-bottom: 0rem;"
+          >
+            <i
+              class="fa-solid fa-circle-info mr-2"
+              style="font-size: 1.5rem"
+            ></i>
+            <span>{{ mensajeAlerta }}</span>
+          </div>
+          <div
+            *ngIf="loadingResultFields"
+            class="d-flex align-items-center text-muted"
+          >
+            <span
+              class="spinner-border spinner-border-sm mr-2"
+              role="status"
+              aria-hidden="true"
+            ></span>
+            <span>Cargando campos del examen...</span>
+          </div>
+        </div>
+      </div>
+      <hr />
+
+      <div class="table-responsive">
+        <table class="table-paciente-info">
+          <tbody>
+            <tr>
+              <th scope="row">PACIENTE</th>
+              <td>
+                : {{ oPacienteFua1?.sPerPrimerNombre }}
+                {{ oPacienteFua1?.sPerOtrosNombres }},
+                {{ oPacienteFua1?.sPerApellidoPaterno }}
+                {{ oPacienteFua1?.sPerApellidoMaterno }}
+              </td>
+              <th>FECHA SISTEMA</th>
+              <td>: {{ fechaSistema | date : "dd/MM/yyyy" }}</td>
+            </tr>
+            <tr>
+              <th scope="row">DOC.</th>
+              <td>: {{ oPacienteFua1?.sPerDocumento }}</td>
+              <th>EDAD</th>
+              <td>: {{ sEdad ?? "N/A" }}</td>
+            </tr>
+            <tr>
+              <th scope="row">MÉDICO</th>
+              <td>: {{oFua3?.[0]?.sDiaUsuario ?? 'N/A'}}</td>
+              <th>ESPECIALIDAD</th>
+              <td>: {{oFua3?.[0]?.sDiaEspecialidad ?? 'N/A'}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <hr />
+      <div
+        [formGroup]="form"
+        class="col-12 mb-3"
+      >
+        <ng-container *ngIf="showResumenDropdown">
+          <div class="col-3" style="padding: 0rem">
+            <label class="mb-0" for="ResultadoExamen"
+              >Resumen del examen
+            </label>
+          </div>
+          <div class="col-9">
+            <select
+              id="ResultadoExamen"
+              class="form-control"
+              formControlName="ResultadoExamen"
+              [class.is-invalid]="
+                form.get('ResultadoExamen')?.invalid &&
+                form.get('ResultadoExamen')?.touched
+              "
+              [disabled]="loadingResultFields || saving"
+            >
+              <option value="N">Normal</option>
+              <option value="P">Patológico</option>
+            </select>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="showResumenNumericInput">
+          <div class="col-3" style="padding: 0rem">
+            <label class="mb-0" for="ResultadoExamenNumerico"
+              >Resultado Numérico
+            </label>
+          </div>
+          <div class="col-9">
+            <input
+              type="number"
+              step="0.01"
+              id="ResultadoExamenNumerico"
+              class="form-control"
+              formControlName="ResultadoExamenNumerico"
+              placeholder="Ingrese valor (ej. 12.34)"
+              [class.is-invalid]="
+                form.get('ResultadoExamenNumerico')?.invalid &&
+                form.get('ResultadoExamenNumerico')?.touched
+              "
+              [disabled]="loadingResultFields || saving"
+            />
+            <div
+              *ngIf="form.get('ResultadoExamenNumerico')?.hasError('pattern')"
+              class="invalid-feedback d-block small"
+            >
+              Solo se permiten números con hasta 2 decimales.
+            </div>
+            <div
+              *ngIf="form.get('ResultadoExamenNumerico')?.hasError('required')"
+              class="invalid-feedback d-block small"
+            >
+              Este valor es requerido para este tipo de examen.
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div
+        class="table-responsive"
+        *ngIf="!loadingResultFields && resultadosArray.controls.length > 0"
+      >
+        <table class="table table-bordered table-hover">
+          <thead class="thead-dark text-center">
+            <tr>
+              <th style="min-width: 200px">Análisis</th>
+              <th style="min-width: 200px">Resultado</th>
+              <th style="min-width: 100px">Unidad</th>
+              <th style="min-width: 300px">Rango Referencial</th>
+            </tr>
+          </thead>
+          <tbody formArrayName="Resultados">
+            <tr
+              *ngFor="
+                let campoCtrlGroup of resultadosArray.controls;
+                let i = index
+              "
+              [formGroupName]="i"
+            >
+              <td
+                [ngClass]="
+                  campoCtrlGroup.get('sExaCamTipo')?.value?.toLowerCase()
+                "
+                [class.font-weight-bold]="
+                  campoCtrlGroup.get('nExaCamTipo')?.value === 0
+                "
+              >
+                {{ campoCtrlGroup.get("sResExamenNombre")?.value }}
+              </td>
+
+              <td>
+                <input
+                  *ngIf="campoCtrlGroup.get('nExaCamTipo')?.value !== 0"
+                  type="text"
+                  class="form-control form-control-sm"
+                  formControlName="sResResultado"
+                  placeholder="Ingrese resultado"
+                  [class.is-invalid]="
+                    campoCtrlGroup.get('sResResultado')?.invalid &&
+                    campoCtrlGroup.get('sResResultado')?.touched
+                  "
+                  [readOnly]="saving"
+                />
+                <div
+                  *ngIf="
+                    campoCtrlGroup.get('sResResultado')?.invalid &&
+                    campoCtrlGroup.get('sResResultado')?.touched &&
+                    campoCtrlGroup.get('nExaCamTipo')?.value !== 0
+                  "
+                  class="invalid-feedback d-block small"
+                >
+                  Resultado requerido.
+                </div>
+              </td>
+
+              <td class="text-center">
+                {{ campoCtrlGroup.get("sExaCamUnidad")?.value }}
+              </td>
+              <td class="text-center">
+                {{ campoCtrlGroup.get("sExaCamRango")?.value }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div
+        *ngIf="loadingResultFields || loadingExamenList"
+        class="text-center my-4"
+      >
+        <div class="spinner-border text-primary" role="status">
+          <span class="sr-only">Cargando...</span>
+        </div>
+        <p class="mt-2">{{ sMensaje }}</p>
+      </div>
+      <div
+        *ngIf="
+          !loadingResultFields &&
+          !loadingExamenList &&
+          resultadosArray.controls.length === 0 &&
+          form.get('Examen_Id')?.value
+        "
+        class="alert alert-warning mt-3"
+      >
+        {{
+          sMensaje ||
+            "Este examen no tiene campos configurados o no se pudieron cargar."
+        }}
+      </div>
+      <div
+        *ngIf="
+          !loadingResultFields &&
+          !loadingExamenList &&
+          !form.get('Examen_Id')?.value
+        "
+        class="alert alert-info mt-3"
+      >
+        Por favor, seleccione un examen de la lista para ingresar los
+        resultados.
+      </div>
+
+      <hr />
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="loadingExamenList"
+      >
+        <span *ngIf="!saving"
+          ><i class="fa-solid fa-save mr-1"></i> Guardar Resultados</span
+        >
+        <span *ngIf="saving">
+          <span
+            class="spinner-border spinner-border-sm mr-1"
+            role="status"
+            aria-hidden="true"
+          ></span>
+          Guardando...
+        </span>
+      </button>
+    </form>
+  </div>
+</div>

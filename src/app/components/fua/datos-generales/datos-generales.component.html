@@ -1,0 +1,563 @@
+
+<!-- <form [formGroup]="dataForm" class="mb-5" [ngClass]="{ 'div-bloqueado': habilitarDiv}"> -->
+<form [formGroup]="dataForm" class="mb-5">
+    <div class="form-group row">
+        <div class="col-md-4 offset-md-8" >
+            <!-- <label>N&deg; FUA <span style="color: red; font-weight: bold;">*</span></label> -->
+            <label >N&deg; FUA <span class="simbolo">*</span></label>
+
+            <div class="input-group mb-3">
+                <input type="text" formControlName="sFuaNro1" class="form-control col-5 custom-input" readonly>
+                <input type="text" formControlName="sFuaNro2" class="form-control col-3 custom-input" readonly>
+                <input type="text" formControlName="sFuaNro3" class="form-control col-7 custom-input" maxlength="13" pattern="\d{5,13}" readonly>
+            </div>
+
+            <div class="input-group mb-3">
+                <input type="text" formControlName="NumeroAutorizacion" class="form-control" readonly />
+                <div class="input-group-append">
+                    <button type="button" class="btn btn-primary" (click)="buscarNumeroAutorizacion()">
+                        Obtener Nº Autorización
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <h4 class="mt-3">DATOS GENERALES <span *showInDev>(FUA 1: {{perGeneral()}})</span></h4> -->
+    <h4 class="mt-3">DATOS GENERALES </h4>
+    <div class="form-group">
+        <label for="nFuaIpress_Id" class="principal">INSTITUCION SEDE <span class="simbolo">*</span></label>
+        <select formControlName="nFuaIpress_Id" id="nFuaIpress_Id" class="browser-default custom-select">
+            <option value="" disabled selected>CODIGO - IPRESS</option>
+            <option *ngFor="let i of ipressList$ | async" [value]="i.value">{{i.viewValue}}</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="nFuaPersonaldeAtencion">PERSONAL QUE ATIENDE</label>
+            <select formControlName="nFuaPersonaldeAtencion" id="nFuaPersonaldeAtencion" class="browser-default custom-select">
+                <!-- <option value="" disabled selected>SELECCIONE</option> -->
+                <option [value]="1">IPRESS</option>
+                <option [value]="2">ITINERANTE</option>
+                <option [value]="4">OFERTA FLEXIBLE</option>
+            </select>
+        </div>
+        <div class="form-group col-md-6">
+            <label for="sFuaOfertaFlexible">CODIGO OFERTA FLEXIBLE</label>
+            <input formControlName="sFuaOfertaFlexible" type="text" id="sFuaOfertaFlexible" class="form-control"/>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-md-4">
+            <label>LUGAR ATENCION</label>
+            <div>
+                <div class="custom-control custom-radio d-flex d-md-inline-flex mr-3">
+                    <input formControlName="nFuaLugarAtencion" name="nFuaLugarAtencion" id="lugar_1" type="radio" [value]="1" class="custom-control-input" />
+                    <label class="custom-control-label" for="lugar_1">INTRAMURAL</label>
+                </div>
+                <div class="custom-control custom-radio d-flex d-md-inline-flex mr-3">
+                    <input formControlName="nFuaLugarAtencion" name="nFuaLugarAtencion" id="lugar_2" type="radio" [value]="2" class="custom-control-input" />
+                    <label class="custom-control-label" for="lugar_2">EXTRAMURAL</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-group col-md-4">
+            <label>TIPO ATENCION</label>
+            <div>
+                <div class="custom-control custom-radio d-flex d-md-inline-flex mr-3">
+                    <input formControlName="nFuaTipoAtencion" name="nFuaTipoAtencion" id="tipo_atencion_1" type="radio" [value]="1" class="custom-control-input" />
+                    <label class="custom-control-label" for="tipo_atencion_1">AMBULATORIA</label>
+                </div>
+                <div class="custom-control custom-radio d-flex d-md-inline-flex mr-3">
+                    <input formControlName="nFuaTipoAtencion" name="nFuaTipoAtencion" id="tipo_atencion_2" type="radio" [value]="2" class="custom-control-input" />
+                    <label class="custom-control-label" for="tipo_atencion_2">REFERENCIA</label>
+                </div>
+                <div class="custom-control custom-radio d-flex d-md-inline-flex mr-3">
+                    <input formControlName="nFuaTipoAtencion" name="nFuaTipoAtencion" id="tipo_atencion_3" type="radio" [value]="3" class="custom-control-input" />
+                    <label class="custom-control-label" for="tipo_atencion_3">EMERGENCIA</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-group col-md-4" *ngIf="dataForm.get('nFuaTipoAtencion').value == 2">
+            <label>REFERENCIA</label>
+            <div>
+                <div class="form-group">
+                    <select formControlName="nFuaReferenciaIpress_Id" id="nFuaReferenciaIpress_Id" class="browser-default custom-select">
+                        <option [value]="0" disabled selected>CODIGO - IPRESS</option>
+                        <option *ngFor="let i of ipressList$ | async" [value]="i.value">{{i.viewValue}}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input formControlName="sFuaNroHojaReferencia" id="sFuaNroHojaReferencia" type="text" class="form-control" placeholder="N&deg; HOJA DE REFERENCIA">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="mt-3">INSTITUCI&Oacute;N EDUCATIVA</h4>
+    <div class="form-group">
+        <div class="custom-control custom-checkbox">
+            <input [formControl]="view_IE" id="view_IE" type="checkbox" class="custom-control-input">
+            <label class="custom-control-label" for="view_IE">VISUALIZAR</label>
+        </div>
+    </div>
+    <div class="pb-3" *ngIf="verIE()">
+		<div class="form-row">
+			<div class="form-group col-md-8">
+				<label for="sFuaIE">NOMBRE INSTITUCI&Oacute;N EDUCATIVA</label>
+				<input formControlName="sFuaIE" id="sFuaIE" type="text" class="form-control">
+			</div>
+			<div class="form-group col-md-4">
+				<label for="sFuaIECodigo">CODIGO INSTITUCI&Oacute;N EDUCATIVA</label>
+				<input formControlName="sFuaIECodigo" id="sFuaIECodigo" type="text" class="form-control">
+			</div>
+		</div>
+		<div class="form-row">
+			<div class="form-group col-md-4">
+				<label for="nFuaIENivel_Id">NIVEL</label>
+				<select formControlName="nFuaIENivel_Id" id="nFuaIENivel_Id" class="browser-default custom-select">
+					<option [value]="0" disabled selected>SELECCIONAR NIVEL</option>
+					<option [value]="1">INICIAL - 3 A&Ntilde;OS</option>
+					<option [value]="2">INICIAL - 4 A&Ntilde;OS</option>
+					<option [value]="3">INICIAL - 5 A&Ntilde;OS</option>
+					<option [value]="4">PRIMARIA - 1ER GRADO</option>
+					<option [value]="5">PRIMARIA - 2DO GRADO</option>
+					<option [value]="6">PRIMARIA - 3ER GRADO</option>
+					<option [value]="7">PRIMARIA - 4TO GRADO</option>
+					<option [value]="8">PRIMARIA - 5TO GRADO</option>
+					<option [value]="9">PRIMARIA - 6TO GRADO</option>
+					<option [value]="10">SEUNDARIA - 1ER A&Ntilde;O</option>
+					<option [value]="11">SEUNDARIA - 2DO A&Ntilde;O</option>
+					<option [value]="12">SEUNDARIA - 3ER A&Ntilde;O</option>
+					<option [value]="13">SEUNDARIA - 4TO A&Ntilde;O</option>
+					<option [value]="14">SEUNDARIA - 5TO A&Ntilde;O</option>
+				</select>
+			</div>
+			<div class="form-group col-md-4 col-6">
+				<label for="sFuaIESeccion">SECCI&Oacute;N</label>
+				<input formControlName="sFuaIESeccion" id="sFuaIESeccion" type="text" class="form-control">
+			</div>
+			<div class="form-group col-md-4 col-6">
+				<label for="nFuaTurno">TURNO</label>
+				<select formControlName="nFuaTurno" id="nFuaTurno" class="browser-default custom-select">
+					<option [value]="0" disabled selected>SELECCIONAR TURNO</option>
+					<option [value]="1">MA&Ntilde;ANA</option>
+					<option [value]="2">TARDE</option>
+					<option [value]="3">NOCHE</option>
+				</select>
+			</div>
+		</div>
+    </div>
+
+    <h4 class="pt-3">DATOS DEL ASEGURADO</h4>
+    <div class="form-row">
+        <div class="col-md-6">
+            <label  class="principal">IDENTIFICACION<span class="simbolo">*</span></label>
+            <div class="row">
+                <div class="col-5">
+                    <select formControlName="nPerTDI" id="nPerTDI" class="custom-select">
+                        <option value="" disabled selected>TDI</option>
+                        <option [value]=0>1 - Sin documento</option>
+                        <option [value]=1>2 - D.N.I.</option>
+                        <option [value]=3>3 - C.E. (CARNET EXTRANJERIA)</option>
+                    </select>
+                </div>
+                <div class="col-7">
+                    <div class="input-group mb-3">
+                        <!-- <input formControlName="sPerDocumento" type="text" class="form-control" placeholder="DOCUMENTO" [minlength]="f.nPerTDI.value==2?8:9" [maxlength]="f.nPerTDI.value==2?8:12"> -->
+                        <input formControlName="sPerDocumento" type="text" class="form-control" placeholder="DOCUMENTO" [minlength]="f.nPerTDI.value==1?8:9" [maxlength]="f.nPerTDI.value==1?8:12">
+                        <div class="input-group-append">
+                            <!-- <button class="btn btn-primary" type="submit" [disabled]="!canSearchDocument() || buscar.loading" (click)="buscarPersona()"> -->
+                            <button class="btn btn-primary" type="submit"  (click)="buscarPersona()">
+                                <app-loader key="buscar" #buscar></app-loader>
+                                Buscar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group col-md-6">
+            <div class="row">
+                <div class="col-12">
+                    <label>DISA Y TIPO DE SEGURO</label>
+                    <div class="input-group mb-3">
+                        <input formControlName="sFUADisaAsegurado" id="sFUADisaAsegurado" type="text" class="form-control col-4" readonly>
+                        <input formControlName="sFuaTipoFormato" id="sFuaTipoFormato" type="text" class="form-control col-4" readonly>
+                        <input formControlName="sFuaNroContrato" id="sFuaNroContrato" type="text" class="form-control" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="sFuaOtraIAFAS">OTRAS INST. AFILIADAS</label>
+            <input formControlName="sFuaOtraIAFAS" id="sFuaOtraIAFAS" type="text" class="form-control" placeholder="INSTITUCION">
+            <div *ngIf="f.sFuaOtraIAFAS.invalid && f.sFuaOtraIAFAS.errors.alfanumericWithSpaces" class="invalid-feedback d-block">
+                {{f.sFuaOtraIAFAS.errors.alfanumericWithSpaces}}
+            </div>
+        </div>
+        <div class="form-group col-md-6">
+            <label for="sFuaCodOtraIAFAS">CODIGO SEGURO</label>
+            <input formControlName="sFuaCodOtraIAFAS" type="text" class="form-control" placeholder="CODIGO OTRO SEGURO">
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="sPerApellidoPaterno"  class="principal">APELLIDO PATERNO<span class="simbolo">*</span></label>
+            <input formControlName="sPerApellidoPaterno" type="text" class="form-control">
+        </div>
+        <div class="form-group col-md-6">
+            <label for="sPerApellidoMaterno"  class="principal">APELLIDO MATERNO<span class="simbolo">*</span></label>
+            <input formControlName="sPerApellidoMaterno" type="text" class="form-control">
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="sPerPrimerNombre" class="principal">PRIMER NOMBRE<span class="simbolo">*</span></label>
+            <input formControlName="sPerPrimerNombre" type="text" class="form-control">
+        </div>
+        <div class="form-group col-md-6">
+            <label for="sPerOtrosNombres">OTROS NOMBRES</label>
+            <input formControlName="sPerOtrosNombres" type="text" class="form-control">
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label for="sFuaHistoriaClinica">HISTORIA MEDICA</label>
+            <input formControlName="sFuaHistoriaClinica" type="text" class="form-control" placeholder="NRO HISTORIA MEDICA">
+        </div>
+        <div class="form-group col-md-3 offset-md-3">
+            <label for="sFuaEtnia">ETNIA</label>
+            <input formControlName="sFuaEtnia" type="text" class="form-control">
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-md-3">
+            <label>SEXO</label>
+            <div>
+                <div class="custom-control custom-radio">
+                    <input formControlName="nPerSexo" name="nPerSexo" id="sexo_1" type="radio" [value]="1" class="custom-control-input" />
+                    <label class="custom-control-label" for="sexo_1">MASCULINO</label>
+                </div>
+                <div class="custom-control custom-radio">
+                    <input formControlName="nPerSexo" name="nPerSexo" id="sexo_2" type="radio" [value]="2" class="custom-control-input" />
+                    <label class="custom-control-label" for="sexo_2">FEMENINO</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-group col-md-3">
+            <label>SALUD MATERNA</label>
+            <div>
+                <div class="custom-control custom-radio">
+                    <input formControlName="nFuaSaludMaterna" name="nFuaSaludMaterna" id="salud_materna_0" type="radio" [value]="0" class="custom-control-input" />
+                    <label class="custom-control-label" for="salud_materna_0">N/A</label>
+                </div>
+                <div class="custom-control custom-radio">
+                    <input formControlName="nFuaSaludMaterna" name="nFuaSaludMaterna" id="salud_materna_1" type="radio" [value]="1" class="custom-control-input" />
+                    <label class="custom-control-label" for="salud_materna_1">GESTANTE</label>
+                </div>
+                <div class="custom-control custom-radio">
+                    <input formControlName="nFuaSaludMaterna" name="nFuaSaludMaterna" id="salud_materna_2" type="radio" [value]="2" class="custom-control-input" />
+                    <label class="custom-control-label" for="salud_materna_2">PUERPERA</label>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label for="dPerFechaNacimiento"  class="principal">FECHA NACIMIENTO <span class="simbolo"> * </span></label>
+                <div class="input-group">
+                    <!-- <input type="date" formControlName="dPerFechaNacimiento"  class="form-control" placeholder="DD-MM-YYYY"id="dPerFechaNacimiento"> -->
+                    <input type="date" formControlName="dPerFechaNacimiento"  (change)="obtenerEdad_Change($event)" class="form-control" placeholder="DD-MM-YYYY"id="dPerFechaNacimiento">
+                </div>
+                <div *ngIf="f.dPerFechaNacimiento.invalid && f.dPerFechaNacimiento.errors.fechaInvalida" class="invalid-feedback d-block">
+                    La fecha debe ser válida y no exceder los 110 años desde la fecha actual.
+                  </div>
+                <div *ngIf="f.dPerFechaNacimiento.invalid && f.dPerFechaNacimiento.errors.dateFormat" class="invalid-feedback d-block">
+                    {{f.dPerFechaNacimiento.errors.dateFormat}}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="dFuaFechaProbableParto">FECHA POSIBLE PARTO</label>
+                <div class="input-group">
+                    <input type="date" formControlName="dFuaFechaProbableParto"  class="form-control" placeholder="DD-MM-YYYY" id="dFuaFechaProbableParto" [disabled]="!isFemenino() || f.dFuaFechaProbableParto.disabled">
+                </div>
+                <div *ngIf="f.dFuaFechaProbableParto.invalid && f.dFuaFechaProbableParto.errors.dateFormat" class="invalid-feedback d-block">
+                    {{f.dFuaFechaProbableParto.errors.dateFormat}}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="dFuaFechaParto">FECHA PARTO</label>
+                <div class="input-group">
+                    <input type="date" formControlName="dFuaFechaParto"  class="form-control" placeholder="DD-MM-YYYY" id="dFuaFechaParto" [disabled]="!isFemenino() || f.dFuaFechaProbableParto.disabled">
+                </div>
+                <div *ngIf="f.dFuaFechaParto.invalid && f.dFuaFechaParto.errors.dateFormat" class="invalid-feedback d-block">
+                    {{f.dFuaFechaParto.errors.dateFormat}}
+                </div>
+            </div>
+        </div>
+        <div class="form-group col-md-3">
+            <div class="form-group">
+                <label for="sFuaDNIRN1">DNI / CNV / AFILIACIÓN DEL RN 1</label>
+                <input formControlName="sFuaDNIRN1" type="text" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="sFuaDNIRN2">DNI / CNV / AFILIACIÓN DEL RN 2</label>
+                <input formControlName="sFuaDNIRN2" type="text" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="sFuaDNIRN3">DNI / CNV / AFILIACIÓN DEL RN 3</label>
+                <input formControlName="sFuaDNIRN3" type="text" class="form-control">
+            </div>
+        </div>
+    </div>
+
+    <h4 class="mt-3">DATOS DE LA ATENCI&Oacute;N</h4>
+    <div class="row">
+        <div class="col-md-7">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="dFUAFechaAtencion" class="principal">FECHA ATENCI&Oacute;N <span class="simbolo"> * </span></label>
+                        <div class="input-group">
+                            <input type="date" formControlName="dFUAFechaAtencion"  class="form-control" placeholder="DD-MM-YYYY" id="dFUAFechaAtencion" [disabled]="f.dFUAFechaAtencion.disabled">
+                        </div>
+                        <div *ngIf="f.dFUAFechaAtencion.invalid && f.dFUAFechaAtencion.errors.dateFormat" class="invalid-feedback d-block">
+                            {{f.dFUAFechaAtencion.errors.dateFormat}}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-none">
+                    <div class="form-group">
+                        <label for="dFuaHoraAtencion">HORA <span style="color: red; font-weight: bold;"> * </span> </label>
+                        <input formControlName="dFuaHoraAtencion" id="dFuaHoraAtencion" type="text" class="form-control" placeholder="HH:MM">
+                    </div>
+                </div>
+                <div class="col-md-6"><!--class="col-md-4"-->
+                    <div class="form-group">
+                        <label for="sFUAUPS">UPS</label>
+                        <input formControlName="sFUAUPS" id="sFUAUPS" type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6">
+                    <label for="nFUAPrestacion_Id"  class="secundario">CODIGO PRESTACION <span class="simbolo"> * </span></label>
+                    <select formControlName="nFUAPrestacion_Id" id="nFUAPrestacion_Id" class="browser-default custom-select">
+                        <option [value]="null" disabled selected>CODIGO PRESTACIONAL</option>
+                        <option *ngFor="let i of codPrestacionList$ | async" [value]="i.value">{{i.viewValue}}</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="sFuaCodPrestacionalAdicionales">COD. PREST. ADICIONALES</label>
+                    <input formControlName="sFuaCodPrestacionalAdicionales"
+						   id="sFuaCodPrestacionalAdicionales"
+						   type="text"
+						   class="form-control"
+						   (blur)="onBlurFormatAdicionales()" />
+                </div>
+            </div>
+            <h5>REPORTE VINCULADO</h5>
+			<div class="form-group">
+				<div class="custom-control custom-checkbox">
+					<input [formControl]="view_RV" id="view_RV" type="checkbox" class="custom-control-input">
+					<label class="custom-control-label" for="view_RV">VISUALIZAR</label>
+				</div>
+			</div>
+            <div class="form-group row" *ngIf="verRV()">
+                <div class="col-md-6">
+                    <label for="sFuaRepVinculadoCodigo">CODIGO AUTORIZACION</label>
+                    <input formControlName="sFuaRepVinculadoCodigo" id="sFuaRepVinculadoCodigo" type="text" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label for="sFuaRepVinculadoFUAVincular">FUA A VINCULAR</label>
+                    <input formControlName="sFuaRepVinculadoFUAVincular" id="sFuaRepVinculadoFUAVincular" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 offset-md-1">
+            <h5>HOSPITALIZACION</h5>
+
+            <div class="form-group">
+                <label for="dFuaHosFechaIngreso">INGRESO</label>
+                <div class="input-group">
+                    <input type="date" formControlName="dFuaHosFechaIngreso"  class="form-control" placeholder="DD-MM-YYYY" id="dFuaHosFechaIngreso" [disabled]="f.dFuaHosFechaIngreso.disabled">
+                </div>
+                <div *ngIf="f.dFuaHosFechaIngreso.invalid && f.dFuaHosFechaIngreso.errors.dateFormat" class="invalid-feedback d-block">
+                    {{f.dFuaHosFechaIngreso.errors.dateFormat}}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="dFuaHosFechaAlta">ALTA</label>
+                <div class="input-group">
+                    <input type="date" formControlName="dFuaHosFechaAlta"  class="form-control" placeholder="DD-MM-YYYY" id="dFuaHosFechaAlta" [disabled]="f.dFuaHosFechaAlta.disabled">
+                </div>
+                <div *ngIf="f.dFuaHosFechaAlta.invalid && f.dFuaHosFechaAlta.errors.dateFormat" class="invalid-feedback d-block">
+                    {{f.dFuaHosFechaAlta.errors.dateFormat}}
+                </div>
+            </div>
+
+            <div class="form-group" *ngIf="verRV()">
+                <label for="dFuaHosFechaCorteAdm">CORTE ADMINISTRATIVO</label>
+                <div class="input-group">
+                    <input type="date" formControlName="dFuaHosFechaCorteAdm"  class="form-control" placeholder="DD-MM-YYYY" id="dFuaHosFechaCorteAdm" [disabled]="f.dFuaHosFechaCorteAdm.disabled">
+                </div>
+                <div *ngIf="f.dFuaHosFechaCorteAdm.invalid && f.dFuaHosFechaCorteAdm.errors.dateFormat" class="invalid-feedback d-block">
+                    {{f.dFuaHosFechaCorteAdm.errors.dateFormat}}
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+    <h4 class="mt-3">CONCEPTO PRESTACIONAL</h4>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="custom-control custom-radio">
+                <input formControlName="nFUAConceptoPrestacional" name="nFUAConceptoPrestacional" id="tipo_concepto_1" type="radio" [value]="1" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_concepto_1">ATENCION DIRECTA</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="custom-control custom-radio">
+                <input formControlName="nFUAConceptoPrestacional" name="nFUAConceptoPrestacional" id="tipo_concepto_2" type="radio" [value]="2" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_concepto_2">COBERTURA EXTRAORDINARIA</label>
+            </div>
+            <div class="custom-control custom-radio">
+                <input formControlName="nFUAConceptoPrestacional" name="nFUAConceptoPrestacional" id="tipo_concepto_3" type="radio" [value]="3" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_concepto_3">CARTA DE GARANTIA</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="custom-control custom-radio">
+                <input formControlName="nFUAConceptoPrestacional" name="nFUAConceptoPrestacional" id="tipo_concepto_4" type="radio" [value]="4" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_concepto_4">TRASLADO</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <h5 class="mb-0">SEPELIO</h5>
+            <div class="custom-control custom-radio">
+                <input formControlName="nFUAConceptoPrestacional" name="nFUAConceptoPrestacional" id="tipo_concepto_5" type="radio" [value]="5" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_concepto_5">NATIMUERTO</label>
+            </div>
+            <div class="custom-control custom-radio">
+                <input formControlName="nFUAConceptoPrestacional" name="nFUAConceptoPrestacional" id="tipo_concepto_6" type="radio" [value]="6" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_concepto_6">OBITO</label>
+            </div>
+            <div class="custom-control custom-radio">
+                <input formControlName="nFUAConceptoPrestacional" name="nFUAConceptoPrestacional" id="tipo_concepto_7" type="radio" [value]="7" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_concepto_7">OTROS</label>
+            </div>
+        </div>
+    </div>
+    <div class="form-row" *ngIf="getV('nFUAConceptoPrestacional') == 2">
+        <div class="form-group col-md-6">
+            <label form="sFUACENoAutorizacion">NRO AUTORIZACION (CE)</label>
+            <input formControlName="sFUACENoAutorizacion" id="sFUACENoAutorizacion" type="text" class="form-control">
+        </div>
+        <div class="form-group col-md-6">
+            <label form="nFUACEMonto">MONTO AUTORIZACION (CE)</label>
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">S/ </span>
+                </div>
+                <input formControlName="nFUACEMonto" id="nFUACEMonto" type="text" class="form-control">
+            </div>
+        </div>
+    </div>
+    <div class="form-row" *ngIf="isTCCartaCarantia()">
+        <div class="form-group col-md-6">
+            <label form="sFUACGNoAutorizacion">NRO AUTORIZACION (CG)</label>
+            <input formControlName="sFUACGNoAutorizacion" id="sFUACGNoAutorizacion" type="text" class="form-control">
+        </div>
+        <div class="form-group col-md-6">
+            <label form="nFUACGMonto">MONTO AUTORIZACION (CG)</label>
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">S/ </span>
+                </div>
+                <input formControlName="nFUACGMonto" id="nFUACGMonto" type="text" class="form-control">
+            </div>
+        </div>
+    </div>
+
+    <h4 class="mt-3">DEL DESTINO DEL ASEGURADO</h4>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="custom-control custom-radio">
+                <input formControlName="nFuaDelDestino" name="nFuaDelDestino" id="tipo_destino_1" type="radio" [value]="1" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_destino_1">ALTA</label>
+            </div>
+            <div class="custom-control custom-radio">
+                <input formControlName="nFuaDelDestino" name="nFuaDelDestino" id="tipo_destino_2" type="radio" [value]="2" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_destino_2">CITA</label>
+            </div>
+            <div class="custom-control custom-radio">
+                <input formControlName="nFuaDelDestino" name="nFuaDelDestino" id="tipo_destino_3" type="radio" [value]="3" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_destino_3">HOSPITALIZACION</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="custom-control custom-radio">
+                <input formControlName="nFuaDelDestino" name="nFuaDelDestino" id="tipo_destino_8" type="radio" [value]="8" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_destino_8">FALLECIDO</label>
+            </div>
+            <div class="custom-control custom-radio">
+                <input formControlName="nFuaDelDestino" name="nFuaDelDestino" id="tipo_destino_9" type="radio" [value]="9" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_destino_9">CORTE ADMINISTRATIVO</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="custom-control custom-radio">
+                <input formControlName="nFuaDelDestino" name="nFuaDelDestino" id="tipo_destino_7" type="radio" [value]="7" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_destino_7">CONTRAREFERIDO</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <h5 class="mb-0">REFERIDO</h5>
+            <div class="custom-control custom-radio">
+                <input formControlName="nFuaDelDestino" name="nFuaDelDestino" id="tipo_destino_4" type="radio" [value]="4" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_destino_4">EMERGENCIA</label>
+            </div>
+            <div class="custom-control custom-radio">
+                <input formControlName="nFuaDelDestino" name="nFuaDelDestino" id="tipo_destino_5" type="radio" [value]="5" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_destino_5">CONSULTA EXTERNA</label>
+            </div>
+            <div class="custom-control custom-radio">
+                <input formControlName="nFuaDelDestino" name="nFuaDelDestino" id="tipo_destino_6" type="radio" [value]="6" class="custom-control-input" />
+                <label class="custom-control-label" for="tipo_destino_6">APOYO AL DIAGNOSTICO</label>
+            </div>
+        </div>
+    </div>
+
+	<div class="form-group col-md-3" *ngIf="dataForm.get('nFuaDelDestino').value == 8">
+		<label for="dPerFechaFallecimiento">FECHA FALLECIMIENTO</label>
+		<div class="input-group">
+			<input type="date" formControlName="dPerFechaFallecimiento"  class="form-control" placeholder="DD-MM-YYYY" id="dPerFechaFallecimiento" [disabled]="f.dPerFechaFallecimiento.disabled">
+		</div>
+		<div *ngIf="f.dPerFechaFallecimiento.invalid && f.dPerFechaFallecimiento.errors.dateFormat" class="invalid-feedback d-block">
+			{{f.dPerFechaFallecimiento.errors.dateFormat}}
+		</div>
+	</div>
+
+	<div class="row" *ngIf="[4,5,6,7].includes(dataForm.get('nFuaDelDestino').value)">
+        <div class="form-group col-md-8">
+            <label for="nFuaContrarefiereIpress_Id">INSTITUCION SEDE</label>
+            <select formControlName="nFuaContrarefiereIpress_Id" id="nFuaContrarefiereIpress_Id" class="browser-default custom-select">
+                <option [value]="0" disabled selected>CODIGO - IPRESS</option>
+                <option *ngFor="let i of ipressList$ | async" [value]="i.value">{{i.viewValue}}</option>
+            </select>
+        </div>
+        <div class="form-group col-md-4">
+            <label for="sFuaCotrarefiereHoja">NRO HOJA REFERENCIA</label>
+            <input formControlName="sFuaCotrarefiereHoja" id="sFuaCotrarefiereHoja" type="text" class="form-control" placeholder="NRO REFERENCIA">
+        </div>
+    </div>
+</form>

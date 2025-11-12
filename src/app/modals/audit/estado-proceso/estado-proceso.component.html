@@ -1,0 +1,112 @@
+<!-- Plantilla del modal para NgbModal -->
+<div class="modal-content">
+  <div class="modal-header">
+    <h5 class="modal-title">Estado del Paquete</h5>
+    <button type="button" class="close" aria-label="Close" (click)="close()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <div *ngIf="loading" class="text-center my-3">
+      <div class="spinner-border" role="status"><span class="sr-only">Cargando...</span></div>
+    </div>
+
+    <div *ngIf="!loading && sMensaje" class="alert alert-info">
+      {{ sMensaje }}
+    </div>
+
+    <div *ngIf="!loading && data">
+      <div class="mb-3">
+        <strong>Estado:</strong>
+        <span [ngClass]="{'text-success': (data.estado ?? data.Status ?? 'OK') === 'OK', 'text-danger': (data.estado ?? data.Status) !== 'OK'}">
+          {{ data.estado ?? data.Status ?? 'OK' }}
+        </span>
+      </div>
+
+      <div *ngIf="data.proceso || (data.data && data.data.proceso)">
+        <div class="card mb-3">
+          <div class="card-body p-2">
+            <h6 class="mb-2">Proceso</h6>
+            <div class="row">
+              <div class="col-md-4"><strong>Código:</strong> {{ (data.proceso ?? data.data?.proceso)?.codigo }}</div>
+              <div class="col-md-8"><strong>Descripción:</strong> {{ (data.proceso ?? data.data?.proceso)?.descripcion }}</div>
+            </div>
+            <div class="row mt-2">
+              <div class="col"><strong>Estado del proceso:</strong> {{ (data.proceso ?? data.data?.proceso)?.estado }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="(data.carga || data.data?.carga)">
+        <div class="card mb-3">
+          <div class="card-body p-2">
+            <h6 class="mb-2">Carga</h6>
+            <div class="row text-center">
+              <div class="col-6 col-md-3">
+                <div class="small text-muted">Recepcionada</div>
+                <div class="font-weight-bold">{{ (data.carga ?? data.data?.carga)?.recepcionada ?? 0 }}</div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="small text-muted">Consolidada</div>
+                <div class="font-weight-bold">{{ (data.carga ?? data.data?.carga)?.consolidada ?? 0 }}</div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="small text-muted">Producción</div>
+                <div class="font-weight-bold">{{ (data.carga ?? data.data?.carga)?.produccion ?? 0 }}</div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="small text-muted">Observada</div>
+                <div class="font-weight-bold">{{ (data.carga ?? data.data?.carga)?.observada ?? 0 }}</div>
+              </div>
+            </div>
+
+            <div class="row text-center mt-2">
+              <div class="col-6 col-md-4">
+                <div class="small text-muted">Duplicadas</div>
+                <div class="font-weight-bold">{{ (data.carga ?? data.data?.carga)?.observadaDup ?? 0 }}</div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="small text-muted">Errores RC</div>
+                <div class="font-weight-bold">{{ (data.carga ?? data.data?.carga)?.observadaRc ?? 0 }}</div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="small text-muted">Errores Cat</div>
+                <div class="font-weight-bold">{{ (data.carga ?? data.data?.carga)?.observadaCat ?? 0 }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="(data.observaciones || data.data?.observaciones)">
+        <div class="card">
+          <div class="card-body p-2">
+            <h6 class="mb-2">Observaciones ({{ (data.observaciones ?? data.data?.observaciones)?.length || 0 }})</h6>
+
+            <div *ngFor="let obs of (data.observaciones ?? data.data?.observaciones); let i = index" class="mb-3">
+              <div class="border rounded p-2">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <div><strong>FUA:</strong> {{ obs.fua }}</div>
+                  <div class="text-muted small">#{{ i + 1 }}</div>
+                </div>
+
+                <ul class="mb-0 pl-3">
+                  <li *ngFor="let err of obs.errores">
+                    {{ err }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="close()">Cerrar</button>
+  </div>
+</div>

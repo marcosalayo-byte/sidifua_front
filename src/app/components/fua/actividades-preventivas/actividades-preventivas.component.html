@@ -1,0 +1,262 @@
+<form [formGroup]="dataForm">
+  <hr>
+  <h4 class="mt-3">ACTIVIDADES PREVENTIVAS</h4>
+  <div class="form-row">
+    <div class="col-12 col-md-4">
+      <label for="nFuaPeso">PESO</label>
+      <div class="input-group mb-3">
+        <input formControlName="nFuaPeso" id="nFuaPeso" type="tel" class="form-control">
+        <div class="input-group-append">
+          <span class="input-group-text">Kg</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <label for="nFuaTalla">TALLA</label>
+      <div class="input-group mb-3">
+        <input formControlName="nFuaTalla" id="nFuaTalla" type="tel" class="form-control">
+        <div class="input-group-append">
+          <span class="input-group-text">cm</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <label for="sFuaPA" class="d-none d-md-inline-block">PRESION ARTERIAL</label>
+      <label for="sFuaPA" class="d-inline-block d-md-none">P.A.</label>
+
+      <div class="input-group mb-3">
+        <input formControlName="sFuaPASistolica" id="sFuaPASistolica" type="tel" class="form-control"
+          placeholder="Sistólica">
+        <div class="input-group-prepend input-group-append">
+          <span class="input-group-text">/</span>
+        </div>
+        <input formControlName="sFuaPADiastolica" id="sFuaPADiastolica" type="tel" class="form-control"
+          placeholder="Diastólica">
+        <div class="input-group-append">
+          <span class="input-group-text">mmHg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="col-md-3">
+      <h5>GESTANTE</h5>
+      <div class="form-group">
+        <label for="sFuaCPN" [class.sombreado]="habilitarSombraColor">CPN(N&deg;)</label>
+        <input formControlName="sFuaCPN" id="sFuaCPN" type="text" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="sFuaEdadGestante">EDAD GESTANTE</label>
+        <input formControlName="sFuaEdadGestante" id="sFuaEdadGestante" type="text" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="sFuaAlturaUterina">ALTURA UTERINA</label>
+        <input formControlName="sFuaAlturaUterina" id="sFuaAlturaUterina" type="text" class="form-control">
+      </div>
+      <div class="form-group">
+        <div class="form-inline">
+          <label for="nFuaPartoVertical">PARTO VERTICAL</label>
+          <select formControlName="nFuaPartoVertical" id="nFuaPartoVertical" class="browser-default custom-select">
+            <!-- <option value="" disabled selected>BAJO PESO AL NACER</option> -->
+            <option value="0">NA</option>
+            <option value="1">SI</option>
+            <option value="2">NO</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="sFuaControlPuerp">CONTROL PUERP (N&deg;)</label>
+        <input formControlName="sFuaControlPuerp" id="sFuaControlPuerp" type="text" class="form-control">
+      </div>
+      <h5>DEL RECIEN NACIDO</h5>
+      <div class="form-group">
+        <label for="sFuaEdadGestRN" [class.sombreado]="habilitarSombraColor">EDAD GEST. RN (SEM)</label>
+        <input formControlName="sFuaEdadGestRN" id="sFuaEdadGestRN" type="text" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="sFuaAPGAR1">APGAR 1&deg;</label>
+        <input formControlName="sFuaAPGAR1" id="sFuaAPGAR1" type="text" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="sFuaAPGAR5">APGAR 5&deg;</label>
+        <input formControlName="sFuaAPGAR5" id="sFuaAPGAR5" type="text" class="form-control">
+      </div>
+      <div class="form-group">
+        <div class="form-inline">
+          <label for="nFuaCorteTardioCordon">CORTE T. CORDON(2-3)</label>
+          <select formControlName="nFuaCorteTardioCordon" id="nFuaCorteTardioCordon"
+            class="browser-default custom-select">
+            <option value="0">NA</option>
+            <option value="1">SI</option>
+            <option value="2">NO</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 offset-md-1">
+      <h5>GESTANTE / RN / NI&Ntilde;O / ADOLESCENTE / JOVEN Y ADULTO / ADULTO MAYOR</h5>
+      <div class="form-group">
+        <label for="nFuaPAB">PAB</label>
+        <div class="input-group mb-3">
+          <input formControlName="nFuaPAB" id="nFuaPAB" type="text" class="form-control">
+          <div class="input-group-append">
+            <span class="input-group-text">cm</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="nFuaIMC">IMC</label>
+        <div class="input-group mb-3">
+          <input formControlName="nFuaIMC" id="nFuaIMC" type="text" class="form-control">
+          <div class="input-group-append">
+            <span class="input-group-text">Kg/M2</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="sFuaCRED">CRED. N&deg;</label>
+        <input formControlName="sFuaCRED" id="sFuaCRED" type="text" class="form-control">
+      </div>
+      <div class="form-group">
+        <div class="form-inline">
+          <label for="nFuaRNPrematuro">R.N. PREMATURO</label>
+          <select formControlName="nFuaRNPrematuro" id="nFuaRNPrematuro" class="browser-default custom-select">
+            <!-- <option value="" disabled selected>EVALUACION INTEGRAL</option> -->
+            <option value="0">NA</option>
+            <option value="1">SI</option>
+            <option value="2">NO</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="form-group">
+        <div class="form-inline">
+          <label for="nFuaBajoPesoalNacer">BAJO PESO AL NACER</label>
+          <select formControlName="nFuaBajoPesoalNacer" id="nFuaBajoPesoalNacer" class="browser-default custom-select">
+            <!-- <option value="" disabled selected>BAJO PESO AL NACER</option> -->
+            <option value="0">NA</option>
+            <option value="1">SI</option>
+            <option value="2">NO</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="form-group">
+        <div class="form-inline">
+          <label for="nFuaEnfCongenitaalNacer">ENFER. CONGENITA / SEC. AL NACER</label>
+          <select formControlName="nFuaEnfCongenitaalNacer" id="nFuaEnfCongenitaalNacer"
+            class="browser-default custom-select">
+            <option value="0">NA</option>
+            <option value="1">SI</option>
+            <option value="2">NO</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="form-group">
+        <label for="nFuaNoFamiliaresenCasa">N&deg; FAMILIARES DE GEST / PUERP. CASA MAT.</label>
+        <input formControlName="nFuaNoFamiliaresenCasa" id="nFuaNoFamiliaresenCasa" type="number" class="form-control"
+          min="0" max="20">
+      </div>
+      <div class="form-group">
+        <div class="form-inline">
+          <label for="nFuaTAP_EEDP_TEPSI">TAP/ EEDP o TEPSI</label>
+          <select formControlName="nFuaTAP_EEDP_TEPSI" id="nFuaTAP_EEDP_TEPSI" class="browser-default custom-select">
+            <option value="0">NA</option>
+            <option value="1">SI</option>
+            <option value="2">NO</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="custom-control custom-checkbox">
+          <input formControlName="nFuaConsejeriaNutricional" id="nFuaConsejeriaNutricional" type="checkbox"
+            class="custom-control-input">
+          <label class="custom-control-label" for="nFuaConsejeriaNutricional">CONSEJERIA NUTRICIONAL</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="custom-control custom-checkbox">
+          <input formControlName="nFuaConsejeriaIntegral" id="nFuaConsejeriaIntegral" type="checkbox"
+            class="custom-control-input">
+          <label class="custom-control-label" for="nFuaConsejeriaIntegral">CONSEJERIA INTEGRAL</label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 offset-md-1">
+      <h5>JOVEN Y ADULTO</h5>
+      <div class="form-group">
+        <label for="nFuaEvaluacionIntegral">EVALUACION INTEGRAL</label>
+        <select formControlName="nFuaEvaluacionIntegral" id="nFuaEvaluacionIntegral"
+          class="browser-default custom-select">
+          <option value="" disabled selected>EVALUACION INTEGRAL</option>
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </div>
+      <h5>ADULTO MAYOR</h5>
+      <div class="form-group">
+        <label for="nFuaVacam">VACAM</label>
+        <select formControlName="nFuaVacam" id="nFuaVacam" class="browser-default custom-select">
+          <option value="" disabled selected>VACAM</option>
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="nFuaTamizajeSaludMental">TAMIZAJE DE SALUD MENTAL</label>
+        <div>
+          <div class="custom-control custom-radio mb-2">
+            <input formControlName="nFuaTamizajeSaludMental" name="nFuaTamizajeSaludMental" id="tamizaje_0" type="radio"
+              [value]="0" class="custom-control-input" />
+            <label class="custom-control-label" for="tamizaje_0">NA</label>
+          </div>
+          <div class="custom-control custom-radio mb-2">
+            <input formControlName="nFuaTamizajeSaludMental" name="nFuaTamizajeSaludMental" id="tamizaje_1" type="radio"
+              [value]="1" class="custom-control-input" />
+            <label class="custom-control-label" for="tamizaje_1">PATOLÓGICO</label>
+          </div>
+          <div class="custom-control custom-radio d-flex d-md-inline-flex mr-3">
+            <input formControlName="nFuaTamizajeSaludMental" name="nFuaTamizajeSaludMental" id="tamizaje_2" type="radio"
+              [value]="2" class="custom-control-input" />
+            <label class="custom-control-label" for="tamizaje_2">NORMAL</label>
+          </div>
+        </div>
+      </div>
+      <h5>TAMIZAJE DE PATOLOGIAS CRÓNICAS</h5>
+      <div class="form-group">
+        <label for="nFuaHemoglobinaGlicosilada">Hemoglobina Glicosilada</label>
+        <div class="input-group mb-3">
+          <input formControlName="nFuaHemoglobinaGlicosilada" id="nFuaHemoglobinaGlicosilada" type="text" class="form-control">
+          <div class="input-group-append">
+            <span class="input-group-text">Mg/dL</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="nFuaDosajeAlbuminaOrina">Dosaje de Albumina en Orina</label>
+        <div class="input-group mb-3">
+          <input formControlName="nFuaDosajeAlbuminaOrina" id="nFuaDosajeAlbuminaOrina" type="text" class="form-control">
+          <div class="input-group-append">
+            <span class="input-group-text">ug/mL</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="nFuaDepuracionCreatinina">Depuración de Creatinina</label>
+        <div class="input-group mb-3">
+          <input formControlName="nFuaDepuracionCreatinina" id="nFuaDepuracionCreatinina" type="text" class="form-control">
+          <div class="input-group-append">
+            <span class="input-group-text">mL/min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

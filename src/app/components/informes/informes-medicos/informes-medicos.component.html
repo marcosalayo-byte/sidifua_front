@@ -1,0 +1,634 @@
+<div class="container">
+  <div class="row pt-2">
+    <div class="col-12 my-3 pt-1 shadow">
+      <div class="col-12 text-right mb-2">
+        <button class="btn btn-danger" routerLink="/informes">
+          <i class="fa-solid fa-arrow-left"></i> Regresar
+        </button>
+      </div>
+      <hr />
+      <div
+        class="card border-secondary text-white mb-3"
+        style="max-width: 100rem"
+      >
+        <div id="go-top" class="card-header bg-dark text-center">
+          <strong
+            >Agregar Informe Técnico para la aprobación de Medicamento de Alto
+            Costo</strong
+          >
+        </div>
+      </div>
+      <div>
+        <form [formGroup]="dataForm">
+          <div class="form-group">
+            <label for="nInformeIpress_Id" class="principal">EESS: </label>
+            <select
+              name="nInformeIpress_Id"
+              id="nInformeIpress_Id"
+              class="browser-default custom-select"
+              formControlName="nInformeIpress_Id"
+            >
+              <option value="" disabled selected>CODIGO - IPRESS</option>
+              <option *ngFor="let i of ipressList$ | async" [value]="i.value">
+                {{ i.viewValue }}
+              </option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="col-md-4">
+              <label for="nServicioUnidad">SERVICIO / UNIDAD: </label>
+              <input
+                type="text"
+                class="form-control"
+                id="nServicioUnidad"
+                name="nServicioUnidad"
+                placeholder="Servicio / Unidad"
+                formControlName="nServicioUnidad"
+              />
+            </div>
+            <div class="col-md-4">
+              <label for="dFechaSolicitud">FECHA DE SOLICITUD: </label>
+              <input
+                type="date"
+                class="form-control"
+                id="dFechaSolicitud"
+                name="dFechaSolicitud"
+                placeholder="Fecha de Solicitud"
+                formControlName="dFechaSolicitud"
+              />
+            </div>
+            <div class="col-md-4">
+              <label for="nNroExpediente">NRO DE EXPEDIENTE:</label>
+              <input
+                type="text"
+                class="form-control"
+                id="nNroExpediente"
+                name="nNroExpediente"
+                placeholder="Nro de Expediente"
+                formControlName="nNroExpediente"
+              />
+            </div>
+          </div>
+          <h5 class="mt-3">DATOS DEL PACIENTE</h5>
+          <div class="form-row">
+            <div class="col-md-6">
+              <label class="principal"
+                >IDENTIFICACION<span class="simbolo">*</span></label
+              >
+              <div class="row">
+                <div class="col-5">
+                  <select
+                    formControlName="nPerTDI"
+                    id="nPerTDI"
+                    class="custom-select"
+                  >
+                    <option value="" disabled>Tipo de Documento</option>
+                    <option [value]="0">1 - Sin documento</option>
+                    <option [value]="1">2 - D.N.I.</option>
+                    <option [value]="3">3 - C.E. (CARNET EXTRANJERIA)</option>
+                  </select>
+                </div>
+                <div class="col-7">
+                  <div class="input-group mb-3">
+                    <input
+                      formControlName="sPerDocumento"
+                      type="text"
+                      class="form-control"
+                      placeholder="DOCUMENTO"
+                      [minlength]="f.nPerTDI.value == 1 ? 8 : 9"
+                      [maxlength]="f.nPerTDI.value == 1 ? 8 : 12"
+                    />
+                    <div class="input-group-append">
+                      <button
+                        class="btn btn-primary"
+                        type="submit"
+                        (click)="buscarPaciente()"
+                      >
+                        <i class="fa-solid fa-search"></i> Buscar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="sPerApellidoPaterno" class="principal"
+                >APELLIDO PATERNO<span class="simbolo">*</span></label
+              >
+              <input
+                formControlName="sPerApellidoPaterno"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="form-group col-md-6">
+              <label for="sPerApellidoMaterno" class="principal"
+                >APELLIDO MATERNO<span class="simbolo">*</span></label
+              >
+              <input
+                formControlName="sPerApellidoMaterno"
+                type="text"
+                class="form-control"
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="sPerPrimerNombre" class="principal"
+                >PRIMER NOMBRE<span class="simbolo">*</span></label
+              >
+              <input
+                formControlName="sPerPrimerNombre"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="form-group col-md-6">
+              <label for="sPerOtrosNombres">OTROS NOMBRES</label>
+              <input
+                formControlName="sPerOtrosNombres"
+                type="text"
+                class="form-control"
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="dPerFechaNacimiento" class="principal"
+                >FECHA DE NACIMIENTO<span class="simbolo">*</span></label
+              >
+              <input
+                formControlName="dPerFechaNacimiento"
+                id="dPerFechaNacimiento"
+                type="date"
+                class="form-control"
+              />
+            </div>
+            <div class="form-group col-md-6">
+              <label>SEXO</label>
+              <div style="display: flex">
+                <div class="custom-control custom-radio">
+                  <input
+                    formControlName="nPerSexo"
+                    name="nPerSexo"
+                    id="sexo_1"
+                    type="radio"
+                    [value]="1"
+                    class="custom-control-input"
+                  />
+                  <label class="custom-control-label" for="sexo_1"
+                    >MASCULINO</label
+                  >
+                </div>
+                <div class="custom-control custom-radio ml-3">
+                  <input
+                    formControlName="nPerSexo"
+                    name="nPerSexo"
+                    id="sexo_2"
+                    type="radio"
+                    [value]="2"
+                    class="custom-control-input"
+                  />
+                  <label class="custom-control-label" for="sexo_2"
+                    >FEMENINO</label
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="sPerCelular" class="principal">CELULAR</label>
+              <input
+                formControlName="sPerCelular"
+                id="sPerCelular"
+                type="text"
+                class="form-control"
+              />
+            </div>
+            <div class="form-group col-md-6">
+              <label for="sPerCorreo">CORREO</label>
+              <input
+                formControlName="sPerCorreo"
+                id="sPerCorreo"
+                type="text"
+                class="form-control"
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-3">
+              <label for="sPerHistoriaClinica">HISTORIA CLINICA</label>
+              <input
+                formControlName="sPerHistoriaClinica"
+                type="text"
+                class="form-control"
+                placeholder="NRO HISTORIA CLINICA"
+              />
+            </div>
+          </div>
+          <h5>DIAGNOSTICO PRINCIPAL Y ASOCIADOS</h5>
+          <div class="form-row">
+            <div class="form-group col-md-9">
+              <label for="sPerPrimerNombre" class="principal"
+                >DIAGNOSTICO PRINCIPAL (CIE10)</label
+              >
+              <div class="input-group">
+                <input
+                  type="text"
+                  formControlName="sDiaCIE10"
+                  id="sDiaCIE10"
+                  class="form-control input-cie"
+                  placeholder="CIE-10"
+                  maxlength="7"
+                  readonly
+                /><input
+                  type="text"
+                  formControlName="sDiaDescripcion"
+                  id="sDiaDescripcion"
+                  class="form-control input-descripcion"
+                  placeholder="DIAGNOSTICO CIE-10"
+                  maxlength="20"
+                  readonly
+                />
+                <div class="input-group-append">
+                  <button
+                    class="btn btn-primary"
+                    type="button"
+                    (click)="buscarDiagnosticoPrincipal()"
+                  >
+                    <i class="fa-solid fa-search"></i> Buscar
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="form-group col-md-3">
+              <label for="dFechaDiagnostico">FECHA DE DIAGNOSTICO</label>
+              <input
+                formControlName="dFechaDiagnostico"
+                id="dFechaDiagnostico"
+                type="date"
+                class="form-control"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="">DIAGNOSTICOS ASOCIADOS (COMORBILIDADES)</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="sComorbilidad1"
+              placeholder="Ingrese su primer diagnostico asociado"
+            />
+            <input
+              type="text"
+              class="form-control mt-2"
+              formControlName="sComorbilidad2"
+              placeholder="Ingrese su segundo diagnostico asociado"
+            />
+            <input
+              type="text"
+              class="form-control mt-2"
+              formControlName="sComorbilidad3"
+              placeholder="Ingrese su tercer diagnostico asociado"
+            />
+          </div>
+          <div class="form-group">
+            <label for="sResumenClinico">RESUMEN CLINICO Y EVOLUCION</label>
+            <textarea
+              formControlName="sResumenClinico"
+              id="sResumenClinico"
+              class="form-control"
+              rows="4"
+              placeholder="Breve relato cronológico (máx. 10 líneas) que incluya: inicio de síntomas, evolución, tratamientos previos relevantes, hospitalizaciones, eventos adversos relacionados a terapias anteriores, adherencia y efecto clínico observado."
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label for="sTratamientosPrevios"
+              >TRATAMIENTOS PREVIOS Y RESPUESTA TERAPEUTICA</label
+            >
+            <div class="form-group">
+              <label>
+                Incluya medicamentos, dosis, tiempo de uso y respuesta
+                (efectiva/insuficiente/adverso).
+              </label>
+              <div formArrayName="tratamientosPrevios" class="table-responsive">
+                <table class="table table-bordered table-sm">
+                  <thead class="thead-light">
+                    <tr>
+                      <th>Medicamento</th>
+                      <th>Dosis</th>
+                      <th>Periodo de uso</th>
+                      <th>Respuesta / motivo de suspensión</th>
+                      <th class="text-center" style="width: 50px">
+                        <button
+                          type="button"
+                          class="btn btn-success btn-sm"
+                          (click)="addTratamiento()"
+                          title="Añadir Fila"
+                        >
+                          <i class="fa-solid fa-plus"></i>
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      *ngFor="
+                        let tratamientoGroup of tratamientosArray.controls;
+                        let i = index
+                      "
+                      [formGroupName]="i"
+                    >
+                      <td>
+                        <input
+                          type="text"
+                          formControlName="sMedicamento"
+                          class="form-control form-control-sm"
+                          placeholder="Medicamento"
+                        />
+                      </td>
+                      <td>
+                        <input
+                          type="text"
+                          formControlName="sDosis"
+                          class="form-control form-control-sm"
+                          placeholder="Dosis"
+                        />
+                      </td>
+                      <td>
+                        <input
+                          type="text"
+                          formControlName="sPeriodoUso"
+                          class="form-control form-control-sm"
+                          placeholder="Periodo de uso"
+                        />
+                      </td>
+                      <td>
+                        <input
+                          type="text"
+                          formControlName="sRespuestaMotivo"
+                          class="form-control form-control-sm"
+                          placeholder="Respuesta / motivo"
+                        />
+                      </td>
+                      <td class="text-center">
+                        <button
+                          type="button"
+                          class="btn btn-danger btn-sm"
+                          (click)="removeTratamiento(i)"
+                          title="Eliminar Fila"
+                        >
+                          <i class="fa-solid fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr *ngIf="tratamientosArray.controls.length === 0">
+                      <td colspan="5" class="text-center text-muted">
+                        No se han añadido tratamientos. Haga clic en el botón
+                        '+' para añadir uno.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="sJustificacionClinica"
+              >JUSTIFICACION CLINICA PARA EL MEDICAMENTO SOLICITADO</label
+            >
+            <textarea
+              formControlName="sJustificacionClinica"
+              id="sJustificacionClinica"
+              class="form-control"
+              rows="4"
+              placeholder="Justificacion (texto)"
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label for="">CRITERIOS DE INCLUSION</label>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                formControlName="criterio1"
+              />
+              <label class="form-check-label" for=""
+                >Diagnóstico confirmado compatible con la indicación del
+                fármaco</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                formControlName="criterio2"
+              />
+              <label class="form-check-label" for=""
+                >Fracaso, intolerancia o contraindicación para tratamientos
+                previos estándar</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                formControlName="criterio3"
+              />
+              <label class="form-check-label" for=""
+                >Parámetros de laboratorio dentro de rangos aceptados para
+                iniciar tratamiento</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                formControlName="criterio4"
+              />
+              <label class="form-check-label" for=""
+                >Aprobación y seguimiento por el equipo tratante (médico
+                tratante, especialista, farmacéutico clínico cuando
+                aplique)</label
+              >
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                formControlName="criterio5"
+              />
+              <label class="form-check-label" for=""
+                >Consentimiento informado firmado por el paciente o
+                representante</label
+              >
+            </div>
+          </div>
+          <h5>DATOS DE LABORATORIO Y PRUEBAS COMPLEMENTARIAS</h5>
+          <div class="form-group">
+            <div class="btn-group mb-3" role="group">
+              <button
+                type="button"
+                class="btn btn-info"
+                (click)="abrirModalBusquedaExamenes()"
+              >
+                <i class="fa-solid fa-vial-circle-check"></i> Buscar y Adjuntar
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-info"
+                (click)="agregarExamenManualmente()"
+              >
+                <i class="fa-solid fa-keyboard"></i> Ingresar Manualmente
+              </button>
+            </div>
+
+            <div class="table-responsive" formArrayName="examenesSeleccionados">
+              <table class="table table-bordered table-sm">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Código</th>
+                    <th>Descripción</th>
+                    <th>Resultados / Observaciones</th>
+                    <th style="width: 50px"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="
+                      let examen of examenesSeleccionadosArray.controls;
+                      let i = index
+                    "
+                    [formGroupName]="i"
+                  >
+                    <td>
+                      <input
+                        type="text"
+                        class="form-control form-control-sm"
+                        formControlName="sPrcCodigo"
+                        placeholder="Código"
+                        [readonly]="examen.get('Procedimiento_Id').value > 0"
+                      />
+                    </td>
+
+                    <td>
+                      <input
+                        type="text"
+                        class="form-control form-control-sm"
+                        formControlName="sPrcNombre"
+                        placeholder="Descripción del examen"
+                        [readonly]="examen.get('Procedimiento_Id').value > 0"
+                      />
+                    </td>
+
+                    <td>
+                      <textarea
+                        formControlName="sResultado"
+                        class="form-control form-control-sm"
+                        rows="1"
+                        placeholder="Ingrese resultados u observaciones"
+                      ></textarea>
+                    </td>
+
+                    <td class="text-center">
+                      <button
+                        type="button"
+                        class="btn btn-danger btn-sm"
+                        (click)="removerExamen(i)"
+                        title="Quitar"
+                      >
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr *ngIf="examenesSeleccionadosArray.controls.length === 0">
+                    <td colspan="4" class="text-center text-muted">
+                      No se han adjuntado exámenes.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <h5>OBJETIVOS TERAPEUTICOS</h5>
+          <div class="form-group">
+            <div class="form-row">
+              <label class="col-md-3" for="sObjetivoClinico"
+                >Objetivo clinico principal:</label
+              >
+              <input
+                class="form-control col-md-2"
+                type="text"
+                formControlName="sObjetivoClinico"
+                id="sObjetivoClinico"
+              />
+              <label class="col-md-7"
+                >(ej. reducir HbA1c a <7% en 6 meses)</label
+              >
+            </div>
+            <div class="form-row">
+              <label class="col-md-3" for="sObjetivoSecundario"
+                >Objetivos secundarios:</label
+              >
+              <input
+                class="form-control col-md-2"
+                type="text"
+                formControlName="sObjetivoSecundario"
+                id="sObjetivoSecundario"
+              />
+              <label class="col-md-7"
+                >(ej. reducir eventos hipoglucémicos, mejorar función renal,
+                reducir hospitalizaciones)</label
+              >
+            </div>
+          </div>
+          <h5>EVALUACION ADMINISTRATIVA</h5>
+          <div class="form-group">
+            <label for="">MEDICAMENTO SOLICITADO (NOMBRE GENERICO)</label>
+            <input
+              class="form-control"
+              type="text"
+              formControlName="sMedicamentoSolicitado"
+            />
+            <label for="">PRESENTACION / DOSIS / DURACION ESTIMADA</label>
+            <input
+              class="form-control"
+              type="text"
+              formControlName="sPresentacionDosisDuracion"
+            />
+            <label for="">VIA DE ADMINISTRACION</label>
+            <input
+              class="form-control"
+              type="text"
+              formControlName="sViaAdministracion"
+            />
+          </div>
+        </form>
+      </div>
+      <div class="row">
+        <div class="col-md-8">
+          <button
+            id="go-save"
+            class="btn btn-primary btn-block mb-3"
+            (click)="guardarInforme()"
+            [disabled]="dataForm.invalid"
+          >
+            GUARDADO GENERAL
+          </button>
+        </div>
+        <div class="col-md-4">
+          <button
+            class="btn btn-secondary btn-block mb-3"
+            (click)="confirmCancel()"
+          >
+            CANCELAR
+          </button>
+        </div>
+      </div>
+      <div class="fly-block" style="margin-bottom: 60px"></div>
+    </div>
+  </div>
+</div>

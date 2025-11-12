@@ -1,0 +1,29 @@
+.icono{
+    /* background-color: #4a5151; */
+    color: #17a2b8;;
+    text-align: center;
+    font-size: 22px;
+}
+
+/* Ini : permite Blqueo de un div */
+.div-bloqueado {
+    position: relative;
+}
+  
+.div-bloqueado::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    z-index: 1;
+    pointer-events: all;
+}
+  
+.contenido {
+    position: relative;
+    z-index: 2;
+}
+/* Fin : permite Blqueo de un div */

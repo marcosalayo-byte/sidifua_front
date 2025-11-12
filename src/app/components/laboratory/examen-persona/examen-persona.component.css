@@ -1,0 +1,151 @@
+/* ---------------------------------------------------------------------- */
+/* 1. Estilos del Contenedor Principal (Rigidez) */
+/* ---------------------------------------------------------------------- */
+
+#document-wrapper {
+  /* Define el ancho máximo en pantallas grandes */
+  max-width: 900px;
+  margin: 0 auto;
+  /* Centra el documento */
+  overflow: hidden;
+
+  /* APLICAMOS REDUCCIÓN DE FUENTE EN PANTALLAS GRANDES Y MEDIANAS */
+  font-size: 0.8rem;
+}
+
+#examenHtml {
+  width: 900px;
+  white-space: normal;
+  transform-origin: top left;
+  transform: scale(1);
+  transition: transform 0.3s ease;
+}
+
+
+/* ---------------------------------------------------------------------- */
+/* 2. Ajuste de Clases de Fuente (Para todo el documento) */
+/* ---------------------------------------------------------------------- */
+
+/* Reducimos ligeramente los tamaños de fuente para que encajen mejor */
+.receta-size-18-bold {
+  font-size: 1.2rem !important;
+  /* Antes 18px */
+  font-weight: bold;
+}
+
+.receta-size-12 {
+  font-size: 0.8rem !important;
+  /* Antes 12px */
+}
+
+.receta-size-10-bold-color {
+  font-size: 0.8rem !important;
+  /* Antes 10px */
+  font-weight: bold;
+  background-color: rgb(226, 226, 226);
+}
+
+.receta-size-10 {
+  font-size: 0.75rem !important;
+  /* Antes 10px */
+}
+
+.recipe-size-06 {
+  font-size: 0.7rem !important;
+  /* Mantenemos este para datos pequeños */
+}
+
+.text-center.encabezado strong {
+  font-size: 1rem;
+  /* Título principal */
+}
+
+/* ---------------------------------------------------------------------- */
+/* 3. Escala para Móviles (Simular Zoom Out) */
+/* ---------------------------------------------------------------------- */
+
+/* Aplicar la escala solo cuando la pantalla es pequeña (ej. < 768px) */
+@media (max-width: 768px) {
+  #examenHtml {
+    /*
+         * Mantenemos la lógica de escala (Ancho del Viewport / Ancho Fijo del Documento)
+         * El texto ahora se verá más grande porque la fuente base es más pequeña,
+         * y el escalado será menos drástico.
+         */
+    transform: scale(calc(100vw / 900));
+    transform-origin: top left;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  #document-wrapper {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+
+/* ---------------------------------------------------------------------- */
+/* 4. Ajustes de Diseño Rígido (Esenciales para evitar rupturas) */
+/* ---------------------------------------------------------------------- */
+
+.cabecera {
+  display: flex;
+  flex-wrap: nowrap;
+  padding: 0 15px;
+  align-items: center;
+}
+
+/* Usamos anchos fijos para el contenido de la cabecera */
+.cabecera>div:nth-child(1) {
+  /* Logo */
+  flex: 0 0 40%;
+  max-width: 40%;
+  text-align: right;
+  padding-right: 15px;
+}
+
+.cabecera>div:nth-child(2) {
+  /* Línea vertical */
+  flex: 0 0 5%;
+  max-width: 5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cabecera>div:nth-child(3) {
+  /* Texto de la Ipress */
+  flex: 0 0 55%;
+  max-width: 55%;
+  text-align: left;
+  padding-left: 15px;
+}
+
+/* Ajuste del Grid de Datos del Asegurado: 10% 40% (Paciente), 10% 15% (Doc), 10% 15% (Edad) */
+.grid-header,
+.grid-row {
+  display: grid;
+  grid-template-columns: 10% 40% 10% 15% 10% 15%;
+  text-align: left;
+  padding: 4px 0;
+}
+.grid-header-examen,
+.grid-row-examen {
+  padding: 3px 10px !important;
+  display: grid;
+  grid-template-columns: 35% 20% 20% 25%;
+}
+
+div.line-botton {
+  border-bottom: 1px solid rgb(165, 165, 165);
+  font-size: .8rem !important;
+  padding: 0;
+}
+
+/* Estilos para impresión */
+@media print {
+  .no-imprimir {
+    display: none;
+  }
+}

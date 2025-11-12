@@ -1,0 +1,37 @@
+/* Estilos para darle "un poquito de margen" y ajustar el textarea dentro del modal */
+#DescripcionError,
+.modal-body .form-group textarea.form-control {
+  /* espacio interior */
+  padding: 12px 16px;
+
+  /* margen exterior (separación respecto al label y elementos cercanos) */
+  margin-top: 6px;
+  margin-bottom: 8px;
+
+  /* apariencia */
+  background-color: #f1f4f6; /* gris claro similar al de tu captura */
+  border: 1px solid #d6dde3;
+  border-radius: 4px;
+
+  /* tipografía y espaciado de líneas para mejor lectura */
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+
+  /* comportamiento de redimensionado: permitir solo vertical */
+  resize: vertical;
+
+  /* asegurar que padding se incluya en el ancho total */
+  box-sizing: border-box;
+}
+
+/* Si quieres limitar la altura máxima (evita que el modal crezca demasiado) */
+#DescripcionError {
+  max-height: 280px; /* ajustar según prefieras */
+  overflow-y: auto;  /* muestra barra vertical si supera max-height */
+}
+
+/* Opcional: dar un poco de separación dentro del form-group a todo el control */
+.modal-body .form-group.w-100 {
+  padding: 6px 8px 0 8px; /* top, right, bottom, left */
+}

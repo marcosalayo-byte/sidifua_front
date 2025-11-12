@@ -1,0 +1,75 @@
+<h2>SubComponente <small> Nuevo/Editar</small></h2>
+<hr>
+
+<div class="row  text-right"> 
+    <!-- <div class="col"> 
+        <button routerLink="/subcomponenteconsultar"
+                class="btn btn-danger w-15">
+            <i class="fa fa-arrow-left"></i>
+             Regresar
+        </button>
+    </div> -->
+</div>
+<!-- Formulario -->
+<div class="row animated fadeIn fast">
+    <div class="col"> 
+        <form>
+            <div class="form-group">
+                <label>Id SubComponente</label>
+                <input type="text" 
+                        class="form-control" 
+                        placeholder="SubComponente_Id"
+                        disabled="disabled">
+                        <small class="form-text text-muted">Este campo es autogenerado</small>
+            </div>
+            <div class="form-group">
+                <label>Código</label>
+                <input type="text" 
+                        class="form-control" 
+                        placeholder="Codigo"
+                        required>
+                        <!-- <small class="form-text text-muted">Codigo</small> -->
+            </div>
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" 
+                        class="form-control" 
+                        placeholder="Nombre"
+                        required>
+                        <!-- <small class="form-text text-muted">Codigo</small> -->
+            </div>
+            
+            
+            <div class="form-group">
+                <label>Estado</label>
+                <br>
+
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="" id="" required>
+                      <label class="form-check-label" for="invalidCheck2">
+                        Activo
+                      </label>
+                    </div>
+          
+            </div>
+            <hr>
+            <div class="form-group text-right"> 
+                <button routerLink="/subcomponenteconsultar"
+                class="btn btn-danger w-15">
+  
+             Regresar
+                </button>
+                <button type="submit"
+                        class="btn btn-primary w-15">
+                   Guardar
+                </button>
+            </div>
+            
+        </form>
+ 
+
+        
+    </div>
+
+</div>
+

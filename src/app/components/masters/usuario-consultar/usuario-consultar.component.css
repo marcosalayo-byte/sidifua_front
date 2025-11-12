@@ -1,0 +1,38 @@
+.modal-header {
+    /* background-color: #0758b5;  */
+    background-color: #3d3e3e; 
+    color: #ffffff;
+  }
+
+  /* .modal-header.close {
+    border: none;
+  } */
+  /* .close{
+    color: #ffffff;
+  
+  } */
+
+  /* .button5 {
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 16px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    transition-duration: 0.4s;
+    cursor: pointer;
+  } */
+  
+  .button5 {
+    background-color: transparent;
+    color: transparent;
+    outline: none;
+  }
+  
+  /* .button5:hover {
+    background-color: #fbf5f5;
+    color: white;
+  } */

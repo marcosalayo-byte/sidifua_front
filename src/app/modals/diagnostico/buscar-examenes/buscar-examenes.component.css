@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+/*
+ * Centers the checkbox vertically and horizontally inside the table cell.
+ */
+td.text-center {
+  vertical-align: middle; /* Aligns content vertically to the middle */
+}
+
+.form-check-input {
+  position: static; /* Overrides Bootstrap's default positioning */
+  margin: 0 auto;   /* Centers the checkbox horizontally */
+}

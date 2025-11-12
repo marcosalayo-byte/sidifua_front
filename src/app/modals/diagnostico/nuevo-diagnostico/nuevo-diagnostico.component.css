@@ -1,0 +1,15 @@
+
+.principal{
+    background-color: #e87a7a6e;
+    /* color:#050402; */
+    padding-left: 0.6rem;
+    border: 1px solid #eec6c6;
+    border-radius: 3px;
+    color: #ec081e;
+    font-weight: bold;
+  }
+  .simbolo{
+    color: #ec081e; 
+    font-weight: bold;
+    padding-left: 0.2rem;
+  }

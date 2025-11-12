@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="row pt-2">
+    <div class="col-12 my-3 pt-1 shadow">
+      <div class="col-12 text-right mb-2">
+        <button class="btn btn-danger" routerLink="/auditoria">
+          <i class="fa-solid fa-arrow-left"></i> Regresar
+        </button>
+      </div>
+      <hr />
+      <div
+        class="card border-secondary text-white mb-3"
+        style="max-width: 100rem"
+      >
+        <div id="go-top" class="card-header bg-dark text-center">
+          <strong> Formato &Uacute;nico de Atenci&oacute;n</strong>
+        </div>
+      </div>
+
+      <div *ngIf="isDataLoaded; else loadingFua">
+        <app-fua-display
+          [fGeneral]="fGeneral"
+          [fTriaje]="fTriaje"
+          [fVacunas]="fVacunas"
+          [fDx]="fDx"
+          [fObs]="fObs"
+          [fDI]="fDI"
+          [showTop]="true"
+          [showBottom]="true"
+        >
+        </app-fua-display>
+        <hr />
+        <app-fua-aprobar
+          [IdFua]="fua_id"
+          [nFuaAceptacionActual]="nFuaAceptacion"
+          [sFuaAceptacionComentarioActual]="sFuaAceptacionComentario"
+          [obsCriterio1Actual]="obsCriterio1Actual"
+          [obsCriterio2Actual]="obsCriterio2Actual"
+          [obsCriterio3Actual]="obsCriterio3Actual"
+          [obsCriterio4Actual]="obsCriterio4Actual"
+          [obsCriterio5Actual]="obsCriterio5Actual"
+        >
+        </app-fua-aprobar>
+        <hr />
+      </div>
+      <ng-template #loadingFua>
+        <div class="text-center p-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="sr-only">Cargando datos del FUA...</span>
+          </div>
+          <p class="mt-2">Cargando datos del FUA...</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

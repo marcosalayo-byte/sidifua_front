@@ -1,0 +1,46 @@
+<form [formGroup]="dataForm">
+    <div class="row">
+        <div class="col-12">
+            <h5>OBSERVACION</h5>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-12 text-right">
+            <button class="btn btn-primary" (click)="newData()">NUEVA OBSERVACION</button>
+        </div>
+    </div>
+    <div class="table-responsive form-group">
+        <table class="table table-striped table-bordered table-layout-fixed">
+            <thead>
+            <tr>
+                <th class="w-10">#</th>
+                <th class="w-25">USUARIO</th>
+                <th>OBSERVACI&Oacute;N</th>
+                <th class="w-15">OPE</th>
+            </tr>
+            </thead>
+            <app-table-empty class="table-empty" [list]="getData().controls" [colspan]="4" message="No existen observaciones."></app-table-empty>
+            <tbody formArrayName="LstFUA_Observacion" *ngFor="let d of getData().controls; let i = index;">
+            <tr [formGroupName]="i">
+                <td>
+                    <ngb-highlight [result]="(i+1)"></ngb-highlight>
+                </td>
+                <td>
+                    <ngb-highlight [result]="getDataV(d,'Usuario')"></ngb-highlight>
+                </td>
+                <td>
+                    <ngb-highlight [result]="getDataV(d,'Observacion')"></ngb-highlight>
+                </td>
+                <td>
+                    <a role="button" ngbTooltip="Editar" class="btn p-0 text-info mr-1" (click)="edit(i)" [ngClass]="{'disabled':cantEdit(d)}">
+                        <fa-icon icon="edit"></fa-icon>
+                    </a>
+                    <a role="button" ngbTooltip="Eliminar" class="btn p-0 text-danger" (click)="remove(i)" [ngClass]="{'disabled':cantDel(d)}">
+                        <fa-icon icon="trash-alt"></fa-icon>
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</form>

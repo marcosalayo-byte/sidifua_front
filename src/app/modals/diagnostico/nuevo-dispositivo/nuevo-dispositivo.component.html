@@ -1,0 +1,68 @@
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">NUEVO DISPOSITIVO</h4>
+    <button type="button" class="close" (click)="dismiss()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<div class="modal-body">
+  <form>
+    <div class="form-group row">
+      <div class="col-8">
+        <div class="input-group mb-3">
+          <input type="text" class="form-control" [formControl]="search" placeholder="DISPOSITIVO">
+          <div class="input-group-append">
+              <button class="btn btn-primary" type="submit" (click)="buscar()" [disabled]="!search.valid || btnbuscar.loading">
+                <app-loader key="buscar" #btnbuscar></app-loader>
+                Buscar
+              </button>
+          </div>
+        </div>
+      </div>
+      <div class="col-4">
+        <input class="form-control" type="text" [formControl]="filter" placeholder="FILTRAR"/>
+      </div>
+    </div>
+  </form>
+  <div class="table-responsive form-group">
+    <table class="table table-striped">
+      <thead>
+      <tr>
+        <th scope="col">CODIGO</th>
+        <th scope="col">NOMBRE</th>
+        <th scope="col">FF</th>
+        <th scope="col">PRESENTACION</th>
+		<th scope="col">CONCENTRACION</th>
+        <th scope="col">ELEGIR</th>
+      </tr>
+      </thead>
+      <app-table-empty class="table-empty" [list]="filterList" [colspan]="6" [message]="textEmpty"></app-table-empty>
+      <tbody>
+      <tr *ngFor="let d of filterList; index as i">
+        <td>
+          <ngb-highlight [result]="d.sProCodigo" [term]="filter.value"></ngb-highlight>
+        </td>
+        <td>
+          <ngb-highlight [result]="d.sProNombre" [term]="filter.value"></ngb-highlight>
+        </td>
+		<td>
+          <ngb-highlight [result]="d.sProFarmaceutica" [term]="filter.value"></ngb-highlight>
+        </td>
+        <td>
+          <ngb-highlight [result]="d.sProPresentacion" [term]="filter.value"></ngb-highlight>
+        </td>
+        <td>
+          <ngb-highlight [result]="d.sProConcentracion" [term]="filter.value"></ngb-highlight>
+        </td>
+        <td>
+          <a role="button" ngbTooltip="Agregar" class="text-info mr-1" (click)="close(d)">
+            <fa-icon icon="plus"></fa-icon>
+        </a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="modal-footer">
+    <!--<button type="button" class="btn btn-outline-dark" (click)="close()">{{isEdit?'GUARDAR':'AGREGAR'}}</button>-->
+</div>

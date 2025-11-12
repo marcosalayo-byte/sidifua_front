@@ -1,0 +1,59 @@
+<h5><fa-icon icon="syringe" class="text-info mr-1"></fa-icon>DISPOSITIVOS MÉDICOS / PRODUCTOS SANITARIOS <span *showInDev>({{perDispositivos()}})</span></h5>
+<div class="table-responsive form-group">
+    <table class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>C&Oacute;DIGO</th>
+            <th>NOMBRE</th>
+            <th>FF</th>
+            <th>CONCENTRACI&Oacute;N</th>
+            <th>PRESCRIPCI&Oacute;N</th>
+            <th>ENTREGADO</th>
+            <th>DX</th>
+            <th>OPE</th>
+        </tr>
+        </thead>
+        <app-table-empty class="table-empty" [empty]="!existDispositivos(getData())" [colspan]="8" message="No existen datos."></app-table-empty>
+        <ng-container *ngFor="let dx of getData().controls; let i = index;">
+            <ng-container *ngIf="hasDispositivos(dx)">
+                <tbody *ngFor="let d of getDispositivos(dx).controls; let pi = index;">
+                <tr>
+                    <td>
+                        <span *showInDev>(*{{getDataV(d,'Diagnostico_Id')}})</span>
+                        <ngb-highlight [result]="getDataV(d,'sProCodigo')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sProNombre')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sProPresentacion')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sProCaracteristicas')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'nDiaProPrescripcion')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'nDiaProEntregado')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="(i+1)"></ngb-highlight>
+                    </td>
+                    <td>
+                        <a role="button" ngbTooltip="Entregar" class="btn p-0 text-info mr-1" (click)="entregar(d)" [ngClass]="{'disabled':!perDispositivos() || cantEdit(d)}">
+                            <fa-icon icon="hand-holding-medical" size="2x"></fa-icon>
+                        </a>
+                        <!--<a role="button" ngbTooltip="Editar" class="btn p-0 text-info mr-1" (click)="edit(i)" [ngClass]="{'disabled':cantEdit(i)}">
+                            <fa-icon icon="edit"></fa-icon>
+                        </a>
+                        <a role="button" ngbTooltip="Eliminar" class="btn p-0 text-danger" (click)="remove(i)" [ngClass]="{'disabled':cantDel(i)}">
+                            <fa-icon icon="trash-alt"></fa-icon>
+                        </a>-->
+                    </td>
+                </tr>
+                </tbody>
+            </ng-container>
+        </ng-container>
+    </table>
+</div>

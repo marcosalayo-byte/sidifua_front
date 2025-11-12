@@ -1,0 +1,527 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand nav-link" div [routerLink]="['/general']">
+    <img
+      src="./assets/logo_sidifua.png"
+      height="35"
+      class="d-inline-block align-top mr-2"
+      alt=""
+    />
+    <span class="d-sm-inline-block font-weight-bold xmr-2 mx-2">SIDIFUA</span>
+  </a>
+
+  <button
+    class="navbar-toggler"
+    type="button"
+    (click)="isMenuCollapsed = !isMenuCollapsed"
+  >
+    &#9776;
+  </button>
+
+  <div
+    [ngbCollapse]="isMenuCollapsed"
+    class="collapse navbar-collapse border-0"
+  >
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item" ngbDropdown *ngIf="isCatalogo$ | async">
+        <a class="nav-link dropdown-toggle" ngbDropdownToggle role="button">
+          <i
+            class="fa-solid fa-layer-group"
+            style="font-size: 20px; color: white"
+          ></i>
+          Catálogos
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" ngbDropdownMenu>
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['cie10consultar']"
+            routerLinkActive="active"
+          >
+            <i class="fa-regular fa-file" style="font-size: 20px"></i>
+            CIE10
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['procedimientoconsultar']"
+            routerLinkActive="active"
+          >
+            <i class="fa-solid fa-chart-line" style="font-size: 20px"></i>
+            Procedimiento
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['medicamentoconsultar']"
+            routerLinkActive="active"
+          >
+            <i class="fa-solid fa-syringe" style="font-size: 20px"></i>
+            Medicamento
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['insumoconsultar']"
+            routerLinkActive="active"
+          >
+            <i class="fa-solid fa-kit-medical" style="font-size: 20px"></i>
+            Insumo
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['reglaconsultar']"
+          >
+            <i class="fa-solid fa-receipt" style="font-size: 20px"></i>
+            Regla de Consistencia
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['ipressconsultar']"
+          >
+            <i class="fa-solid fa-hotel" style="font-size: 20px"></i>
+            Ipress
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['prestacionconsultar']"
+          >
+            <i class="fa-solid fa-clipboard-list" style="font-size: 20px"></i>
+            Prestación
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['examenconsultar']"
+          >
+            <i class="fa-solid fa-list-check" style="font-size: 20px"></i>
+            Examenes
+          </a>
+        </div>
+      </li>
+
+      <li class="nav-item" routerLinkActive="active" *ngIf="isFua$ | async">
+        <a class="nav-link" [routerLink]="['fua']"
+          ><i class="fa-solid fa-file" style="font-size: 20px"></i> FUA</a
+        >
+      </li>
+
+      <li class="nav-item" ngbDropdown *ngIf="isAuditoria$ | async">
+        <a class="nav-link dropdown-toggle" ngbDropdownToggle role="button">
+          <i
+            class="fa-solid fa-layer-group"
+            style="font-size: 20px; color: white"
+          ></i>
+          Auditoría
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" ngbDropdownMenu>
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['auditoria']"
+            routerLinkActive="active"
+          >
+            <i class="fa-regular fa-file" style="font-size: 20px"></i>
+            Auditoría FUA
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['auditoriaIM']"
+            routerLinkActive="active"
+          >
+            <i class="fa-regular fa-file" style="font-size: 20px"></i>
+            Auditoría IM
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['fuaenviar']"
+            routerLinkActive="active"
+          >
+            <i class="fa-regular fa-file" style="font-size: 20px"></i>
+            Enviar FUA
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['sisenviar']"
+            routerLinkActive="active"
+          >
+            <i class="fa-regular fa-file" style="font-size: 20px"></i>
+            Envios Sis
+          </a>
+        </div>
+      </li>
+
+      <li class="nav-item" ngbDropdown *ngIf="isSisMed$ | async">
+        <a class="nav-link dropdown-toggle" ngbDropdownToggle role="button">
+          <i class="fa-solid fa-briefcase-medical" style="font-size: 20px"></i>
+          Farmacia</a
+        >
+        <div class="dropdown-menu dropdown-menu-right" ngbDropdownMenu>
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['medicamentolista']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Medicamentos a dispensar
+          </a>
+        </div>
+      </li>
+
+      <li class="nav-item" ngbDropdown *ngIf="isLaboratorio$ | async">
+        <a class="nav-link dropdown-toggle" ngbDropdownToggle role="button">
+          <i
+            class="fa-solid fa-layer-group"
+            style="font-size: 20px; color: white"
+          ></i>
+          Laboratorio
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" ngbDropdownMenu>
+          <!-- Exámenes -->
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['examenlista']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Lista de exámenes
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['labprocedimientos']"
+            routerLinkActive="active"
+          >
+            <i class="fa-solid fa-file-medical" style="font-size: 20px"></i>
+            Exámenes por realizar
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+          <!-- FUAS SIN PROCEDIMIENTO -->
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['examenhistorico']"
+            routerLinkActive="active"
+          >
+            <i class="fa-solid fa-vials" style="font-size: 20px"></i>
+            Histórico de análisis
+          </a>
+        </div>
+      </li>
+
+      <li class="nav-item" ngbDropdown *ngIf="isReporte$ | async">
+        <a class="nav-link dropdown-toggle" ngbDropdownToggle role="button">
+          <i
+            class="fa-solid fa-layer-group"
+            style="font-size: 20px; color: white"
+          ></i>
+          Reportes
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" ngbDropdownMenu>
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['reportefuaprofesionales']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Reporte de FUAs por profesional
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['reportemedicamentosetareo']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Reporte de medicamentos entregados por grupo etareo
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['reporteinsumosetareo']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Reporte de insumos entregados por grupo etareo
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['reporteprocedimientosetareo']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Reporte de procedimientos entregados por grupo etareo
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['reporteserviciosetareo']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Reporte de servicios prestados por grupo etareo
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['reportediagnosticosdetallado']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Reporte detallado de diagnósticos
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['reportemedicamentosdetallado']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Reporte detallado de medicamentos
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['reporteinsumosdetallado']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Reporte detallado de insumos
+          </a>
+
+          <div class="divider dropdown-divider"></div>
+
+          <a
+            class="dropdown-item"
+            ngbDropdownItem
+            role="button"
+            [routerLink]="['reporteprocedimientosdetallado']"
+            routerLinkActive="active"
+          >
+            <i
+              class="fa-solid fa-square-poll-vertical"
+              style="font-size: 20px"
+            ></i>
+            Reporte detallado de procedimientos
+          </a>
+        </div>
+      </li>
+
+      <li
+        class="nav-item"
+        routerLinkActive="active"
+        *ngIf="isInformeMedico$ | async"
+      >
+        <a class="nav-link" [routerLink]="['informes']"
+          ><i class="fa-solid fa-file" style="font-size: 20px"></i> Informe
+          Medico</a
+        >
+      </li>
+
+      <li
+        class="nav-item"
+        routerLinkActive="active"
+        *ngIf="isFirmaDigital$ | async"
+      >
+        <a class="nav-link" [routerLink]="['firma-digital']"
+          ><i class="fa-solid fa-file" style="font-size: 20px"></i> Firma
+          Digital</a
+        >
+      </li>
+
+      <!-- Menu Usuario -->
+      <li class="nav-item" routerLinkActive="active" *ngIf="isUsuario$ | async">
+        <a class="nav-link"
+          ><i class="fa-solid fa-users"></i> Control Usuario</a
+        >
+      </li>
+    </ul>
+    <form class="form-inline my-2 my-lg-0">
+      <ul class="navbar-nav">
+        <li class="nav-item" *ngIf="!(isAutenticado$ | async)">
+          <a class="nav-link" routerLink="login" routerLinkActive="active">
+            Ingresar</a
+          >
+        </li>
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item" *ngIf="isAutenticado$ | async">
+          <a class="nav-link">
+            <i class="fa-solid fa-house-user" style="font-size: 20px"></i>
+            <strong> IPRESS: </strong> {{ (usuario$ | async).sUsuIpress }}</a
+          >
+        </li>
+      </ul>
+      <ul class="navbar-nav" *ngIf="isAutenticado$ | async">
+        <li class="nav-item" ngbDropdown>
+          <a
+            class="nav-link dropdown-toggle"
+            ngbDropdownToggle
+            id="navbarDropdownMenuLink"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+            style="padding: 0rem"
+          >
+            <img
+              src="./assets/usuario.png"
+              width="15%"
+              height="15%"
+              alt=""
+              class="img-thumbnail"
+              style="padding: 0rem"
+            />
+            {{ (usuario$ | async).sPrsNombrePersonal }}
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" ngbDropdownMenu>
+            <a
+              class="dropdown-item"
+              ngbDropdownItem
+              role="button"
+              routerLink="info"
+              ><i
+                class="fa-solid fa-users-rectangle"
+                style="font-size: 20px"
+              ></i>
+              Mi cuenta</a
+            >
+            <div class="divider dropdown-divider"></div>
+            <a
+              class="dropdown-item"
+              ngbDropdownItem
+              role="button"
+              routerLink="cambiarclave"
+              ><i
+                class="fa-solid fa-unlock-keyhole"
+                style="font-size: 20px"
+              ></i>
+              Cambiar Clave</a
+            >
+            <div class="divider dropdown-divider"></div>
+            <a ngbDropdownItem role="button" (click)="Logout()"
+              ><i class="fa-solid fa-right-from-bracket"></i> Salir</a
+            >
+          </div>
+        </li>
+      </ul>
+    </form>
+  </div>
+</nav>

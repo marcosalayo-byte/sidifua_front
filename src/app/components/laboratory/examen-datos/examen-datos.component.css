@@ -1,0 +1,31 @@
+.Titulo {
+  font-weight: bold;
+  font-size: 0.8rem;
+  color: brown;
+}
+td {
+  padding: 1.5px 5px;
+}
+
+.encabezado {
+  font-family: "Quicksand", sans-serif;
+  padding: 6px;
+}
+
+.bloqueado {
+  pointer-events: none;
+  opacity: 1;
+}
+
+.table-paciente-info th {
+  width: 15%;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.table-paciente-info td {
+  width: 35%;
+}
+td.titulo {
+  background-color: #f8f9fa;
+  font-weight: bold;
+}

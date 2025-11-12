@@ -1,0 +1,20 @@
+::ng-deep table table{
+    border:1px solid #282828;
+}
+::ng-deep table table tr td{
+    border:1px solid #282828;
+    padding: 2px 3px;
+}
+::ng-deep.c_texto_03,
+::ng-deep.c_texto_02{
+    font-size: 12px;
+}
+::ng-deep.c_texto_03{
+    width: 35% !important;
+    text-transform: uppercase;
+    color: #282828;
+    font-weight: bold;
+}
+::ng-deep.c_texto_02{
+    width: 65% !important;
+}

@@ -1,0 +1,77 @@
+<!--<div class="container">
+    <div class="row">
+        <div class="col-8">
+            <h5>SUB COMPONENTE PRESTACIONAL (PROCEDIMIENTOS)</h5>
+        </div>
+        <div class="col-4 text-right">
+            <button class="btn btn-primary" (click)="addData()">
+                <span class="d-none d-md-inline-block">AGREGAR PRODUCTO</span>
+                <span class="d-inline-block d-md-none">+ PROD</span>
+            </button>
+        </div>
+    </div>
+</div>-->
+<div *ngIf="mostrarDiv" class="form-group">
+    <div class="col-12">
+        <h5>SUB COMPONENTE PRESTACIONAL (PROCEDIMIENTOS)</h5>
+    </div>
+</div>
+<div *ngIf="mostrarDiv" class="form-group">
+    <div class="col-12 text-right">
+        <button class="btn btn-primary" (click)="newData()">NUEVO SUBCOMPONENTE</button>
+    </div>
+</div>
+<div *ngIf="mostrarDiv" class="form-group">
+    <div class="col-12">
+        <div class="table-responsive form-group">
+            <table class="table table-striped table-bordered">
+                <thead>
+                <tr>
+                    <th>C&Oacute;DIGO</th>
+                    <th>NOMBRE</th>
+                    <th>INDICADO <span *showInDev>({{isCreator}})</span></th>
+                    <th>EJECUTADO</th>
+                    <th>RESULTADO</th>
+                    <th>#TICKET</th>
+                    <th>PO</th>
+                    <th>OPE</th>
+                </tr>
+                </thead>
+                <app-table-empty class="table-empty" [list]="getData().controls" [colspan]="8" message="No existen datos."></app-table-empty>
+                <tbody [formGroup]="data" *ngFor="let d of getData().controls; let i = index;">
+                <tr [formGroupName]="i">
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sSubCodigo')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <ngb-highlight [result]="getDataV(d,'sSubNombre')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <textarea class="form-control" formControlName="sDiaSubPrescripcion" rows="1" [readonly]="!isCreator" (keyup)="onlyNumbers(d)"></textarea>
+                    </td>
+                    <td>
+                        <textarea class="form-control" formControlName="sDiaSubEje" rows="1" readonly></textarea>
+                    </td>
+                    <td>
+                        <textarea class="form-control" formControlName="sDiaSubResultado" rows="1" readonly></textarea>
+                    </td>
+                    <td style="width: 1rem;">
+                        <ngb-highlight [result]="getDataV(d,'sDiaSubNoTicket')"></ngb-highlight>
+                    </td>
+                    <td>
+                        <textarea class="form-control" formControlName="sDiaSubPo" rows="1" readonly></textarea>
+                    </td>
+                    <td>
+                        <!--<a role="button" ngbTooltip="Editar" class="btn p-0 text-info mr-1" (click)="edit(i)" [ngClass]="{'disabled':cantEdit(i)}">
+                            <fa-icon icon="edit"></fa-icon>
+                        </a>-->
+                        <a role="button" ngbTooltip="Eliminar" class="btn p-0 text-danger" (click)="remove(i)" [ngClass]="{'disabled':cantDel(i)}">
+                            <fa-icon icon="trash-alt"></fa-icon>
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

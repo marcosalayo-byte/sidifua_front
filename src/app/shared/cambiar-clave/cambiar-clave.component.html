@@ -1,0 +1,40 @@
+  
+<div class="container d-flex justify-content-center align-items-center"  >
+    <div class="row mt-5">
+
+        <div class="form-width-size col bg-white p-4 text-center rounded  shadow">
+    
+            <form  autocomplete="off" [formGroup]="usuarioForm" (ngSubmit)="cambiarPassword()">
+                <img class="m-3" src="./assets/Sidi.jpeg" alt="" width="62" height="60">
+         
+                <h5 class="mb-4">Cambiar Contraseña</h5>
+
+                <div class="form-floating ">
+                    <input  class="form-control mb-2" type="text"  placeholder="Usuario" formControlName="sUsuLogin" [class.is-invalid]="usuarioNoValido" required readonly >
+                
+                </div>
+                <div class="form-floating ">
+                    <input  class="form-control mb-2"  type="password" placeholder="Contrase&ntilde;a" formControlName="sUsuPassword" [class.is-invalid]="PasswordNoValido">
+                </div>
+                <div class="form-floating">
+                    <input  class="form-control mb-2"  type="password" placeholder="Nueva Contrase&ntilde;a" formControlName="sUsuNewPassword" [class.is-invalid]="PasswordNewNoValido">
+                </div>
+
+                <div class="row mt-4 mb-4">
+                    <div class="col-6 button-size-right">                        
+                    <button class="btn btn-primary btn-block" type="submit"> Cambiar </button>
+                </div>
+                <div class="col-6 button-size-left">
+                    <button class="btn btn-secondary btn-block " routerLink="/general" > Cancelar </button>
+                </div>
+                </div>    
+            </form>
+
+        </div>
+    </div>
+</div>
+
+ 
+
+
+ 

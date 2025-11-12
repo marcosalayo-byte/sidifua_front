@@ -1,0 +1,65 @@
+<div class="container">
+    <div class="modal-header">
+        <button type="button" class="close" (click)="cerrar()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="p-2 shadow">
+        <div class="form-group row">
+            <div class="col-12 pt-5 text-center">
+                <div class="card border-secondary text-white">
+                    <div class="card-header bg-dark text-center"><strong>Detalle de FUAs enviadas</strong></div>
+                </div>
+            </div>
+        </div>   
+
+        <br />
+
+    <div class="table-responsive form-group">
+      <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col" class="text-center">Nro FUA</th>
+            <th scope="col" class="text-center">Fecha</th>            
+            <th scope="col" class="text-center">Nombre</th>
+            <th scope="col" class="text-center">Estado</th>
+          </tr>
+        </thead>
+
+        <!-- Mensaje cuando no hay resultados -->
+        <tbody *ngIf="detallePaqueteList?.length === 0">
+          <tr>
+            <td colspan="8" class="text-center">{{ sMensaje }}</td>
+          </tr>
+        </tbody>
+        
+        <tbody *ngFor="let fua of detallePaqueteList; let i = index;">
+          <tr>
+            <th scope="row" class="align-middle text-center">{{ fua.NroFUA }}</th>
+            <td class="align-middle">{{ fua.Asegurado }}</td>
+            <td class="text-center align-middle">
+              {{ fua.FechaFUA ? (fua.FechaFUA | date:'dd/MM/yyyy') : '-' }}
+            </td>            
+            <td class="text-center align-middle">
+              <span *ngIf="fua.IdEstadoEnvio === 1" class="badge badge-warning">PENDIENTE</span>
+              <span *ngIf="fua.IdEstadoEnvio === 2" class="badge badge-success">ENVIADA</span>
+              <span *ngIf="fua.IdEstadoEnvio === 3" class="badge badge-primary">ACEPTADA</span>
+              <span *ngIf="fua.IdEstadoEnvio === 4" class="badge badge-danger">RECHAZADA</span>
+            </td>            
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex justify-content-between p-2">
+        <ngb-pagination [collectionSize]="collectionSize" [(page)]="page" [pageSize]="pageSize" [maxSize]="7" (pageChange)="verDetalle()">
+        </ngb-pagination>
+        
+        <select class="custom-select" style="width: auto" [(ngModel)]="pageSize" (ngModelChange)="verDetalle()">
+            <option [ngValue]="10">10 por p&aacute;gina</option>
+            <option [ngValue]="25">25 por p&aacute;gina</option>
+            <option [ngValue]="50">50 por p&aacute;gina</option>
+            <option [ngValue]="100">100 por p&aacute;gina</option>
+        </select>            
+  </div>
+</div>

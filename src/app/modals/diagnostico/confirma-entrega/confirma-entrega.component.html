@@ -1,0 +1,40 @@
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">CONFIRMACI&Oacute;N DE ENTREGA DE {{dTitle}}</h4>
+    <button type="button" class="close" (click)="dismiss()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<div class="modal-body">
+    <div [formGroup]="dForm">
+        <div class="form-group">
+            <label>DETALLE</label>
+            <div class="input-group mb-3">
+                <input type="text" [(ngModel)]="nombre" class="form-control" readonly [ngModelOptions]="{standalone: true}">
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col-6">
+                <label for="prescripcion">PRESCRIPCION</label>
+                <input type="number" formControlName="prescripcion" id="prescripcion" class="form-control" readonly>
+            </div>
+            <div class="form-group col-6">
+                <label for="entregado">ENTREGADO</label>
+                <input type="number" formControlName="entregado" id="entregado" class="form-control" readonly>
+            </div>
+        </div>
+    </div>
+    <form>
+        <div class="form-group">
+            <label for="total">ENTREGA TOTAL</label>
+            <input type="number" [(ngModel)]="total" id="total" class="form-control" readonly [ngModelOptions]="{standalone: true}">
+        </div>
+        <div class="form-group">
+            <label for="entrega">ENTREGANDO AHORA (min: {{min}} - max: {{max}})</label>
+            <input type="number" [formControl]="entrega" id="entrega" class="form-control" [min]="min" [max]="max">
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="dismiss()">CANCELAR</button>
+    <button type="button" class="btn btn-outline-dark" (click)="close()" [disabled]="!entrega.valid">CONFIRMAR</button>
+</div>

@@ -1,0 +1,89 @@
+<div class="container">
+	<div class="form-group row">
+        <div class="col-12 pt-5 text-center">
+            <div class="card border-secondary text-white">
+                <div class="card-header bg-dark text-center">
+                    <strong>Reporte de insumos detallado</strong>
+                </div>                    
+            </div>
+        </div>
+	</div>
+	<div class="row align-items-center">
+		<div class="col-md-3 col-6 input-group" ngbTooltip="FECHA INICIO">
+			<input type="date" class="form-control" [formControl]="dFechaIni">
+		</div>
+
+		<div class="col-md-3 col-6 input-group" ngbTooltip="FECHA FINAL">
+			<input type="date" class="form-control"  [formControl]="dFechaFin">            
+		</div>
+
+		<div class="col-md-3 col-6 input-group" ngbTooltip="IPRESS">
+			<select id="Ipress_Id" class="form-control" [formControl]="frmReporte.get('Ipress')">
+				<option [value]="-1">Seleccione</option>
+				<option *ngFor="let oIpress of lstIpress" [value]="oIpress.value">{{ oIpress.viewValue }}</option>
+			</select>
+		</div>
+        
+		<div class="col-md-2 col-6 input-group" >       
+			<button  class="btn btn-primary w-100" type="submit" (click)="generarReporte()"><i class="fa-solid fa-magnifying-glass"></i>Generar reporte</button>           
+		</div>					
+    </div>
+	
+	<hr>
+		
+	<div *ngIf="reporteList.length > 0" class="reporte-container">
+
+		<!--div class="text-center mb-4">
+			<label>Insumos - Detallado</label>
+		</div-->
+
+		<!--Botones para exportar-->
+		<div class="d-flex justify-content-start w-100 mt-4 p-3">
+
+			<!-- Botón XML -->
+			<button (click)="exportarExcel()" class="btn btn-success d-flex align-items-center px-3 shadow-sm">
+				<i class="fa-solid fa-file-code mr-2"></i>
+				Exportar XML
+			</button>
+
+			<!-- Botón CSV -->
+			<button (click)="exportarCSV()" 
+					class="btn d-flex align-items-center px-3 shadow-sm ml-3"
+					style="background-color:#6f42c1; border-color:#6f42c1; color:white;">
+					<i class="fa-solid fa-file-pdf mr-2"></i>
+					Exportar CSV
+			</button>
+
+
+			
+
+		</div>
+
+		<table  class="table align-middle mb-3">
+			<thead class="table-dark text-center">
+				<tr>
+					<th class="align-middle">FUA</th>
+					<th class="align-middle">Nro Dx</th>
+					<th class="align-middle">CIE10</th>					
+					<th class="align-middle">Diagnostico</th>
+					<th class="align-middle">Cod Ins.</th>
+					<th class="align-middle">Insumo</th>
+					<th class="align-middle">Cant.Presc.</th>
+					<th class="align-middle">Cant.Entr.</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr *ngFor="let row of reporteList">
+					<td class="text-left">{{ row.NroFua }}</td>
+					<td class="text-center">{{ row.NroDiagnostico }}</td>
+					<td class="text-center">{{ row.CIE10 }}</td>
+					<td class="text-center">{{ row.Diagnostico }}</td>
+					<td class="text-center">{{ row.CodInsumo }}</td>
+					<td class="text-center">{{ row.NombreInsumo }}</td>
+					<td class="text-center">{{ row.CantidadPrescripta }}</td>
+					<td class="text-center">{{ row.CantidadEntregada }}</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>

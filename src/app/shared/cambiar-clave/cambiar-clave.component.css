@@ -1,0 +1,12 @@
+
+.form-width-size{
+    width: 25rem;
+    border-radius: 2px solid #304a7b;
+}
+.button-size-right{
+    padding-right: 2px;;
+}
+
+.button-size-left{
+    padding-left: 2px;
+}

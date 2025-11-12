@@ -1,0 +1,91 @@
+<!--<div class="container">
+    <div class="row">
+        <div class="col-8">
+            <h5>PRODUCTOS FARMACEUTICOS / MEDICAMENTOS</h5>
+        </div>
+        <div class="col-4 text-right">
+            <button class="btn btn-primary" (click)="addData()">
+                <span class="d-none d-md-inline-block">AGREGAR PRODUCTO</span>
+                <span class="d-inline-block d-md-none">+ PROD</span>
+            </button>
+        </div>
+    </div>
+</div>-->
+<div class="form-group">
+  <div class="col-12">
+    <h5>PRODUCTOS FARMACEUTICOS / MEDICAMENTOS</h5>
+  </div>
+</div>
+<div class="form-group">
+  <div class="col-12 text-right">
+    <button class="btn btn-primary" (click)="newData()">NUEVO PRODUCTO</button>
+  </div>
+</div>
+<div class="form-group">
+  <div class="col-12">
+    <div class="table-responsive form-group">
+      <table class="table table-striped table-bordered">
+        <thead>
+          <tr>
+            <th>C&Oacute;DIGO</th>
+            <th>NOMBRE</th>
+            <th>FF</th>
+            <th>CONCENTRACI&Oacute;N</th>
+            <th>PRESCRIPCI&Oacute;N <span *showInDev>({{isCreator}})</span></th>
+            <th>INDICACI&Oacute;N </th>
+            <th>ENTREGADO</th>
+            <th>OPE</th>
+          </tr>
+        </thead>
+        <app-table-empty class="table-empty" [list]="getData().controls" [colspan]="7"
+          message="No existen datos."></app-table-empty>
+        <tbody [formGroup]="data" *ngFor="let d of getData().controls; let i = index;">
+          <tr [formGroupName]="i">
+            <td>
+              <ngb-highlight [result]="getDataV(d,'sMedCodigoSISMED')"></ngb-highlight>
+            </td>
+            <td>
+              <ngb-highlight [result]="getDataV(d,'sMedNombre')"></ngb-highlight>
+            </td>
+            <td>
+              <ngb-highlight [result]="getDataV(d,'sMedPresentacion')"></ngb-highlight>
+            </td>
+            <td>
+              <ngb-highlight [result]="getDataV(d,'sMedConcentracion')"></ngb-highlight>
+            </td>
+            <td style="width: 1rem;">
+              <input type="number" class="form-control py-0 h-auto" formControlName="nDiaMedPrescripcion" min="0"
+                [readOnly]="!isCreator || cantDel(i)">
+              <div *ngIf="getData().at(i).get('nDiaMedPrescripcion').hasError('max')">
+                <small class="text-danger">
+                  No puede prescribir más de {{(getData().at(i).get('nStoStock')?.value ?? 0) -
+                  (getData().at(i).get('nDiaMedEntregado')?.value ?? 0)}} unidades.
+                </small>
+              </div>
+            </td>
+            <!-- JLRU -->
+            <td>
+              <!-- <input type="text" class="form-control py-0 h-auto" [readOnly]="!isCreator || cantDel(i)">
+                        <textarea formControlName="sDiaSubPo" class="form-control" [readonly]="!perSubcomponentes()" (change)="changeSubcomponente(d)"></textarea>
+                        -->
+              <!-- <textarea class="form-control" id="exampleFormControlTextarea1" rows="2"></textarea> -->
+              <textarea formControlName="sDiaMedIndicacion" class="form-control"></textarea>
+            </td>
+            <td style="width: 1rem;">
+              <ngb-highlight [result]="getDataV(d,'nDiaMedEntregado')"></ngb-highlight>
+            </td>
+            <td>
+              <!--<a role="button" ngbTooltip="Editar" class="btn p-0 text-info mr-1" (click)="edit(i)" [ngClass]="{'disabled':cantEdit(i)}">
+                            <fa-icon icon="edit"></fa-icon>
+                        </a>-->
+              <a role="button" ngbTooltip="Eliminar" class="btn p-0 text-danger" (click)="remove(i)"
+                [ngClass]="{'disabled':cantDel(i)}">
+                <fa-icon icon="trash-alt"></fa-icon>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

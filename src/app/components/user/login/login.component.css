@@ -1,0 +1,67 @@
+/* .form-width-size{
+    width: 19rem;
+} */
+
+/* Establece el ancho máximo del formulario y centra verticalmente */
+/* form {
+  max-width: 400px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+} */
+
+.contenedor {
+    /* Establece una altura mínima del 100% de la ventana */
+    min-height: calc(100vh - 50px); 
+    display: flex;
+    flex-direction: column;
+    /* Centra verticalmente el contenido */
+    justify-content: center; 
+    align-items: center;
+  }
+
+
+  /* Estilo mensaje de control span */
+.mensaje {
+    background-color: #a00b19;                          /* Color de fondo       */
+    border: 1px solid #aa3232;                          /* Borde del mensaje    */
+    padding: 5px;                                         /* Espaciado interno    */
+    border-radius: 8px;                                   /* Bordes redondeados   */
+    box-shadow: 2px 2px 5px rgba(234 182 181 / 20%);    /* Sombra               */
+    font-family: 'Quicksand', sans-serif;                 /* Fuente               */
+    color: #f8f4f4 !important;                          /* Color del texto      */
+    font-size: 0.8rem;
+  }
+  
+ /* body{
+  background-color: blueviolet no-repeat center center fixed;
+  background-size: cover;
+ } */
+
+.main-section{
+  margin: 0 auto;
+  margin-top: 25%;
+  padding: 0;
+}
+.modal-content{
+  /* background-color: #3b4652; */
+  /* background-color: #f4fafa; */
+  /* opacity: .20; */
+  padding: 0 20px;
+  border: none!important;
+  /* box-shadow: 0px 0px 3px #f5f1f1; */
+}
+
+ .user-img{
+  margin-top: -50px;
+  margin-bottom: 35px;
+ }
+ .user-img img{
+  width: 100px;
+  height: 100px;
+ }
+ 
+ .swal2-container {
+  z-index: 9999 !important;
+}

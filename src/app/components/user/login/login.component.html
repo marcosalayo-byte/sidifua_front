@@ -1,0 +1,31 @@
+<div class="container">
+	<div class="modal-dialog text-center" ><!--modal-dialog text-center-->
+        <div class="col-sm-8 main-section">
+            <div class="modal-content"><!--<div class="modal-content">-->
+                <form class="col-12" autocomplete="off"  (ngSubmit)="logeo(f) " #f="ngForm">
+                    <img class="m-3 animate__animated animate__bounce " src="./assets/logo_sidifua.png" width="25%" alt="">
+                    <p class="h5 mb-4">Iniciar Sesión</p>
+
+                    <div class="form-group">
+                        <span *ngIf="f.submitted && f.controls['sUsuLogin'].errors" class="text-danger mensaje">El usuario es obligatorio</span>
+                        <input  class="form-control mb-2"  type="text"  name="sUsuLogin"  [(ngModel)]="login.sUsuLogin"  placeholder="Usuario" style="background-color: #e7effd;" required>
+                    </div>
+
+                    <div class="form-group">
+                        <span *ngIf="f.submitted && f.controls['sUsuPassword'].errors" class="text-danger mensaje">Ingreso la contraseña </span>
+                        <input  class="form-control mb-2"   type="password"  name="sUsuPassword"  [(ngModel)]="login.sUsuPassword"  placeholder="Contrase&ntilde;a" style="background-color: #e7effd;" required>
+                    </div>
+
+                    <button class="btn btn-primary btn-block my-4 animate__animated animate__pulse" type="submit">
+                        <app-loader key="login" #login></app-loader>Iniciar sesi&oacute;n
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+  <!-- https://www.youtube.com/watch?v=GHdOSI9hQvc -->
