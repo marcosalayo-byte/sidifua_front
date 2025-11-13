@@ -43,6 +43,13 @@ export class EstadoProcesoComponent implements OnInit{
         if (d.estado !== undefined) {
           if (String(d.estado).toUpperCase() === 'OK') {
             this.data = d.data ?? d;
+            if(this.data.observaciones)
+            {
+              const nombreTrama = this.nombreTrama;
+              const observaciones = this.data.observaciones;
+
+              this.procesarFuas(nombreTrama, observaciones);          
+            }
             this.sMensaje = '';
           } else {
             this.data = null;
@@ -107,5 +114,26 @@ export class EstadoProcesoComponent implements OnInit{
   // Dismiss (cierre por cancelar)
   dismiss(reason?: any): void {
     this.activeModal.dismiss(reason);
+  }
+
+  procesarFuas(nombreTrama: string, observaciones: any[]) {
+    const fuas = observaciones.map(obs => ({
+      fua: obs.fua,
+      estado: Array.isArray(obs.errores) && obs.errores.length > 0 ? 'NOK' : 'OK'
+    }));
+
+    const req = {
+      nombreTrama: nombreTrama,
+      fuas: fuas
+    };
+
+    this.apiService.query('Trama/ActualizarFUAsPaquete', req).subscribe({
+      next: (resp) => {
+        console.log('Actualización enviada:', resp);
+      },
+      error: (err) => {
+        console.error('Error al enviar actualización:', err);
+      }
+    });
   }
 }
